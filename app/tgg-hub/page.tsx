@@ -388,15 +388,6 @@ export default function TGGHubPage() {
                   </span>
                 </Link>
 
-                <Link
-                  href="/experiments"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 border border-[var(--line)] px-4 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  Experiments
-                  <span className="motion-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
               </div>
             </div>
           </ScrollReveal>
