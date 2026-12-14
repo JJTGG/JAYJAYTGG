@@ -201,6 +201,13 @@ export default function OpenSourcePage() {
                 </dl>
 
                 <div className="mt-3 flex flex-col gap-3 border-t border-[var(--line)] pt-5">
+                  <Link
+                    href={`/open-source/${contribution.slug}`}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
+                  >
+                    Read contribution record
+                    <span aria-hidden="true">↗</span>
+                  </Link>
                   <a
                     href={contribution.pullRequestUrl}
                     target="_blank"
