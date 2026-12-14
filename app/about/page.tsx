@@ -355,12 +355,6 @@ export default function AboutPage() {
                   Projects and systems ↗
                 </Link>
 
-                <Link
-                  href="/experiments"
-                  className="text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-                >
-                  Browse experiments ↗
-                </Link>
 
                 <Link
                   href="/contact"
