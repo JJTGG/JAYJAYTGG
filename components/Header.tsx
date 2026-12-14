@@ -11,6 +11,7 @@ const THEME_CHANGE_EVENT = "jayjaytgg:theme-change";
 
 const navigation = [
   { label: "Work", href: "/work" },
+  { label: "Open Source", href: "/open-source" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "About", href: "/about" },
   { label: "TGG HUB", href: "/tgg-hub" },
