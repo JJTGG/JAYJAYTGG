@@ -19,12 +19,12 @@ export function generateStaticParams() {
 
 const collectionLabels: Record<PortfolioSection, string> = {
   featured: "Selected work",
-  systems: "Developing systems",
-  experiments: "Experiments"
+  systems: "Systems & Tools",
+  experiments: "Explorations"
 };
 
 function getCollectionHref(section: PortfolioSection) {
-  return section === "experiments" ? "/experiments" : "/work";
+  return "/work";
 }
 
 export async function generateMetadata({
