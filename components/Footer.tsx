@@ -2,10 +2,12 @@ import Link from "next/link";
 
 const internalLinks = [
   { label: "Work", href: "/work" },
+  { label: "Open Source", href: "/open-source" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "About", href: "/about" },
   { label: "TGG HUB", href: "/tgg-hub" },
-  { label: "Contact", href: "/contact" }
+  { label: "Contact", href: "/contact" },
+  { label: "Partners", href: "/partners" }
 ];
 
 const externalLinks = [
@@ -18,7 +20,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--background)]">
       <div className="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-gutter)] py-12 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:gap-16">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-16">
           <div className="max-w-md">
             <Link
               href="/"
@@ -84,7 +86,6 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-xs leading-6 text-[var(--muted)] sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} JAYJAYTGG</p>
-
           <p>Built independently. Still taking shape.</p>
         </div>
       </div>
