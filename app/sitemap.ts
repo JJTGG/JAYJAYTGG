@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "../lib/projects";
+import { contributions } from "../lib/portfolio";
 
 const baseUrl = "https://jayjaytgg.vercel.app";
 
@@ -22,11 +23,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const contributionPages: MetadataRoute.Sitemap = contributions.map(
+    (contribution) => ({
+      url: `${baseUrl}/open-source/${contribution.slug}`
+    })
+  );
+
   const projectPages: MetadataRoute.Sitemap = projects.map(
     (project) => ({
       url: `${baseUrl}/work/${project.slug}`
     })
   );
 
-  return [...staticPages, ...projectPages];
+  return [...staticPages, ...contributionPages, ...projectPages];
 }
