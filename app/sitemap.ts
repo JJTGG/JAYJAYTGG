@@ -11,7 +11,8 @@ const staticRoutes = [
   "/collaborations/beyond-the-page",
   "/tgg-hub",
   "/about",
-  "/contact"
+  "/contact",
+  "/partners"
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
