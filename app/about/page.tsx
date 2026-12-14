@@ -2,365 +2,328 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ScrollReveal from "../components/ScrollReveal";
 
-const pageTitle = "About — JAYJAYTGG";
 const pageDescription =
-  "Meet JAYJAYTGG, an independent builder working on products, practical tools, experiments, and systems through implementation, testing, and iteration.";
-const pageUrl = "https://jayjaytgg.vercel.app/about";
+  "The journey, engineering approach, technical capabilities, and working philosophy of JAYJAYTGG, an independent software builder.";
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: "About",
   description: pageDescription,
   alternates: {
-    canonical: pageUrl
+    canonical: "https://jayjaytgg.vercel.app/about"
   },
   openGraph: {
-    type: "website",
-    url: pageUrl,
-    title: pageTitle,
+    title: "About — JAYJAYTGG",
     description: pageDescription,
+    url: "https://jayjaytgg.vercel.app/about",
     siteName: "JAYJAYTGG"
   },
   twitter: {
     card: "summary",
-    title: pageTitle,
+    title: "About — JAYJAYTGG",
     description: pageDescription
   }
 };
+
+const capabilities = [
+  {
+    title: "Frontend engineering",
+    description:
+      "Building responsive interfaces and application experiences with JavaScript, TypeScript, React, Next.js, HTML, and CSS."
+  },
+  {
+    title: "Backend application work",
+    description:
+      "Working with server-side application logic, APIs, authentication flows, and the boundaries between clients and services."
+  },
+  {
+    title: "Database engineering",
+    description:
+      "Designing and working with relational data models and PostgreSQL-backed application data, including Supabase and Neon."
+  },
+  {
+    title: "Infrastructure and integrations",
+    description:
+      "Connecting application services, managing source-controlled workflows, and deploying projects through platforms such as Vercel."
+  },
+  {
+    title: "AI application development",
+    description:
+      "Building application experiences around model APIs, user-controlled credentials, and multi-model workflows without assuming every system needs an LLM."
+  },
+  {
+    title: "Product engineering and prototyping",
+    description:
+      "Turning problem statements into testable software, evaluating trade-offs, and refining the implementation against real constraints."
+  }
+];
+
+const principles = [
+  {
+    title: "Understand before expanding",
+    description:
+      "Clarify the problem and constraints before adding features or infrastructure."
+  },
+  {
+    title: "Make claims earn their place",
+    description:
+      "A feature is not complete because its interface exists. Verify the underlying behaviour and state the limitations."
+  },
+  {
+    title: "Prefer useful independence",
+    description:
+      "Choose architecture and tools deliberately. Avoid unnecessary lock-in and artificial complexity."
+  },
+  {
+    title: "Improve through evidence",
+    description:
+      "Test assumptions, inspect failures, and let what happens influence the next decision."
+  }
+];
 
 export default function AboutPage() {
   return (
     <main>
       <section className="border-b border-[var(--line)]">
-        <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,1.2fr)_minmax(240px,0.8fr)] md:items-end md:gap-16 md:py-28 lg:py-32">
+        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-12 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,1.15fr)_minmax(240px,0.85fr)] md:items-end md:gap-16 lg:py-28">
           <ScrollReveal>
             <div>
-              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                <span
-                  aria-hidden="true"
-                  className="motion-pulse h-2 w-2 rounded-full bg-[var(--accent)]"
-                />
-                About / How I work
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                About / Independent software builder
               </p>
 
-              <h1 className="mt-6 max-w-4xl text-[clamp(3.2rem,8vw,7rem)] font-semibold leading-[0.93] tracking-[-0.075em]">
-                I build to find out what an idea can become.
+              <h1 className="mt-6 max-w-4xl text-[clamp(3.2rem,8vw,6.8rem)] font-semibold leading-[0.94] tracking-[-0.075em]">
+                I build to understand what works.
               </h1>
 
               <p className="mt-7 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                I&apos;m an independent builder. I work on products,
-                practical tools, experiments, and systems that begin with
-                an idea, a question I want to answer, or a problem I want
-                to understand.
+                I&apos;m an independent software builder interested in how
+                useful products and systems are conceived, designed, and
+                implemented. My work moves between interfaces, application
+                logic, data, integrations, and the decisions that connect
+                them.
               </p>
-
-              <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                I learn by making things, testing what I believe should
-                work, and improving them when reality disagrees with the
-                plan. The result matters, but so does understanding how
-                it works.
-              </p>
-
-              <a
-                href="#approach"
-                className="motion-lift mt-8 inline-flex min-h-12 items-center gap-3 border-b border-[var(--accent)] py-3 text-sm font-semibold"
-              >
-                How I approach the work
-                <span className="motion-arrow" aria-hidden="true">
-                  ↓
-                </span>
-              </a>
             </div>
           </ScrollReveal>
 
           <ScrollReveal delayMs={100}>
-            <aside className="relative isolate overflow-hidden border-y border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 opacity-40"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)",
-                  backgroundSize: "32px 32px"
-                }}
-              />
-
-              <div className="relative z-10">
-                <div className="flex items-center justify-between gap-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                    Working principle
-                  </p>
-
-                  <span className="font-mono text-xs text-[var(--accent)]">
-                    JJTGG / 01
-                  </span>
-                </div>
-
-                <p className="mt-10 text-4xl font-semibold leading-[0.98] tracking-[-0.07em] sm:text-5xl">
-                  Investigate.
-                  <span className="block text-[var(--muted)]">
-                    Build.
-                  </span>
-                  <span className="block text-[var(--accent)]">
-                    Find out.
-                  </span>
-                </p>
-
-                <p className="mt-7 max-w-sm text-sm leading-7 text-[var(--muted)]">
-                  Start with the question. Understand the constraints.
-                  Build something testable. Let what happens inform
-                  what comes next.
-                </p>
-              </div>
+            <aside className="border-y border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                The working loop
+              </p>
+              <p className="mt-8 text-3xl font-semibold leading-tight tracking-[-0.06em] sm:text-4xl">
+                Investigate.
+                <span className="block text-[var(--muted)]">Implement.</span>
+                <span className="block text-[var(--accent)]">Verify.</span>
+                <span className="block">Improve.</span>
+              </p>
+              <p className="mt-6 text-sm leading-7 text-[var(--muted)]">
+                Understand the constraints, build something testable, and
+                use evidence—not appearance alone—to decide what comes next.
+              </p>
             </aside>
           </ScrollReveal>
         </div>
       </section>
 
-      <section
-        id="approach"
-        aria-labelledby="what-i-build-heading"
-        className="scroll-mt-8"
-      >
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-16 sm:py-20 lg:py-24">
+      <section aria-labelledby="journey-heading">
+        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-8 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-16 lg:py-24">
           <ScrollReveal>
-            <div className="grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  01 / What I build
-                </p>
-
-                <h2
-                  id="what-i-build-heading"
-                  className="mt-4 max-w-md text-3xl font-semibold tracking-[-0.055em] sm:text-4xl"
-                >
-                  Different ideas need different solutions.
-                </h2>
-              </div>
-
-              <div className="space-y-6 text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                <p>
-                  Some ideas become products people can use. Others become
-                  tools that solve a specific problem, experiments that test
-                  an approach, or larger systems that connect several
-                  moving parts.
-                </p>
-
-                <p>
-                  I don&apos;t assume every idea needs to become a business,
-                  and I don&apos;t treat every experiment as a finished
-                  product. Sometimes a small working version is enough to
-                  reveal whether an idea deserves more attention.
-                </p>
-
-                <p>
-                  The projects here are at different stages. The presentation
-                  should reflect that honestly: what exists, what is still
-                  being built, and what remains unfinished.
-                </p>
-              </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                01 / The journey
+              </p>
+              <h2
+                id="journey-heading"
+                className="mt-4 text-3xl font-semibold tracking-[-0.055em] sm:text-4xl"
+              >
+                Learning by building.
+              </h2>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal>
-            <div className="mt-20 grid gap-8 border-t border-[var(--line)] pt-16 sm:mt-24 sm:pt-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  02 / How I think
-                </p>
-
-                <h2 className="mt-4 max-w-md text-3xl font-semibold tracking-[-0.055em] sm:text-4xl">
-                  Understand the system behind the screen.
-                </h2>
-              </div>
-
-              <div className="space-y-6 text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                <p>
-                  An interface is only one part of a product. I also think
-                  about the data behind it, the steps a user takes, how its
-                  components communicate, and what happens when something
-                  goes wrong.
-                </p>
-
-                <p>
-                  A feature can look complete and still fail because an
-                  underlying workflow is incomplete, an assumption is wrong,
-                  or an important case was overlooked.
-                </p>
-
-                <p>
-                  That is why I care about the implementation as well as the
-                  experience. Both have to make sense for the whole thing
-                  to work.
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div className="mt-20 grid gap-8 border-t border-[var(--line)] pt-16 sm:mt-24 sm:pt-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  03 / How I work
-                </p>
-
-                <h2 className="mt-4 max-w-md text-3xl font-semibold tracking-[-0.055em] sm:text-4xl">
-                  Test assumptions. Learn. Adjust.
-                </h2>
-              </div>
-
-              <div className="space-y-6 text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                <p>
-                  I work independently and prefer to understand a problem
-                  before committing to a solution. I break ideas down,
-                  identify what can be tested, and work from there.
-                </p>
-
-                <p>
-                  I also build within real constraints. I cannot always
-                  start with ideal resources, infrastructure, or conditions,
-                  so I look for practical ways to make progress without
-                  pretending those limitations do not exist.
-                </p>
-
-                <p>
-                  When something fails, the next step is to find out why.
-                  I would rather verify an assumption and correct the
-                  approach than keep adding complexity to something
-                  that does not work.
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="backendvert-title"
-        className="border-y border-[var(--line)]"
-      >
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-10 sm:py-14">
-          <ScrollReveal>
-            <div className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Personal note / Unofficial classification
-                </p>
-
-                <h2
-                  id="backendvert-title"
-                  className="mt-3 text-3xl font-semibold tracking-[-0.055em] sm:text-4xl"
-                >
-                  The Backendvert.
-                </h2>
-
-                <p className="mt-3 text-xs leading-5 text-[var(--muted)]">
-                  A personality type currently under development.
-                </p>
-              </div>
-
-              <div className="text-sm leading-7 text-[var(--muted)] sm:text-base sm:leading-8">
-                <p className="font-medium text-[var(--foreground)]">
-                  Introvert by nature. Infrastructure-minded by choice.
-                </p>
-
-                <p className="mt-3">
-                  I build systems designed to face the world while preferring
-                  to work behind the scenes. My projects can have the
-                  spotlight; I do not necessarily need it.
-                </p>
-
-                <p className="mt-4 border-l-2 border-[var(--accent)] pl-4 font-medium text-[var(--foreground)]">
-                  Public products. Private developer. API connections
-                  preferred.
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <section aria-labelledby="ecosystem-heading">
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-16 sm:py-20 lg:py-24">
-          <ScrollReveal>
-            <div className="grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  04 / The wider ecosystem
-                </p>
-
-                <h2
-                  id="ecosystem-heading"
-                  className="mt-4 max-w-md text-3xl font-semibold tracking-[-0.055em] sm:text-4xl"
-                >
-                  Connections without losing independence.
-                </h2>
-              </div>
-
-              <div>
-                <div className="space-y-6 text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                  <p>
-                    TGG HUB is an ecosystem I am building around selected
-                    projects and their useful connections. It gives related
-                    work room to develop together without making every
-                    project part of the same product.
-                  </p>
-
-                  <p>
-                    Each project can keep its own identity, purpose, and
-                    direction. Where connections are useful, I can develop
-                    them deliberately instead of forcing everything into
-                    one structure.
+          <ScrollReveal delayMs={80}>
+            <div className="space-y-7">
+              <article className="grid gap-3 border-t border-[var(--line)] pt-5 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-6">
+                <p className="font-mono text-sm text-[var(--accent)]">2019</p>
+                <div>
+                  <h3 className="text-lg font-semibold">Exploring programming</h3>
+                  <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
+                    The beginning of my programming journey: learning the
+                    fundamentals, exploring how software works, and building
+                    an understanding of the tools available.
                   </p>
                 </div>
+              </article>
 
-                <Link
-                  href="/tgg-hub"
-                  className="motion-lift mt-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-colors hover:text-[var(--accent)]"
-                >
-                  Explore TGG HUB
-                  <span className="motion-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              </div>
+              <article className="grid gap-3 border-t border-[var(--line)] pt-5 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-6">
+                <p className="font-mono text-sm text-[var(--accent)]">2021</p>
+                <div>
+                  <h3 className="text-lg font-semibold">Actively building</h3>
+                  <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
+                    Moving from exploration into sustained implementation:
+                    developing independent projects, learning through
+                    practical problems, and improving by shipping and
+                    evaluating real work.
+                  </p>
+                </div>
+              </article>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)]">
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-16 sm:py-20">
+      <section className="border-y border-[var(--line)] bg-[var(--surface)]">
+        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-8 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-16 lg:py-24">
           <ScrollReveal>
-            <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                02 / Building approach
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.055em] sm:text-4xl">
+                Understand the whole system.
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delayMs={80}>
+            <div className="space-y-5 text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
+              <p>
+                An interface is one part of a product. I also consider the
+                data behind it, the sequence of actions a person takes, how
+                services communicate, and what happens when a dependency
+                fails.
+              </p>
+              <p>
+                I prefer to identify the smallest useful version of a
+                problem, make its important assumptions testable, and build
+                from there. That keeps decisions connected to actual needs
+                instead of adding complexity for its own sake.
+              </p>
+              <p>
+                Independent work also means working within constraints.
+                Resources, infrastructure, time, and access are not always
+                ideal. I try to account for those conditions directly rather
+                than designing around an imaginary environment.
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="capabilities-heading">
+        <div className="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-gutter)] py-16 sm:py-20 lg:py-24">
+          <ScrollReveal>
+            <div className="grid gap-6 border-b border-[var(--line)] pb-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  Further in
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                  03 / Technical capabilities
                 </p>
-
-                <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.055em] sm:text-4xl">
-                  The projects show the approach in practice.
+                <h2
+                  id="capabilities-heading"
+                  className="mt-4 text-3xl font-semibold tracking-[-0.055em] sm:text-4xl"
+                >
+                  Work across the stack.
                 </h2>
-
-                <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-base sm:leading-8">
-                  Explore the actual work, see where each project stands,
-                  or get in touch about something worth discussing.
-                </p>
               </div>
+              <p className="max-w-2xl text-sm leading-7 text-[var(--muted)] sm:text-base sm:leading-8">
+                These are areas represented in my project work, not
+                proficiency scores or claims that every technology is used
+                in every project.
+              </p>
+            </div>
+          </ScrollReveal>
 
-              <div className="flex flex-wrap gap-x-6 gap-y-4 text-sm">
+          <div className="mt-2 grid gap-x-10 md:grid-cols-2">
+            {capabilities.map((capability, index) => (
+              <ScrollReveal key={capability.title} delayMs={index * 35}>
+                <article className="border-b border-[var(--line)] py-6 sm:py-7">
+                  <p className="font-mono text-xs text-[var(--accent)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight">
+                    {capability.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
+                    {capability.description}
+                  </p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[var(--line)] bg-[var(--surface)]">
+        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-8 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-16 lg:py-24">
+          <ScrollReveal>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                04 / Working philosophy
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.055em] sm:text-4xl">
+                Substance over appearance.
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {principles.map((principle, index) => (
+              <ScrollReveal key={principle.title} delayMs={index * 35}>
+                <article className="grid gap-3 py-5 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] sm:gap-6">
+                  <h3 className="text-base font-semibold">
+                    {principle.title}
+                  </h3>
+                  <p className="text-sm leading-7 text-[var(--muted)]">
+                    {principle.description}
+                  </p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="direction-heading">
+        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-8 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16 lg:py-24">
+          <ScrollReveal>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                05 / Professional direction
+              </p>
+              <h2
+                id="direction-heading"
+                className="mt-4 text-3xl font-semibold tracking-[-0.055em] sm:text-4xl"
+              >
+                Independent products. Meaningful work.
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delayMs={80}>
+            <div>
+              <p className="text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
+                I&apos;m interested in independent product development,
+                technically substantive collaboration, and remote
+                opportunities where clear written communication and
+                thoughtful implementation matter.
+              </p>
+              <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
+                I prefer written-first communication. An initial conversation
+                does not require a phone or video call.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm">
                 <Link
                   href="/work"
-                  className="font-medium transition-colors hover:text-[var(--accent)]"
+                  className="font-medium text-[var(--accent)] hover:underline"
                 >
-                  Projects and systems ↗
+                  Explore the work <span aria-hidden="true">↗</span>
                 </Link>
-
-
                 <Link
                   href="/contact"
-                  className="text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+                  className="font-medium text-[var(--muted)] hover:text-[var(--foreground)]"
                 >
-                  Get in touch ↗
+                  Get in touch <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
