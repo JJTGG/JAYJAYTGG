@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import CommandPalette from "./CommandPalette";
 
 type Theme = "light" | "dark" | "system";
 
@@ -10,10 +10,10 @@ const THEME_STORAGE_KEY = "jayjaytgg-theme";
 const THEME_CHANGE_EVENT = "jayjaytgg:theme-change";
 
 const navigation = [
-  { label: "Projects", href: "/work" },
+  { label: "Work", href: "/work" },
   { label: "Collaborations", href: "/collaborations" },
-  { label: "Experiments", href: "/experiments" },
   { label: "About", href: "/about" },
+  { label: "TGG HUB", href: "/tgg-hub" },
   { label: "Contact", href: "/contact" }
 ];
 
@@ -34,7 +34,7 @@ function readCurrentTheme(): Theme {
 }
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>("system");
   const pathname = usePathname();
 
@@ -44,6 +44,7 @@ export default function Header() {
     }
 
     syncTheme();
+
     window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
 
     return () => {
@@ -52,8 +53,24 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
 
   function cycleTheme() {
     const nextTheme: Theme =
@@ -67,7 +84,7 @@ export default function Header() {
     setTheme(nextTheme);
 
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
       // Keep the selected theme for the current page session.
     }
@@ -79,9 +96,9 @@ export default function Header() {
     <header className="border-b border-[var(--line)] bg-[var(--background)]">
       <div className="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-gutter)]">
         <div className="flex min-h-[76px] items-center justify-between gap-3 sm:gap-4">
-          <a
+          <Link
             href="/"
-            className="group flex shrink-0 flex-col leading-tight"
+            className="group flex min-w-0 shrink-0 flex-col leading-tight"
             aria-label="JAYJAYTGG home"
           >
             <span className="text-base font-bold tracking-[-0.04em]">
@@ -91,41 +108,39 @@ export default function Header() {
             <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] sm:block">
               Independent builder
             </span>
-          </a>
+          </Link>
 
           <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-1 md:flex"
+            aria-label="Primary navigation"
+            className="hidden min-w-0 items-center gap-0.5 lg:flex"
           >
             {navigation.map((item) => {
               const active = isActiveRoute(pathname, item.href);
 
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm transition-colors xl:px-3 ${
                     active
                       ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
                       : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <CommandPalette />
-
             <button
               type="button"
               onClick={cycleTheme}
               title={`Current theme: ${theme}. Activate to change theme.`}
               aria-label={`Theme: ${theme}. Activate to change theme.`}
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-3"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-3"
             >
               <svg
                 aria-hidden="true"
@@ -157,40 +172,44 @@ export default function Header() {
 
             <button
               type="button"
-              onClick={() => setOpen((current) => !current)}
-              className="inline-flex min-h-10 items-center justify-center rounded-md border border-[var(--line)] px-2.5 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] md:hidden sm:px-3"
-              aria-expanded={open}
+              onClick={() => setMenuOpen((current) => !current)}
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--line)] px-3 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] lg:hidden"
+              aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              aria-label={open ? "Close navigation" : "Open navigation"}
+              aria-label={
+                menuOpen
+                  ? "Close primary navigation"
+                  : "Open primary navigation"
+              }
             >
-              {open ? "Close" : "Menu"}
+              {menuOpen ? "Close" : "Menu"}
             </button>
           </div>
         </div>
 
-        {open && (
+        {menuOpen && (
           <nav
             id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="border-t border-[var(--line)] py-3 md:hidden"
+            aria-label="Mobile primary navigation"
+            className="border-t border-[var(--line)] py-3 lg:hidden"
           >
             {navigation.map((item) => {
               const active = isActiveRoute(pathname, item.href);
 
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`block rounded-md px-3 py-3 text-sm transition-colors ${
+                  className={`flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors ${
                     active
                       ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
                       : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
