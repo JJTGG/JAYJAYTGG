@@ -10,7 +10,7 @@ const pageDescription =
 const pageUrl = "https://jayjaytgg.vercel.app/";
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: {
     canonical: pageUrl
