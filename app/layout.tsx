@@ -93,8 +93,16 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a className="skip-link" href="#page-content">
+          Skip to content
+        </a>
+
         <Header />
-        {children}
+
+        <div id="page-content" tabIndex={-1}>
+          {children}
+        </div>
+
         <Footer />
         <Analytics />
       </body>
