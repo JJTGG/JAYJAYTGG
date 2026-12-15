@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -43,12 +43,12 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | NEXVARIN | `JJTGG/NEXVARIN` | Infrastructure engineering project | Active development per README; production readiness explicitly not established. |
 | LINKSPAN | `JJTGG/LINKSPAN` | Integration and orchestration infrastructure | Initial implementation-bootstrap phase per README. Product direction and provisional architecture must not be overstated as completed functionality. |
 | ClutchTopUp | `JJTGG/clutchtopup` | Commercial top-up platform rebuild | README is insufficient. Use only a minimal owner-approved identity/status record until a public-safe description is approved. |
-| LUDIVON | `JJTGG/LUDIVON` | Independent gaming and technology publication | Public repository describes Android gaming and game guides. Launch/indexing status requires verification. |
+| LUDIVON | `JJTGG/LUDIVON` | Independent gaming and technology publication | Source defines Android gaming/game-guide article collections with explicit draft/review/published/archived states; homepage renders only published entries. Indexing requires explicit configuration. Actual published content and launch state remain unverified. |
 | PacketStorm | `JJTGG/PacketStorm` | Interactive system architecture and traffic simulator | README describes a simulator and its features; deployment and current feature state require verification. |
 | BLACKBOX | `JJTGG/BLACKBOX` | Incident-response and engineering-operations prototype | Owner-approved limited disclosure: purpose, prototype classification, experimental-development stage and not-production-ready availability only. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal. |
 | Vortyx-T-0 | `JJTGG/Vortyx-T-0` | Event-driven decision-runtime prototype | `main` contains a Next.js control-room interface that submits events, retrieves state and displays runtime decisions (`SPEAK`, `WAIT`, `SILENCE`). README is title-only; broader architecture, actual decision logic, persistence guarantees and deployment state need verification. |
 | EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | README says activity capture is implemented, but emissions calculation and persistence are not. |
-| EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint tracking tool | Separate repository and materially different implementation from EcoTrack.js. Confirm whether these are one product family or separate projects. |
+| EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint toolkit | Source contains transport/energy/diet calculations, an in-memory activity tracker and summaries, plus a separate provenance-aware Decimal factor registry and initial factor-catalog persistence design. Default simple-path factors are illustrative, no production-approved factor dataset is bundled, and durable activity persistence is not implemented. Keep separate from EcoTrack.js. |
 | pasinux | `JJTGG/pasinux` | Hobby x86 operating-system kernel | README describes a hosted simulator and freestanding kernel with boot, scheduling, networking and filesystem work. Verify current state before making present-tense claims. |
 | Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | README describes automated data refresh, testing and bounded repair. Verify live deployment and current automation before claims. |
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | README describes scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Verify current workflow state. |
@@ -142,7 +142,7 @@ These are conservative defaults for review, not final owner approvals:
 2. The TGG HUB README describes ClutchTopUp as “Coming Soon”; this is stale relative to the later rebuild direction. Do not repeat it as current.
 3. The current portfolio catalogue is a curated subset, not a complete project inventory.
 4. Repository names and README text do not prove ownership of all underlying creative work, current deployment availability, production readiness, user adoption, or completed capabilities.
-5. EcoTrack.js and EcoTrack.py have materially different README scopes; do not merge their claims until the relationship is confirmed.
+5. EcoTrack.js and EcoTrack.py remain separate records. Their current source implementations and intended relationship have not been established as one product family; do not merge their claims.
 6. The activity feed is not a complete development history.
 7. The public registry must not contain private repository names or internal planning details.
 
