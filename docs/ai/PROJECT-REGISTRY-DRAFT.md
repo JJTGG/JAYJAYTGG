@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.4  
-**Status:** Branch-aware repository discovery review pass completed; CV Studio classification owner-confirmed; remaining owner classification and disclosure review pending  
+**Version:** 0.5  
+**Status:** Branch-aware discovery completed; CV Studio classification and ALVORA limited-disclosure boundary owner-approved; remaining owner review pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
@@ -38,7 +38,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | Project / candidate | Repository evidence | Provisional classification | Public-answer state |
 |---|---|---|---|
 | TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` | Independent product ecosystem / umbrella layer | Candidate. Existing README is a foundational overview and may be stale; owner verification required. |
-| ALVORA | `JJTGG/ALVORA` | Self-hosted full-stack developer-cloud platform | Meaningful architecture, bootstrap, resource-model and roadmap documentation exists on `docs/initial-architecture` and `feat/mvp-foundation`; `main` is not representative of the complete repository. Planning/architecture phase; not implemented or production-ready. |
+| ALVORA | `JJTGG/ALVORA` | Self-hosted developer-cloud infrastructure platform | Owner-approved limited disclosure: identity, high-level purpose, planning/architecture stage and unavailable status only. Not implemented or production-ready. Detailed architecture, resource models, deployment plans and technical specifications remain internal. |
 | BuildTrace | `JJTGG/BuildTrace` | Open-source project-memory and continuity platform | Pre-implementation per README; not a usable application. Public summary candidate after owner review. |
 | NEXVARIN | `JJTGG/NEXVARIN` | Infrastructure engineering project | Active development per README; production readiness explicitly not established. |
 | LINKSPAN | `JJTGG/LINKSPAN` | Integration and orchestration infrastructure | Initial implementation-bootstrap phase per README. Product direction and provisional architecture must not be overstated as completed functionality. |
@@ -75,7 +75,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 
 | Repository | Evidence reviewed | Provisional classification | AI registry treatment |
 |---|---|---|---|
-| `JJTGG/ALVORA` | README contains only the project name; no substantive description was established. | Unclassified repository candidate | Keep unresolved; identity/link only, no capability claims. |
+| `JJTGG/ALVORA` | README is title-only on `main`; meaningful architecture, bootstrap, resource-model and roadmap documentation exists on `docs/initial-architecture` and `feat/mvp-foundation`. | Self-hosted developer-cloud infrastructure platform; planning / architecture phase | Owner-approved `limited` disclosure: project identity, high-level purpose, lifecycle and unavailable status only. Keep architecture documents, resource models, deployment plans, specifications and implementation details internal. Do not claim an implemented or production-ready platform. |
 | `JJTGG/trading-signal-dropper` | README is title-only; package metadata describes an autonomous, rule-based trading-signal system; source, scripts and tests directories exist. | Trading-signal experiment/prototype candidate | Retain as an experiment candidate. Do not claim trading performance, profitability, reliability or live operation; do not present outputs as financial advice. Implementation and current state require review. |
 | `JJTGG/freshclone` | Default branch contains a license file; two extractor-named branches exist, but the inspected branch paths did not expose a README or conventional project manifest. | Unresolved branch-only repository candidate | Do not call it empty based on `main`; however, branch names alone do not establish meaningful implementation. Keep out of project records pending deeper source evidence. |
 | `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
@@ -91,7 +91,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 - **Repository-only artifact:** empty, title-only or otherwise lacking meaningful project evidence. Keep it in repository discovery notes, but do not manufacture a project record or public capability summary.
 - **Unresolved candidate:** evidence exists but is insufficient for a responsible classification. Keep the uncertainty explicit and restrict public AI answers to verified identity/link information, if approved.
 
-CV Studio's standalone-project classification is owner-confirmed. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
+CV Studio's standalone-project classification is owner-confirmed. ALVORA's high-level identity and purpose, planning/architecture lifecycle, unavailable status and `limited` disclosure boundary are owner-approved. Its detailed technical material remains internal. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
 
 ## 5. Repository exclusion and inactivity filter
 
@@ -148,7 +148,7 @@ These are conservative defaults for review, not final owner approvals:
 
 ## 10. Next review sequence
 
-1. Owner reviews the provisional classifications and confirms or corrects project identity, ownership and public descriptions.
+1. Owner reviews the remaining provisional classifications and confirms or corrects project identity, ownership and public descriptions.
 2. Owner confirms lifecycle, current availability and disclosure level for each record.
 3. A separate restricted registry is established for private/internal records without exposing their details in this public repository.
 4. The AI knowledge manifest is generated from approved records with explicit field allowlists and freshness checks.
@@ -156,6 +156,6 @@ These are conservative defaults for review, not final owner approvals:
 
 ---
 
-**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA, BLACKBOX and Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
+**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA's limited public description approved by owner; BLACKBOX and Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
 
 **Implementation state:** No portfolio application code, AI integration, credentials, database or deployment settings were changed.
