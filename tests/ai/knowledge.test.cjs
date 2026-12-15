@@ -29,6 +29,8 @@ execFileSync(process.execPath, [
 const {
   validateKnowledgeRecord,
   compilePublicCorpus,
+  retrievePublicKnowledge,
+  getRetrievedSourceIds,
   validateCitationIds
 } = require(path.join(outputDirectory, "knowledge.js"));
 fs.rmSync(outputDirectory, { recursive: true, force: true });
@@ -162,6 +164,85 @@ test("never exports internal records or owner-confirmation provenance", () => {
     ]
   });
   assert.deepEqual(compilePublicCorpus([internal, ownerOnly], { asOf: "2026-12-15" }), []);
+});
+
+
+test("rejects direct contact fields and embedded contact details", () => {
+  const emailField = record({
+    disclosure: {
+      level: "public",
+      allowedFields: ["purpose", "email"],
+      excludedFields: []
+    },
+    facts: {
+      purpose: {
+        value: "A public project.",
+        sourceIds: ["src:readme"],
+        verification: "verified",
+        verifiedAt: "2026-12-15"
+      },
+      email: {
+        value: "person@example.com",
+        sourceIds: ["src:readme"],
+        verification: "verified",
+        verifiedAt: "2026-12-15"
+      }
+    }
+  });
+  assert.ok(validateKnowledgeRecord(emailField).some((error) => error.includes("direct-contact")));
+
+  const embeddedEmail = record({
+    facts: {
+      purpose: {
+        value: "Contact the owner at person@example.com.",
+        sourceIds: ["src:readme"],
+        verification: "verified",
+        verifiedAt: "2026-12-15"
+      }
+    }
+  });
+  assert.ok(validateKnowledgeRecord(embeddedEmail).some((error) => error.includes("direct-contact data")));
+});
+
+test("retrieves public records deterministically by alias, category and tag", () => {
+  const input = record({
+    aliases: ["Agoré"],
+    categories: ["social platform"],
+    tags: ["community"],
+    facts: {
+      purpose: {
+        value: "A social platform for community interaction.",
+        sourceIds: ["src:readme"],
+        verification: "verified",
+        verifiedAt: "2026-12-15"
+      },
+      lifecycle: {
+        value: "Beta stage.",
+        sourceIds: ["src:readme"],
+        verification: "verified",
+        verifiedAt: "2026-12-15"
+      }
+    },
+    disclosure: {
+      level: "public",
+      allowedFields: ["purpose", "lifecycle"],
+      excludedFields: []
+    }
+  });
+  const [compiled] = compilePublicCorpus([input], { asOf: "2026-12-15" });
+
+  const byAlias = retrievePublicKnowledge([compiled], "Agore");
+  assert.equal(byAlias.length, 1);
+  assert.deepEqual(Object.keys(byAlias[0].facts), ["purpose", "lifecycle"]);
+
+  const byCategory = retrievePublicKnowledge([compiled], "social platform");
+  assert.deepEqual(Object.keys(byCategory[0].facts), ["purpose"]);
+
+  const byTag = retrievePublicKnowledge([compiled], "community");
+  assert.equal(byTag.length, 1);
+  assert.deepEqual(getRetrievedSourceIds(byTag), ["src:readme"]);
+  assert.equal(validateCitationIds(["src:readme"], getRetrievedSourceIds(byTag)), true);
+  assert.deepEqual(retrievePublicKnowledge([compiled], "unrelated topic"), []);
 });
 
 test("rejects citations not present in the retrieved source set", () => {
