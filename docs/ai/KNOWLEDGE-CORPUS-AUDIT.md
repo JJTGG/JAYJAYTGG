@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 1.3  
+**Version:** 1.4  
 **Status:** Owner approval complete; source reconciliation identified material conflicts; factual verification register and manifest design prepared; implementation safeguards remain outstanding  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -66,7 +66,7 @@ The current `projectRecords` array contains eight records. These are portfolio c
 | Project | Recorded lifecycle | Recorded availability | Current AI ingestion decision |
 |---|---|---|---|
 | Agoré | Beta | Public | Hold for owner verification of current status, privacy-policy state and current capabilities |
-| AI Arena | Beta | Public | Hold; current record says Public BYOK, but a more recent project status says the public experience is currently unavailable |
+| AI Arena | Beta | Public | Owner confirms the public beta is accessible; exact beta designation and detailed BYOK/model behavior require live verification |
 | Trading Tools | Beta | Public | Hold for current feature, integration and market-data limitation verification |
 | Meayu | In development | Public | Hold for current implementation status and disclosure scope; do not ingest private architecture/planning material |
 | Craftmish | In development | Public | Source supports learning content, roadmaps, skills and a browser-based CSS practice lab; runtime availability still requires verification |
@@ -238,7 +238,7 @@ The manifest should reference existing source records rather than duplicate thei
 The owner approved the consolidated classifications, disclosure boundaries, attribution rules and profile/content decisions on 2026-12-15. The remaining gates are evidence and implementation checks, not repeated owner approval:
 
 1. Keep the programming-start year out of AI answers until the About page's displayed 2019 is reconciled with the owner's earlier 2018 context.
-2. Suppress the stale Public BYOK claim; use owner-confirmed unavailable status. Any future availability change requires fresh verification.
+2. Preserve AI Arena's Public + Beta status per the owner's correction. Verify the live application and detailed BYOK/model behavior before describing specific capabilities.
 3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; independently verify deployment and feature behavior. Craftmish and Testing Ground capability descriptions are now source-supported, but their public runtimes remain unverified.
 4. Complete evidence and freshness checks for all approved project candidates using the Factual Verification Register. Testing Ground and Craftmish source evidence has been checked; README files are stale and should not be treated as current. Their disclosure boundaries are approved; claims still require source support.
 5. Re-fetch Inalpha PR #257 and verify merge state and scope. Beyond the Page remains excluded from initial AI answers under the approved package.
