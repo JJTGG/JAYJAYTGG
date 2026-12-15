@@ -1,0 +1,619 @@
+# JAYJAYTGG — AI Integration Master Specification
+
+**Document:** AI Integration Master Specification  
+**Version:** 0.1  
+**Status:** Draft for owner review  
+**Product direction:** Approved  
+**Primary AI provider:** Google Gemini  
+**Repository:** `JJTGG/JAYJAYTGG`  
+**Target branch:** `JJTGG-patch-1`  
+**Date:** 2026-12-15
+
+## 1. Executive summary
+
+JAYJAYTGG will evolve into an intelligent portfolio experience: a conventional, fully usable professional portfolio enhanced by shared AI reasoning, evidence-grounded project knowledge, contextual exploration, adaptive presentation and optional multimodal interaction.
+
+The product is not a generic chatbot embedded in a website. Intelligence should be available where it provides value: across portfolio discovery, project records, technical explanations and selected interactive experiences. No visitor should need to use AI to understand or navigate the portfolio.
+
+Google Gemini is the selected AI provider. Gemini integration will be isolated behind a server-side provider adapter and a shared Experience Intelligence Engine. Deterministic application logic remains responsible for navigation, theme changes, state transitions and all consequential application actions.
+
+The portfolio must remain functional when Gemini is unavailable, disabled or over quota.
+
+## 2. Product objectives
+
+1. Help visitors discover the work most relevant to their stated interests.
+2. Make project architecture, implementation decisions, constraints and status easier to investigate.
+3. Answer questions using verified public portfolio information and traceable evidence.
+4. Provide useful contextual interaction without forcing visitors into a chatbot.
+5. Demonstrate practical engineering through real, clearly labelled interactive experiences.
+6. Extend existing command and voice capabilities rather than duplicating them.
+7. Maintain a reliable record of verified project development activity.
+8. Protect the owner, visitors, credentials and project information.
+9. Keep initial operating costs at zero where feasible; no paid usage or infrastructure without separate explicit approval.
+
+## 3. Product principles and boundaries
+
+### 3.1 Core principles
+
+- Evidence before fluency: a confident answer is not necessarily a correct answer.
+- Explicit status: distinguish launched, beta, in development, paused, experimental, proposed and archived work.
+- Source traceability: important factual claims should link to the relevant project record, repository, release or public document.
+- Deterministic control: AI may interpret intent, but application code validates and executes permitted operations.
+- Visitor choice: conventional navigation and controls remain first-class.
+- Minimal data: do not collect or retain visitor information without a defined purpose and disclosed behaviour.
+- Graceful degradation: AI failure must not break portfolio navigation or project pages.
+- No artificial autonomy: do not portray scheduled, background or autonomous activity that is not actually implemented.
+
+### 3.2 Explicit non-goals
+
+- A generic floating chatbot as the portfolio's defining feature.
+- An AI-generated biography, résumé or invented project descriptions.
+- AI-generated claims about shipped functionality, usage, revenue, users or milestones.
+- An unrestricted agent with arbitrary access to application internals, external services or user data.
+- AI-controlled changes to public portfolio content.
+- Unapproved contact, email, payment, account, repository or other write actions.
+- Voice-only navigation or mandatory microphone access.
+- Persistent visitor profiling, sensitive inference or undisclosed tracking.
+- AI-generated media or decorative AI features without a concrete visitor benefit.
+- Replacing existing project pages or the portfolio's identity with an AI interface.
+
+## 4. Repository audit baseline
+
+The following observations were verified against `JJTGG-patch-1` on 2026-12-15. They describe the inspected branch, not a claim that every live deployment has identical contents.
+
+### 4.1 Existing stack
+
+- Next.js App Router: `16.3.6`
+- React and React DOM: `19.3.0`
+- TypeScript: `7.0.2`, strict mode enabled
+- Tailwind CSS: `4.3.3`
+- Vercel Analytics is installed.
+- Existing scripts: `dev`, `build`, `start`.
+- No Gemini SDK, AI provider integration, dedicated AI API route, vector database or AI-specific dependency was found in the inspected repository tree.
+- Existing hosting is Vercel. No hosting upgrade is authorized.
+
+### 4.2 Existing portfolio foundations
+
+- `lib/portfolio/projects.ts` contains curated project records.
+- `lib/portfolio/types.ts` defines lifecycle, availability, publication level, capabilities, limitations and evidence-link types.
+- `lib/projects.ts` adapts the curated records for existing project pages.
+- `app/work/[slug]/page.tsx` renders individual project records and showcases.
+- `components/ProjectExperiences.tsx` contains selected functional demonstrations. Demonstrations already disclose when sample data is illustrative and when no real transaction occurs.
+- `app/activity/page.tsx` displays a contribution calendar and recent public GitHub events using periodically revalidated external data. This is not a complete or permanent development archive.
+- The root layout supplies shared navigation, footer, theme initialization, global styling and analytics.
+
+These are reuse candidates. Existing content must be revalidated before it is supplied to an AI model; a structured record is not automatically current merely because it exists in source control.
+
+### 4.3 Existing command and voice implementation
+
+The portfolio already has a command interface:
+
+- `components/CommandPalette.tsx` provides typed command input.
+- It uses browser `SpeechRecognition` / `webkitSpeechRecognition` when available.
+- Voice capture is manually initiated and requires the visitor to accept a speech-processing notice.
+- Recognized text is placed in an editable field and is not executed automatically.
+- Optional spoken feedback uses browser `speechSynthesis`.
+- The interface includes typed fallback and browser capability/error handling.
+- `lib/command-engine.ts` resolves a finite set of deterministic navigation, project and theme commands.
+
+This implementation is not Gemini voice AI. Browser speech recognition may process audio through a browser-selected remote recognition service; browser speech synthesis is not Gemini-generated speech. The existing consent, transcript review and deterministic dispatch boundaries must be preserved.
+
+**Architecture consequence:** extend the existing command and speech foundations. Do not create a second command palette or duplicate basic speech-to-text and text-to-speech features.
+
+### 4.4 Protected and unchanged areas
+
+- Work only on `JJTGG-patch-1` for this workstream.
+- Keep `main` untouched.
+- Preview deployments only; no production deployment is authorized.
+- Do not modify `/character`, its components or assets.
+- Do not introduce paid services, paid model usage, subscriptions, hosting upgrades or other spend without separate approval.
+- Do not expose private project information or credentials.
+
+## 5. Capability specification
+
+The following capabilities form the approved product direction. Their implementation is phased; approval of the direction does not mean every capability must ship in the first release.
+
+### 5.1 Portfolio Intelligence
+
+**Purpose:** answer visitor questions about JAYJAYTGG's public profile, work, capabilities and documented engineering experience.
+
+Example questions:
+- What kinds of software does JAYJAYTGG build?
+- Which public projects demonstrate backend engineering?
+- What has actually shipped?
+- Which projects are currently being developed?
+- Where can I inspect the source or technical documentation?
+
+Requirements:
+- Use only the approved public knowledge corpus.
+- Cite or link to supporting portfolio records and evidence.
+- Distinguish facts from interpretation.
+- State when information is unavailable, stale or not verified.
+- Never infer private identity details, personal contact information or undisclosed business information.
+- Do not invent skills, employment, client relationships, project results or product capabilities.
+
+### 5.2 Project Intelligence
+
+**Purpose:** provide contextual investigation of individual projects.
+
+A project investigation should be able to cover:
+- Problem and intended audience.
+- Product purpose and current lifecycle.
+- Verified capabilities and limitations.
+- Architecture and technology choices where documented.
+- Engineering trade-offs and known constraints.
+- Public implementation evidence.
+- Current status and clearly labelled future direction.
+
+Requirements:
+- Project context must be scoped to the selected project unless cross-project comparison is explicitly requested.
+- Compare projects using documented facts, not assumptions based on names or technology labels.
+- Link to the project record, public repository and relevant documentation.
+- Planned work must never be described as implemented.
+- Private repositories and private documents are excluded unless separately reviewed and explicitly approved for publication and model use.
+
+### 5.3 Adaptive Experience Intelligence
+
+**Purpose:** help visitors reach relevant information without requiring them to understand the portfolio's full information architecture.
+
+Initial approach:
+- Let visitors explicitly select or state an exploration intent, such as engineering, products, technical architecture or professional background.
+- Use deterministic rules to choose page sections, suggested records and information depth.
+- Use Gemini only when natural-language intent interpretation or contextual synthesis materially improves the result.
+- Provide a visible way to reset or change the selected intent.
+- Do not infer sensitive characteristics or build covert behavioural profiles.
+
+Personalisation is a presentation aid, not an access-control mechanism or a source of truth.
+
+### 5.4 Interactive Engineering Experiences
+
+**Purpose:** allow visitors to inspect and manipulate selected, real demonstrations of engineering concepts.
+
+Requirements:
+- Demonstrations must be functional, not merely animated representations.
+- Clearly label prototypes, simulations, sample data and limitations.
+- Keep demonstrations separate from claims about shipped product functionality.
+- AI may explain a demonstration or answer questions about its documented mechanics.
+- AI must not silently change demo state or execute consequential operations.
+- Reuse existing project demonstrations where suitable; do not create demonstrations merely to increase the feature count.
+
+### 5.5 Voice and multimodal interaction
+
+**Purpose:** make selected portfolio capabilities accessible through speech as an optional interaction channel.
+
+Existing browser voice input and speech output are the baseline. Future improvements may include:
+- Natural-language interpretation of spoken questions.
+- Contextual spoken explanations.
+- Speech-aware project exploration.
+- Visual confirmation of interpreted intent.
+- Optional Gemini-powered live audio only after a separate feasibility, privacy, latency and cost review.
+
+Requirements:
+- Microphone remains off until the visitor explicitly starts it.
+- Explain where audio may be processed.
+- Preserve typed input as a complete alternative.
+- Show editable transcripts for commands that can trigger actions.
+- Require explicit confirmation before any future consequential action.
+- Handle unsupported browsers, denied permissions, network errors and model unavailability.
+- Do not assume browser speech recognition is provided by Google or that browser text-to-speech uses Gemini.
+
+### 5.6 Experience Memory
+
+**Purpose:** preserve limited visitor-controlled context that improves continuity.
+
+Initial scope:
+- Store non-sensitive interface preferences locally where practical.
+- Allow visitors to clear or reset stored preferences.
+- Keep conversational context ephemeral by default.
+- Do not create visitor accounts solely for portfolio personalisation.
+- Do not store raw microphone audio.
+- Do not retain conversations server-side by default.
+- Do not store sensitive personal information or infer sensitive traits.
+
+Any future server-side memory, analytics-linked identity or cross-device persistence requires a separate privacy and architecture review.
+
+### 5.7 Living Portfolio Intelligence
+
+**Purpose:** make verified public project development activity easier to understand.
+
+Potential inputs:
+- Existing public GitHub activity records.
+- Public commits, releases, pull requests and other allowlisted source records.
+- Manually verified project milestones and architecture decisions.
+
+Requirements:
+- Preserve source event type, repository, public URL and timestamp.
+- Clearly distinguish raw source facts from AI-generated summaries.
+- Summarise only records that have actually been retrieved and verified.
+- Do not infer that a commit means a feature is complete.
+- Do not claim complete historical coverage from a limited public Events API feed.
+- Do not fabricate activity during periods when source data is unavailable.
+- Keep the existing activity page usable if AI is disabled.
+
+## 6. Shared architecture
+
+### 6.1 Logical components
+
+1. **Experience Interface** — portfolio pages, contextual intelligence surfaces, command interface and optional voice controls.
+2. **Experience Intelligence Engine** — request orchestration, visitor context, intent classification, capability routing and policy enforcement.
+3. **Gemini Provider Adapter** — server-side interface to the Google Gemini Developer API.
+4. **Knowledge Engine** — curated project records, approved documentation, retrieval and evidence references.
+5. **Deterministic Interaction Engine** — existing command resolver and explicitly registered application actions.
+6. **Experience Context** — ephemeral session context and permitted local preferences.
+7. **Operational Controls** — rate limits, request budgets, timeouts, retries, observability and abuse protection.
+
+### 6.2 Request flow
+
+1. The visitor submits a question or interaction through the portfolio interface.
+2. The server validates input size, content type, request origin and applicable abuse controls.
+3. The Experience Intelligence Engine determines whether the request can be answered deterministically or needs Gemini.
+4. The Knowledge Engine retrieves only relevant, approved public material.
+5. The Gemini adapter receives the minimum necessary context and a task-specific instruction.
+6. The response is validated, checked for source references and converted into a UI-safe result.
+7. The interface displays the answer with evidence links, uncertainty or a clear abstention when appropriate.
+
+A Gemini response is untrusted model output. It must not be rendered as executable HTML or treated as authorization to perform an action.
+
+### 6.3 Deterministic versus model responsibilities
+
+**Deterministic code owns:**
+- Route resolution and navigation.
+- Theme changes and interface preferences.
+- Input validation and permission checks.
+- Knowledge retrieval and source selection.
+- Action allowlists and execution.
+- State changes, persistence and audit records.
+- Rate limiting and spend controls.
+
+**Gemini may provide:**
+- Natural-language question understanding.
+- Intent classification into a constrained schema.
+- Summarisation and explanation of retrieved material.
+- Comparison of documented projects.
+- Follow-up question interpretation.
+- Structured response generation.
+
+Gemini must not receive unrestricted tools, arbitrary URLs, shell access, SQL access, repository write access or arbitrary application mutation capabilities.
+
+### 6.4 Proposed application boundaries
+
+The following is a proposed logical structure, not an instruction to create all files immediately:
+
+- `app/api/intelligence/route.ts` — public, read-only intelligence endpoint.
+- `lib/ai/contracts/` — request and response schemas.
+- `lib/ai/engine/` — orchestration and policy.
+- `lib/ai/providers/google-gemini.ts` — Gemini-specific adapter.
+- `lib/ai/knowledge/` — approved knowledge records and retrieval.
+- `lib/ai/actions/` — explicit, deterministic action registry.
+- `lib/ai/evaluation/` — test prompts, expected evidence and evaluation utilities.
+
+Final file boundaries must be reconciled with the existing application before implementation.
+
+## 7. Google Gemini integration
+
+### 7.1 Provider choice
+
+Google Gemini is the selected AI provider. The provisional integration target is the Gemini Developer API managed through Google AI Studio, using Google's supported JavaScript/TypeScript SDK.
+
+Vertex AI is not selected by this decision. Reconsider it only if production requirements, identity controls, data residency, support or operational constraints justify the additional platform complexity.
+
+### 7.2 Model selection
+
+Do not hard-code a model name into application logic.
+
+- Configure the selected model through a server-side environment variable.
+- Evaluate currently available models against answer quality, structured output reliability, latency, supported features, free-tier eligibility and cost.
+- Prefer a fast, economical model for routine portfolio questions if evaluation quality is acceptable.
+- Reserve higher-capability models for tasks that demonstrably need them.
+- Recheck model lifecycle, availability, quota and pricing before release.
+- Do not rely on preview models for a production-critical path without an explicit acceptance of lifecycle risk.
+
+The exact model ID remains an implementation decision pending a live evaluation.
+
+### 7.3 Credentials and key security
+
+- Keep Gemini credentials exclusively in server-side environment variables or approved server-side secret storage.
+- Never prefix the key with a public/client-exposed environment variable.
+- Never include credentials in source code, browser bundles, logs, error messages or client responses.
+- Restrict credentials to the intended Gemini API and use the current supported key type.
+- Rotate compromised credentials and document the rotation procedure.
+- Use separate credentials for preview and production if/when production is separately authorized.
+- Do not ask the owner to paste an API key into chat or commit it to the repository.
+
+### 7.4 Data handling and free-tier caveat
+
+Google's current Gemini Developer API pricing documentation distinguishes Free and Paid tiers. The documentation states that Free-tier content may be used to improve Google's products, while Paid-tier content is not used for that purpose under the documented terms. This policy must be rechecked against the current Google terms before launch.
+
+Consequences:
+- Send only public, approved portfolio material to the model.
+- Never send private source code, secrets, credentials, private project plans or personal information.
+- Do not place visitor-submitted sensitive information in model context.
+- Disclose that visitor prompts are processed by Google Gemini.
+- Re-evaluate data handling terms before enabling any non-public data or paid-tier feature.
+
+### 7.5 API reliability
+
+- Apply bounded timeouts.
+- Retry only transient failures, with capped exponential backoff and jitter.
+- Do not retry invalid requests, policy denials or quota failures indefinitely.
+- Treat 429, 403, 5xx, timeout and malformed model output as distinct operational cases.
+- Return a useful, non-sensitive fallback message.
+- Do not automatically switch to a more expensive model after a quota or availability failure.
+- Record aggregate operational metrics without logging full visitor prompts by default.
+
+## 8. Knowledge architecture and evidence
+
+### 8.1 Source-of-truth hierarchy
+
+1. Explicitly maintained portfolio project records.
+2. Owner-approved public project documentation.
+3. Public source repositories and their verifiable releases/commits.
+4. Public project websites where content is accessible and current.
+5. Other public sources only when explicitly approved and relevant.
+
+Model-generated text is never a source of truth.
+
+### 8.2 Knowledge record requirements
+
+Each knowledge item should carry, where applicable:
+- Stable identifier.
+- Project or subject identifier.
+- Claim or content.
+- Claim type: fact, status, limitation, decision, interpretation or plan.
+- Source URL or repository path.
+- Source type.
+- Verification timestamp.
+- Lifecycle/status context.
+- Publication permission.
+- Optional validity or review date.
+
+### 8.3 Retrieval strategy
+
+Start with structured records and deterministic retrieval over the small curated portfolio corpus. Add embeddings or a vector database only if evaluation demonstrates that simple retrieval is insufficient.
+
+Do not introduce a database or vector service merely because it is common in RAG examples. Any persistence service must pass a cost, reliability, privacy, export and migration review.
+
+### 8.4 Answer grounding
+
+- Retrieve before generating.
+- Pass only relevant excerpts, not the entire repository or every project record.
+- Require source references for factual project claims.
+- Prefer direct links to existing project pages and public evidence.
+- If evidence is missing or conflicting, disclose the uncertainty or abstain.
+- Distinguish current status from historical status.
+- Never infer project completion from activity volume.
+
+## 9. API and interaction contracts
+
+The first AI release is read-only.
+
+Proposed request fields:
+- `message`: required, bounded plain text.
+- `projectSlug`: optional, must match an existing public project record.
+- `context`: optional, constrained to a small enumerated set of page or interaction contexts.
+- `conversationId`: optional ephemeral identifier; not a durable user identity.
+
+Proposed response fields:
+- `answer`: plain text or a constrained safe rich-text representation.
+- `sources`: zero or more validated references to approved public records.
+- `status`: answered, partially answered, needs clarification, unsupported or unavailable.
+- `followUps`: optional suggested questions grounded in available material.
+
+Do not accept arbitrary tool names, URLs, routes, system prompts, model names or action payloads from the browser.
+
+Any future model-proposed action must map to a finite server-defined action schema. The server validates the target and permissions; the UI presents the proposed action; the visitor confirms; only then may deterministic code execute it. The first release does not need model-driven actions.
+
+## 10. Privacy, security and abuse prevention
+
+- Use server-side API routes for Gemini calls.
+- Validate and bound all request fields and response sizes.
+- Apply per-client and project-level rate controls appropriate to the hosting environment.
+- Add request budgets and model output limits.
+- Use origin checks and abuse controls; do not treat CORS as authentication.
+- Avoid storing full prompts and responses unless a separately approved debugging or evaluation process requires them.
+- Redact credentials and sensitive data from logs.
+- Treat retrieved documents and user prompts as untrusted input; defend against prompt injection.
+- Retrieved content cannot override system policy or authorize actions.
+- Do not expose private repositories, private files or hidden project notes.
+- Do not allow visitors to change portfolio records through AI.
+- Keep conventional navigation and accessible fallbacks available.
+- Provide a clear disclosure that the AI is automated and may make mistakes.
+
+A production-grade distributed rate limiter may require infrastructure not currently present in the repository. Its implementation and cost must be reviewed before public launch; do not assume an in-memory serverless counter provides reliable global enforcement.
+
+## 11. Experience design
+
+- Keep the existing portfolio identity, information architecture and direct navigation.
+- Avoid a large persistent chatbot window dominating the homepage.
+- Provide a discoverable intelligence entry point and contextual access on relevant project pages.
+- Make the current project or page context visible when it influences an answer.
+- Allow visitors to clear or reset conversational context.
+- Keep answers readable, concise by default and expandable for technical depth.
+- Make sources visible and actionable.
+- Preserve keyboard navigation, screen-reader semantics, focus management, reduced-motion preferences and responsive layouts.
+- Do not start microphone capture automatically.
+- Clearly label demonstrations, AI-generated summaries and uncertain information.
+
+## 12. Cost and operational policy
+
+- Prefer free-tier-compatible development and existing Vercel infrastructure.
+- No paid Gemini tier, paid model, paid grounding, paid database, paid vector service, hosting upgrade or external subscription without a separate cost estimate and explicit approval.
+- Do not assume Free-tier availability, quotas or model access are guaranteed for this account or project.
+- Check the actual AI Studio project's eligibility, active model limits and usage dashboard before integration testing.
+- Implement request caps, short context windows, bounded output tokens and caching only where correctness and privacy permit.
+- Do not use paid Google Search grounding or other metered tools in the initial portfolio Q&A path.
+- Estimate monthly usage under low, expected and abuse scenarios before production enablement.
+- Define a hard operational stop when a quota, budget or usage threshold is reached.
+- If the free tier is unavailable, pause API integration or keep the feature disabled; do not enable billing as a workaround.
+
+## 13. Evaluation and acceptance criteria
+
+### 13.1 Knowledge accuracy
+- Build a curated evaluation set covering project identity, status, capabilities, limitations, technologies and cross-project comparisons.
+- Every factual answer must be supported by retrieved material.
+- Unsupported questions must produce an explicit abstention or clarification.
+- Planned and incomplete functionality must never be presented as shipped.
+- Conflicting or stale records must be detected or surfaced.
+
+### 13.2 Interaction correctness
+- Typed navigation and theme commands continue to work.
+- Existing voice consent and transcript-review behaviour remains intact.
+- AI cannot execute arbitrary routes or operations.
+- Invalid or ambiguous intent cannot mutate application state.
+- Conventional navigation works when AI is disabled.
+
+### 13.3 Reliability and performance
+- Measure response latency, timeout rate, provider errors, quota failures and fallback success.
+- Test slow networks, unavailable provider, malformed model output and quota exhaustion.
+- Avoid blocking initial page rendering on an AI request.
+- Set explicit response-time objectives after baseline measurements.
+
+### 13.4 Privacy and security
+- Confirm no key or secret appears in client bundles, browser network responses or logs.
+- Test prompt injection in visitor input and retrieved documents.
+- Verify only public, approved content enters model context.
+- Verify visitor memory reset and absence of unintended durable conversation storage.
+- Verify request abuse controls and bounded resource consumption.
+
+### 13.5 Release gate
+No public AI feature should be enabled until:
+- The source corpus is reviewed and approved.
+- The selected model and Google data terms are checked.
+- Credential handling is verified.
+- Rate and cost controls are tested.
+- Evaluation thresholds are met.
+- Fallback behaviour is verified.
+- A preview review is completed.
+- Any cost-bearing change has separate approval.
+
+## 14. Phased implementation plan
+
+### Phase 0 — Foundation and content audit
+- Audit the complete portfolio content model and public project records.
+- Identify stale, conflicting or unsupported claims.
+- Define the approved public knowledge corpus and source-review process.
+- Finalise request/response contracts, threat model and provider boundary.
+- Confirm Google AI Studio project eligibility without enabling paid billing.
+
+**Exit gate:** an approved knowledge corpus, architecture and cost/privacy decision record.
+
+### Phase 1 — Portfolio Intelligence MVP
+- Add the server-side Gemini adapter.
+- Add a read-only intelligence endpoint.
+- Implement structured retrieval from curated project records.
+- Return grounded answers with validated source links.
+- Add limits, error handling and a non-AI fallback.
+- Evaluate accuracy before enabling the feature in the public interface.
+
+**Exit gate:** acceptable factual accuracy, no exposed credentials, bounded usage and working fallback.
+
+### Phase 2 — Project Intelligence
+- Add project-scoped context and contextual entry points.
+- Add architecture and implementation explanations only where documentation supports them.
+- Add source-linked comparisons.
+- Validate every project record and limitation.
+
+**Exit gate:** reliable project-specific answers with traceable evidence.
+
+### Phase 3 — Adaptive Experience
+- Add explicit visitor intent selection.
+- Add deterministic presentation rules.
+- Use Gemini for constrained intent interpretation where beneficial.
+- Provide reset and non-personalised navigation.
+
+**Exit gate:** visitor control, predictable navigation and no covert profiling.
+
+### Phase 4 — Interactive Engineering Experiences
+- Audit existing demonstrations for reuse.
+- Select a small number of valuable, real interactions.
+- Add contextual explanations and clear prototype labels.
+- Test accessibility and mobile behaviour.
+
+**Exit gate:** functional demonstrations with no misleading product claims.
+
+### Phase 5 — Voice evolution
+- Improve the existing browser speech interaction.
+- Preserve manual consent, transcript review and typed fallback.
+- Evaluate Gemini Live or Gemini speech capabilities separately for latency, supported browsers, privacy, quota and cost.
+- Do not enable paid audio usage without approval.
+
+**Exit gate:** voice is optional, reliable, transparent and no less safe than typed interaction.
+
+### Phase 6 — Experience Memory and Living Intelligence
+- Add visitor-controlled local preferences.
+- Define ephemeral conversation continuity.
+- Improve verified public activity summaries and source attribution.
+- Add durable memory or event archival only after separate data and infrastructure review.
+
+**Exit gate:** clear retention boundaries, accurate summaries and reliable reset behaviour.
+
+### Phase 7 — Hardening and release
+- Complete security, privacy, accessibility and abuse testing.
+- Review model lifecycle, terms, quotas and pricing.
+- Measure operating cost under expected and abuse traffic.
+- Complete preview acceptance.
+- Request separate production authorization.
+
+## 15. Decision register
+
+| Decision | Current position | State |
+|---|---|---|
+| Product direction | Intelligent portfolio experience, not chatbot-first | Approved |
+| AI provider | Google Gemini | Approved |
+| Provider integration | Gemini Developer API / AI Studio, subject to final account and technical check | Provisional |
+| Shared architecture | Experience Intelligence Engine with provider isolation | Approved direction |
+| Existing voice foundation | Extend current CommandPalette and deterministic command engine | Approved direction |
+| First AI capability | Evidence-grounded Portfolio Intelligence | Recommended sequence |
+| Knowledge source | Curated public portfolio records and approved public documents | Approved direction |
+| Initial data store | No new database by default; structured source records first | Proposed |
+| Vector database | Defer until retrieval evaluation demonstrates need | Proposed |
+| Model ID | Select after current availability, quality, latency and cost evaluation | Open |
+| Gemini API key type | Use currently supported restricted/server-side credential approach | Open for setup |
+| Free-tier eligibility | Must be checked in the owner's AI Studio project | Open |
+| Production billing | No paid usage without separate approval | Fixed constraint |
+| Gemini Live / generated speech | Separate feasibility and cost review | Deferred |
+| Server-side conversation retention | Off by default | Proposed |
+| Production deployment | Not authorized by this specification | Fixed constraint |
+
+## 16. Risks and unresolved questions
+
+1. Gemini Developer API free-tier access and quotas are project/account-specific and can change.
+2. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
+3. Public GitHub activity endpoints do not provide a complete historical archive.
+4. Serverless rate limiting needs a deliberate implementation; a process-local counter is insufficient for reliable global enforcement.
+5. Existing project records may contain stale status or implementation claims and require an owner review.
+6. Browser speech recognition support and processing behaviour vary by browser and device.
+7. Gemini model names, availability, supported capabilities, pricing and lifecycle change over time.
+8. A future multimodal/real-time voice feature may have materially different latency, cost and privacy characteristics from the existing browser speech controls.
+
+## 17. Official Google references
+
+These references were checked on 2026-12-15 and must be rechecked before implementation or release:
+
+- [Gemini Developer API — Getting started](https://ai.google.dev/gemini-api/docs/get-started)
+- [Gemini Developer API — API keys](https://ai.google.dev/gemini-api/docs/api-key)
+- [Gemini Developer API — Pricing and data handling by tier](https://ai.google.dev/gemini-api/docs/pricing)
+- [Gemini Developer API — Rate limits and usage tiers](https://ai.google.dev/gemini-api/docs/rate-limits)
+- [Gemini models and selection guidance](https://docs.cloud.google.com/gemini/platform/models/google-models)
+- [Gemini function calling](https://docs.cloud.google.com/gemini/platform/models/tools/function-calling)
+- [Gemini Interactions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions/developer-guide)
+
+## 18. Authorization boundaries
+
+This specification authorizes the documentation and planning work described here. It does not authorize:
+- Adding Gemini dependencies or application code.
+- Creating or using API credentials.
+- Enabling paid billing or paid model usage.
+- Creating a new database, vector store or other paid service.
+- Changing Vercel project settings or production resources.
+- Deploying to production.
+- Ingesting private repositories or private documents.
+- Storing visitor conversations or personal data server-side.
+
+Those actions require the appropriate implementation review and, where cost or production access is involved, separate explicit approval.
+
+---
+
+**Baseline:** Product direction approved by the owner on 2026-12-15.  
+**Document state:** Draft v0.1; technical details and unresolved decisions remain subject to review.  
+**Implementation state:** No AI application code or credentials have been added.
