@@ -1,0 +1,149 @@
+# JAYJAYTGG AI — Factual Verification Register
+
+**Version:** 1.0  
+**Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
+**Review date:** 2026-12-15  
+**Repository:** `JJTGG/JAYJAYTGG`  
+**Branch:** `JJTGG-patch-1`  
+**Related documents:** [Owner Review Package](./OWNER-REVIEW-PACKAGE.md) · [Project Registry](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md)
+
+## 1. Purpose and verification standard
+
+This register reconciles approved project descriptions against the current portfolio source records, repository documentation inspected during this pass, owner-confirmed status context, and available public evidence.
+
+It does **not** treat a README, portfolio status label, deployment URL, search result, or owner memory as interchangeable proof:
+
+- **Repository-backed:** the current source repository contains the described documentation or implementation evidence.
+- **Portfolio-backed:** the structured portfolio record contains the claim. This proves what the website currently declares, not that the claim remains true.
+- **Owner-confirmed:** the owner explicitly supplied a current status or boundary.
+- **Externally corroborated:** a public third-party source independently describes the project. This does not establish the current deployment state.
+- **Live-verified:** the actual public deployment was successfully accessed and its relevant behavior checked.
+- **Unverified / conflicting:** the available evidence is incomplete or contradictory. Suppress the affected current claim from AI answers.
+
+**Important limitation:** the public portfolio and several project deployment URLs could not be independently opened through the available browser retrieval in this pass. No URL is marked live-verified solely because it appears in source code or a README.
+
+No application source, public project content, credentials, infrastructure, or deployment settings were changed.
+
+## 2. High-priority findings
+
+| ID | Finding | Evidence | AI treatment |
+|---|---|---|---|
+| FV-01 | AI Arena's portfolio record still declares `Beta`, `Public`, and `Beta · Public BYOK`. | `lib/portfolio/projects.ts`, slug `ai-arena`, current branch. | **Stale.** Owner-confirmed current status is unavailable. Do not describe BYOK as currently accessible. |
+| FV-02 | Agoré's portfolio record says Beta/Public, while its repository README calls it pre-release software under active development and says the privacy policy is still a draft. | Portfolio record and `JJTGG/Agore/README.md`. | Owner context says the site is live and development is paused. Treat the README's active-development wording as stale until reconciled. Do not imply the privacy policy is approved. |
+| FV-03 | Fake OS's portfolio record says Unavailable, but its repository README advertises a GitHub Pages live demo. | `lib/portfolio/projects.ts` and `JJTGG/fake-os/README.md`. | **Conflict.** Owner/portfolio status remains unavailable; the README URL is not proof of current deployment. Suppress live-availability claims until tested. |
+| FV-04 | Testing Ground's portfolio record describes an experiment registry, Inalpha integration, GitHub Actions and synthetic database tests, while its README describes early development and says the first experiment will be added after the core environment is established. | Portfolio record and `JJTGG/testing-ground/README.md`. | **Material scope conflict.** Do not repeat the more advanced capability list until source implementation and current branch state are inspected. |
+| FV-05 | Craftmish's portfolio record describes public learning content and a CSS practice activity, but its repository README is title-only. | Portfolio record and `JJTGG/craftmish/README.md`. | Portfolio text alone is insufficient implementation evidence. Verify deployed routes and source before exposing capability claims. |
+| FV-06 | The About page explicitly displays `2019`; owner context places the programming start around 2018. | `app/about/page.tsx`, line containing the displayed year; owner-provided context. | Keep exact start year out of AI answers until the public timeline is reconciled. |
+| FV-07 | AUREN's repository README describes a fashion/lifestyle ecommerce storefront, while the approved portfolio boundary identifies it as a fictional storefront demonstration without a functioning commerce backend. | `JJTGG/auren-store/README.md` and portfolio record. | Use the fictional-demo framing and explicit no-cart/no-checkout/no-payment/no-order-management limitations. Do not imply a functioning store. |
+| FV-08 | The portfolio's Beyond the Page collaboration record permits text-only presentation and assigns creative/story ownership to the collaborator. | `lib/portfolio/collaborations.ts`. | Do not include in the initial AI corpus under the approved package. If reconsidered later, preserve text-only permission and attribution exactly. |
+
+## 3. Curated portfolio catalogue — current source reconciliation
+
+The current `lib/portfolio/projects.ts` contains eight records. These are structured portfolio declarations, not proof of current deployment or current behavior.
+
+| Project | Portfolio source record | Other evidence checked | Verification result | Current AI handling |
+|---|---|---|---|---|
+| Agoré | Beta / Public / Featured | Repository README describes pre-release software, active development, and an unapproved privacy-policy draft. Owner context: website live, development paused. | **Conflicting/stale.** Public site reachability and actual feature behavior not independently verified in this pass. | Limited, owner-approved boundary; describe the project and paused development only. Do not list capabilities as currently working until rechecked. Preserve 18+ self-attestation limitation and privacy-policy caveat. |
+| AI Arena | Beta / Public / Featured / Public BYOK | Owner context: currently unavailable; further work postponed. A third-party Contra project page describes the BYOK application, but is not current deployment proof. | **Portfolio status stale.** | Limited; name, purpose and unavailable status only. BYOK may be described historically only with an as-of date and clear historical framing. |
+| Trading Tools | Beta / Public / Featured | Repository README describes calculators, market terminal, workspace and product boundaries; a third-party Contra project page also describes the product. | **Repository and external description corroborate scope; deployment and individual features not live-verified.** | Limited until current feature and data-source verification. No performance, profitability, predictive-accuracy or trading-execution claims. |
+| Meayu | In development / Public / Catalogue | Repository README calls the project V0 Foundation and describes an incremental build. Owner-approved planning context says the wider architecture is approved conceptually; public marketing foundation exists. | **Lifecycle supported; implementation scope must not be conflated with the approved architecture.** | Limited; high-level purpose and public marketing availability only. No private architecture or roadmap details. |
+| Craftmish | In development / Public / Catalogue | Repository README contains only the project title. | **Insufficient repository evidence for listed capabilities.** | Hold detailed capability claims; retain name, high-level learning-system purpose and in-development framing only. |
+| Testing Ground | In development / Preview / Catalogue | README says early development and first experiment pending; portfolio source asserts more advanced functionality. | **Material source conflict.** | Limited; access-restricted preview and experimental purpose only. Suppress specific integration/test capability claims pending source review. |
+| AUREN | Experiment / Public / Catalogue | Repository README lists storefront features; portfolio record explicitly says fictional demo and no functioning commerce backend. | **Demo scope corroborated; current deployment not live-verified.** | Public, bounded; fictional storefront demonstration only, with explicit commerce limitations. |
+| Fake OS | Experiment / Unavailable / Catalogue | README advertises `https://jjtgg.github.io/fake-os/` and describes an installable browser desktop with local browser storage. | **Availability conflict; deployment not live-verified.** | Limited; browser desktop experiment, not a real operating system. Do not say it is live or unavailable without a fresh check; current record remains Unavailable pending verification. |
+
+### 3.1 Source-level corrections required before ingestion
+
+These are not authorized public-site edits. They are reconciliation tasks for a later source-maintenance pass:
+
+1. Update the AI Arena structured record so it no longer exposes `Public BYOK` as current availability.
+2. Reconcile Agoré's repository README with owner-confirmed paused development and the current state of the public site. Keep the privacy-policy draft caveat until a published, approved policy is verified.
+3. Reconcile Fake OS's README demo claim with actual deployment availability.
+4. Inspect Testing Ground implementation and branch state; then align either the portfolio capability claims or README with the verified state.
+5. Inspect Craftmish source and public routes; document the actual current learning content and CSS practice implementation or remove unsupported capability claims.
+6. Keep the About-page start year excluded from AI answers. Do not alter the public About page in this pass.
+
+## 4. Additional approved project records — first-pass evidence state
+
+The following status summaries are drawn from the approved owner review package, previously inspected public repository material, and owner-confirmed project context. Where this register does not identify a current source file or deployment test, treat the statement as a provisional evidence summary, not a live verification.
+
+| Project | Approved classification / disclosure | Evidence state | Verification gate before ingestion |
+|---|---|---|---|
+| TGG HUB | Independent ecosystem layer; Limited | Public repository and portfolio About/TGG HUB page establish the ecosystem role. Current site availability not live-verified. | Verify current public page, current ecosystem wording and project list. |
+| BuildTrace | Project-memory/continuity platform; pre-implementation; Limited | README and planning record indicate pre-implementation. | Recheck repository for implementation changes; do not call it a usable application unless evidence changes. |
+| NEXVARIN | Infrastructure engineering project; active development; Limited | Owner-confirmed active engine work and public repository. | Verify only high-level public description and current development status; keep internal engine/security/operational details excluded. |
+| LINKSPAN | Integration/orchestration infrastructure; initial implementation; Limited | Public repository and owner-selected public name. | Do not claim completed platform capabilities or legal/trademark clearance. Verify exact implemented surface before expanding summary. |
+| ClutchTopUp | Commercial top-up platform rebuild; Limited | Owner-confirmed rebuild/planning state; public repository exists. | Use only owner-approved high-level description. No supplier, wallet, payment, pricing or commercial mechanics. |
+| LUDIVON | Gaming/technology publication; Limited | Public repository and prior project description; launch/indexing not verified. | Verify deployed publication, indexed pages and editorial scope before claiming it is active. |
+| PacketStorm | Interactive system architecture/traffic simulator; Limited | Repository implementation evidence previously inspected; deployment not verified. | Verify actual simulator behavior and distinguish prototype from production infrastructure. |
+| ALVORA | Self-hosted developer-cloud platform; planning/architecture; Limited | Meaningful architecture and bootstrap material exists on non-default branches. Owner-approved disclosure boundary. | Keep technical details internal. Public answers limited to identity, purpose, planning stage and unavailable status. |
+| BLACKBOX | Incident-response and engineering-operations prototype; experimental development; Limited | Python prototype implementation exists on `feature/blackbox-foundation`. Owner-approved disclosure boundary. | Keep architecture, agent, authorization, execution and operational details internal. |
+| Vortyx-T-0 | Event-driven decision-runtime prototype; Limited | Main-branch control-room and event/state interface evidence previously inspected. | Verify current source and describe only as a prototype; no claims about robustness, persistence or production behavior. |
+| EcoTrack.js | Environmental activity-tracking web demo; Limited | README says activity capture exists; emissions calculation and persistence are not established as implemented. | Verify current code; preserve incomplete-functionality boundary. |
+| EcoTrack.py | Python carbon-footprint tool; Limited pending current-state verification | Separate repository; its relation to EcoTrack.js is not established. | Inspect current source and keep the two records separate until relationship is verified. |
+| pasinux | Hobby x86 OS kernel / systems-learning project; Public, bounded | Repository README and source previously inspected. | Verify current kernel scope and simulator; avoid production-OS claims. |
+| Perpetual | Self-updating dashboard and bounded self-repair experiment; Limited | Repository implementation exists; live automation/deployment not verified. | Verify scheduled workflows, repair boundaries and current operation before describing as active. |
+| Self-Updating System | Scheduled data pipeline and bounded self-repair experiment; Limited | Repository exists; workflow state not verified. | Inspect workflows and recent successful runs before any reliability or active-operation claim. |
+| Alder Grove Schools | Fictional school website demo; Public | Repository and prior content evidence. | Preserve fictional/non-operating disclaimer; verify current demo only if linking it as live. |
+| Havenwell Pharmacy Demo | Fictional pharmacy website concept; Public | Next.js/React/TypeScript frontend and educational content structure previously inspected. | Preserve that it is not an operating pharmacy and offers no ordering, prescription, patient-account or clinical service. |
+| CV Studio | Local-first browser CV workspace; standalone project; Public, bounded | README and product/architecture documents describe local editing, templates, local persistence, import/export and print/PDF. | Verify usability, print/PDF output and current deployment before describing quality or launch readiness. Do not imply server-side CV storage. |
+| Hello World | Educational learning resource and practice-repository template; Public | Repository README and source evidence. | Describe as learning material, not a commercial product. |
+| Trading Signal Dropper | Trading-signal experiment; Limited | Repository structure and package metadata indicate an experiment; no verified performance. | No performance, profitability, reliability, live-operation or investment recommendation claims. |
+
+## 5. Related repositories and non-project sources
+
+| Item | Approved handling | Verification state |
+|---|---|---|
+| Agore-Android | Agoré component/companion unless separately reclassified | Relationship is provisional; inspect README and Android package before describing its exact role. |
+| Inalpha PR #257 | External open-source contribution, not owned product | Portfolio contribution record gives PR, merge date, commit and scoped contribution. Re-fetch PR and merge evidence before ingestion; preserve explicit out-of-scope claims. |
+| Beyond the Page | Collaboration; excluded from initial AI answers | Collaboration record permits text-only public presentation and preserves collaborator ownership. No media ingestion. |
+| Portfolio repository | Source for the portfolio, not a separate product | Do not create a duplicate product record. |
+| Profile repository | Identity/profile source, not a standalone product | Do not create a duplicate product record. |
+
+## 6. Profile and content facts
+
+| Claim | Source evidence | AI decision |
+|---|---|---|
+| Programming start year | About page visibly prints 2019; owner context places start around 2018. | Omit exact year until reconciled. |
+| Professional positioning | About page describes an independent builder working on products, tools, experiments and systems. | Safe high-level profile source, subject to factual field selection. |
+| Technical capabilities | About page lists frontend, backend, database and infrastructure capabilities. | Use only specific capabilities corroborated by project/source evidence; do not infer seniority, years of experience or production expertise. |
+| Written-first communication | About page states preference for written-first communication and says initial contact need not be by phone/video. | Publicly disclosed preference; may be used if relevant. |
+| Contact details | Contact page includes direct email. | Do not put the email address in the AI corpus; link to Contact page. |
+| Partner and affiliate relationships | `lib/portfolio/partners.ts` includes relationship categories, commercial disclosures and referral URLs. | Excluded from initial AI corpus under approved policy. |
+| Beyond the Page story | Collaboration record identifies collaborator as story owner and grants text-only presentation. | Excluded from initial AI corpus; no screenshots, photos or story media. |
+| `/character` and `/world` | Explicit scope boundary. | Exclude. |
+
+## 7. Verification states and exit criteria
+
+Each fact must carry one of these states:
+
+- `verified`: current primary evidence was checked and supports the claim.
+- `owner-confirmed`: the owner explicitly confirmed the fact, but no independent technical check is claimed.
+- `corroborated`: multiple sources agree, but the fact is not independently verified at runtime.
+- `conflicted`: sources disagree; suppress the affected claim.
+- `stale`: evidence is no longer safe to use as current.
+- `unverified`: evidence is insufficient.
+- `historical`: valid only with an explicit date or period.
+
+A project is not ready for visitor-facing ingestion merely because its classification was approved. Before an individual fact is enabled, it must have:
+
+1. An exact approved field allowlist.
+2. A source reference that supports the field.
+3. A verification state and `verifiedAt` or `ownerConfirmedAt` timestamp.
+4. A review-by date or freshness policy.
+5. Explicit limitations and prohibited claims.
+6. A valid visitor-facing disclosure level.
+7. A test that the retrieval layer cannot return unapproved fields.
+
+## 8. Next verification sequence
+
+1. Resolve the eight portfolio-record conflicts and stale labels identified in Section 3.1.
+2. Inspect the source implementation for Testing Ground and Craftmish before deciding which descriptions survive.
+3. Verify public URLs through a browser/runtime check from a supported environment; do not rely on README links alone.
+4. Re-fetch Inalpha PR #257 and verify its merge state and exact contribution scope.
+5. Inspect the current repository/branch evidence for the remaining approved project candidates, prioritizing projects with implementation claims.
+6. Populate the structured knowledge manifest only from facts that pass the evidence and disclosure gates.
+
+---
+
+**Current result:** project and disclosure approval is complete; source reconciliation has identified material stale and conflicting portfolio claims; no record should be ingested as a verified current fact until its individual evidence gate is met. No application implementation, public-content edit, credential, infrastructure or deployment change was made.
