@@ -5,7 +5,7 @@
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Target branch:** `JJTGG-patch-1`  
-**Companion documents:** [Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) · [Public Knowledge Records](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Project Registry](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md)
+**Companion documents:** [Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) · [Public Knowledge Records](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Project Registry](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [Protected Preview Setup](./PREVIEW-SETUP.md)
 
 ## 1. Decision and scope
 
