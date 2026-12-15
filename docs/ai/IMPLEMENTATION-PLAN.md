@@ -39,7 +39,7 @@ This plan does not authorize work beyond the phase explicitly approved by the ow
 5. Add bounded deterministic retrieval by project name, aliases, slug, category and explicit tags. Do not add embeddings or a vector database. **Complete.**
 6. Validate every citation against the source IDs retrieved for the current request. **Complete.**
 
-**Exit gate:** passed on `JJTGG-patch-1`: TypeScript typecheck, 9 knowledge-policy tests and full application build. Coverage includes allowlist enforcement, internal/hold exclusion, freshness suppression, direct-contact data rejection, private provenance stripping, deterministic retrieval and citation-source validation.
+**Exit gate:** passed on `JJTGG-patch-1` in GitHub Actions run `49644805541`: TypeScript typecheck, all 9 knowledge-policy tests and full application build. Coverage includes allowlist enforcement, internal/hold exclusion, freshness suppression, direct-contact data rejection, private provenance stripping, deterministic retrieval and citation-source validation.
 
 ### Phase B — Minimal verified corpus
 
