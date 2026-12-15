@@ -3,13 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   getRetrievedSourceIds,
   retrievePublicKnowledge
-} from "@/lib/ai/knowledge";
-import { publicKnowledgeCorpus } from "@/lib/ai/public-records";
+} from "../../../lib/ai/knowledge";
+import { publicKnowledgeCorpus } from "../../../lib/ai/public-records";
 import {
   containsSensitiveContactData,
   parseGroundedAnswer
-} from "@/lib/ai/assistant";
-import { generateGeminiAnswer } from "@/lib/ai/providers/google-gemini";
+} from "../../../lib/ai/assistant";
+import { generateGeminiAnswer } from "../../../lib/ai/providers/google-gemini";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
