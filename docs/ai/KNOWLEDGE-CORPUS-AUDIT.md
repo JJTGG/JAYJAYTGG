@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.1  
-**Status:** Owner approval complete; third source-reconciliation pass now includes Trading Tools, Testing Ground, Perpetual and Self-Updating System workflow evidence; candidate public knowledge records and manifest design prepared; direct HTTP/runtime verification and one owner access-classification resolution remain outstanding
+**Version:** 2.2  
+**Status:** Owner approval complete; third source-reconciliation pass includes Trading Tools, Testing Ground, Perpetual, Self-Updating System, PacketStorm and Vortyx workflow evidence; candidate public records and manifest design prepared; direct HTTP/runtime verification and one owner access-classification resolution remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
