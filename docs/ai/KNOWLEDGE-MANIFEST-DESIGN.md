@@ -1,11 +1,11 @@
 # JAYJAYTGG AI — Knowledge Manifest Design
 
-**Version:** 1.0  
-**Status:** Architecture design prepared; not implemented  
+**Version:** 1.1  
+**Status:** Architecture design prepared; documentation-only candidate records drafted; not implemented  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
-**Related documents:** [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Project Registry](./PROJECT-REGISTRY-DRAFT.md)
+**Related documents:** [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Project Registry](./PROJECT-REGISTRY-DRAFT.md) · [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md)
 
 ## 1. Design objective
 
@@ -21,7 +21,7 @@ It must answer, for every candidate fact:
 - What limitations or prohibited claims apply?
 - Can the server validate the source reference returned with an answer?
 
-The manifest is a curated allowlist, not an automatic export of portfolio records or GitHub repositories.
+The manifest is a curated allowlist, not an automatic export of portfolio records or GitHub repositories. Candidate public records are documented in [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md); they are not yet machine-validated or enabled for retrieval.
 
 ## 2. Architecture principles
 
