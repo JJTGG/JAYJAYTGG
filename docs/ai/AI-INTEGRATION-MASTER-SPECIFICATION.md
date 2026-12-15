@@ -21,6 +21,8 @@ Google Gemini is the selected AI provider. Gemini integration will be isolated b
 
 The portfolio must remain functional when Gemini is unavailable, disabled or over quota.
 
+The consolidated [Implementation Plan](./IMPLEMENTATION-PLAN.md) defines the next execution sequence, bounded evidence gates and separate authorization requirements.
+
 ## 2. Product objectives
 
 1. Help visitors discover the work most relevant to their stated interests.
