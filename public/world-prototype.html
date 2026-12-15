@@ -35,7 +35,7 @@
   <div id="hud">
     <div class="top"><span class="mark"></span><div><div class="brand">WORLD / FIELD STUDY 01</div><div class="sub">A living landscape, before the city</div></div></div>
     <div class="readout"><div id="mode">EXPLORE MODE</div><div id="position" style="margin-top:5px;color:#aab8ad">0.0 / 0.0</div></div>
-    <div id="hint">Click to capture the mouse · WASD to move · Space / Shift to rise or descend</div>
+    <div id="hint">Click to capture the mouse · WASD to move · Space to rise · Ctrl to descend</div>
     <div class="panel"><strong id="location">THE GREEN BASIN</strong><p id="description">Procedural terrain and a real-time 3D environment. This is a rendering and navigation test, not yet the finished civilization.</p></div>
     <div class="controls">
       <button id="explore" aria-pressed="true">EXPLORE</button>
@@ -162,7 +162,7 @@
       document.querySelectorAll('.controls button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===next)));
       modeLabel.textContent=next.toUpperCase()+' MODE';
       if(next==='overview'){camera.position.set(0,145,185);camera.lookAt(0,0,0);overview=true;hint.textContent='World-scale overview · Select Explore or Fly to return';}
-      else{overview=false;if(next==='explore'){camera.position.y=Math.max(heightAt(camera.position.x,camera.position.z)+1.7,2);hint.textContent='Click to capture the mouse · WASD to move · Space / Shift to rise or descend';}else{hint.textContent='Fly mode · WASD to move · Space / Shift to rise or descend';}}
+      else{overview=false;if(next==='explore'){camera.position.y=Math.max(heightAt(camera.position.x,camera.position.z)+1.7,2);hint.textContent='Click to capture the mouse · WASD to move · Space / Shift to rise or descend';}else{hint.textContent='Fly mode · WASD to move · Space to rise · Ctrl / C to descend';}}
     }
     document.querySelector('#explore').onclick=()=>setMode('explore');
     document.querySelector('#fly').onclick=()=>setMode('fly');
@@ -194,7 +194,7 @@
         const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
         camera.position.addScaledVector(direction,-forward*speed*dt);
         camera.position.addScaledVector(right,side*speed*dt);
-        if(mode==='fly'){if(keys.Space)camera.position.y+=speed*dt;if(fast&&keys.ControlLeft)camera.position.y-=speed*dt;}
+        if(mode==='fly'){if(keys.Space)camera.position.y+=speed*dt;if(keys.ControlLeft||keys.KeyC)camera.position.y-=speed*dt;}
         else{const ground=heightAt(camera.position.x,camera.position.z)+1.75;camera.position.y=THREE.MathUtils.lerp(camera.position.y,ground,Math.min(1,dt*9));}
         camera.position.x=THREE.MathUtils.clamp(camera.position.x,-330,330);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-330,330);
         camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
