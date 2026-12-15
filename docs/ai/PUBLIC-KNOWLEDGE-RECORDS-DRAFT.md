@@ -1,0 +1,98 @@
+# JAYJAYTGG AI — Public Knowledge Records Draft
+
+**Version:** 0.1  
+**Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
+**Date:** 2026-12-15  
+**Repository:** JJTGG/JAYJAYTGG  
+**Branch:** JJTGG-patch-1  
+**Related documents:** [Owner Review Package](./OWNER-REVIEW-PACKAGE.md) · [Project Registry](./PROJECT-REGISTRY-DRAFT.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md)
+
+## 1. Purpose and use boundary
+
+This document converts owner-approved project classifications and first-pass evidence into candidate public knowledge records. It is a curation artifact for review and later implementation planning.
+
+It is not a production manifest or application data module; it does not authorize automatic ingestion of repository fields, prove deployment availability, permit disclosure of internal project records or private sources, or authorize application, credential, infrastructure or deployment changes.
+
+The public corpus may contain only the records and fields listed here after their evidence gates pass. Any unlisted field is denied by default. Internal-only registry records are maintained separately and are intentionally not enumerated in this public document.
+
+## 2. Record contract
+
+Each row is one candidate entity. The field allowlist is positive and exact. Evidence state is attached to each fact.
+
+| State | Meaning | Retrieval treatment |
+|---|---|---|
+| Owner-confirmed | Explicit owner statement or approval | May be used within the approved boundary; never described as independently tested. |
+| Source-supported | Repository or public portfolio source directly supports the claim | May be used with limitations; does not establish live deployment. |
+| Corroborated | Multiple independent sources support the claim | May be used within their shared scope. |
+| Unverified | Evidence absent or not inspected | Do not retrieve as a current factual claim. |
+| Conflicted / stale | Sources disagree or are outdated | Suppress until reconciled. |
+| Historical | True only for a dated past period | Use only with an explicit date/as-of qualifier. |
+
+## 3. Candidate public records
+
+| Record ID | Name / classification | Disclosure | Candidate allowed fields | Evidence and state | Mandatory limitations / denied claims |
+|---|---|---|---|---|---|
+| project:agore | Agoré — social platform | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl | Purpose/URLs: portfolio source-supported. Development paused/site live: owner-confirmed. | Do not assert current features, privacy-policy approval, data handling or safety controls until checked. |
+| project:ai-arena | AI Arena — multi-model AI workspace | limited | name, purpose, lifecycle, availability, websiteUrl, repositoryUrl | Public beta/accessibility: owner-confirmed 2026-12-15. Multi-model comparison purpose: portfolio/source-supported. BYOK and Hosted paths: repository source-supported, not live-tested. | Do not claim exact model lineup, pricing, quotas, provider reliability, account/age eligibility or operational health without fresh verification. README is stale. |
+| project:trading-tools | Trading Tools — trading decision-support workspace | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl | Purpose and product boundaries: repository/portfolio source-supported. Current features and data freshness: unverified. | No profitability, predictive accuracy, investment performance, guaranteed outcomes, execution or financial-advice claims. |
+| project:meayu | Meayu — personalized digital-experience platform | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl | High-level purpose and V0 foundation stage: owner-approved and repository-supported. | Exclude private architecture, roadmap, contracts, implementation details and unsupported capability claims. |
+| project:craftmish | Craftmish — knowledge and learning system | public | name, purpose, lifecycle, verifiedCapabilities, repositoryUrl | Main source supports learning areas, roadmaps, skills/concepts and a browser CSS practice lab. Runtime not tested. README stale. | No full LMS, learner accounts, certifications or persistent learner-progress claims. |
+| project:testing-ground | Testing Ground — controlled technology experimentation environment | limited | name, purpose, lifecycle, previewAccess, verifiedCapabilities, repositoryUrl | Main source supports experiment registry, controlled Inalpha experiment records and preserved evidence. Preview runtime not tested. | Access-restricted preview. No general public access, general-purpose benchmark or production LLM/market-evaluation claims. |
+| project:auren | AUREN — fictional storefront demonstration | public | name, purpose, classification, websiteUrl, repositoryUrl | Portfolio and repository source support storefront-demo purpose; fictional limitation owner-approved. | Must state fictional/demo only; not an operating commerce business. No real checkout, payment, fulfilment or live-inventory claims. |
+| project:fake-os | Fake OS — browser desktop simulation | limited | name, purpose, classification, repositoryUrl | Repository supports browser desktop simulation. Deployment availability conflicted/unverified. | Not a real operating system. Do not claim currently live or unavailable until deployment is checked. |
+| project:tgg-hub | TGG HUB — independent product ecosystem / umbrella layer | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl | Owner-approved identity/positioning; public README provides supporting overview but may be stale. | Do not imply unified account/authentication exists; exclude private ecosystem plans and internal product details. |
+| project:alvora | ALVORA — self-hosted developer-cloud platform | limited | name, purpose, lifecycle, availability | Owner-approved 2026-12-15; planning/architecture and unavailable status. | Not implemented or production-ready. Exclude architecture, resource models, deployment plans, technical specifications and implementation details. |
+| project:buildtrace | BuildTrace — project-memory and continuity platform | limited | name, purpose, lifecycle, repositoryUrl | README says pre-implementation; Phase 0 validation is next milestone. | Not a usable or deployed application. Do not claim implemented capabilities. |
+| project:nexvarin | NEXVARIN — infrastructure engineering project | limited | name, purpose, lifecycle, repositoryUrl | Owner context and README support active engine development; production readiness not established. | Exclude engine architecture, security model, operational configuration and unfinished capability details. |
+| project:linkspan | LINKSPAN — integration and orchestration infrastructure | limited | name, purpose, lifecycle, repositoryUrl | Owner-selected public name and README support initial implementation/bootstrap stage. | Do not expose private architecture or claim completed capabilities. Name is not legally cleared or collision-free. |
+| project:clutchtopup | ClutchTopUp — commercial top-up service rebuild | limited | name, purpose, lifecycle, repositoryUrl | Owner-confirmed rebuild/planning state; current README title-only. | Do not disclose supplier, wallet, payment, pricing, commercial or internal rebuild details. Do not claim an operating service. |
+| project:ludivon | LUDIVON — gaming and technology publication | limited | name, purpose, lifecycle, repositoryUrl | README supports intended editorial scope and publishing technology. Launch, indexing and publication activity unverified. | Do not claim active publication, audience, indexing or regular output until checked. |
+| project:packetstorm | PacketStorm — interactive system architecture and traffic simulator | limited | name, purpose, classification, repositoryUrl | README documents simulator purpose/features. Deployment and runtime performance unverified. | Prototype/simulator only. No production-infrastructure, verified-performance or reliability claims. |
+| project:blackbox | BLACKBOX — incident-response and engineering-operations prototype | limited | name, purpose, lifecycle, availability | Owner-approved 2026-12-15; experimental prototype, not production-ready. | Exclude architecture, agent implementation, authorization, execution mechanisms and operational details. |
+| project:vortyx-t-0 | Vortyx-T-0 — event-driven decision-runtime prototype | limited | name, purpose, classification, repositoryUrl | Main source shows a control-room interface and event/state interaction. README title-only; broader behavior not verified. | Prototype only. No robustness, persistence guarantee, production behavior or autonomous decision-quality claims. |
+| project:ecotrack-js | EcoTrack.js — environmental activity-tracking web demo | limited | name, purpose, classification, repositoryUrl | README says activity capture exists; emissions calculation and permanent persistence are not implemented. | Preserve incomplete-functionality caveat. Do not claim calculated carbon footprint or durable storage. |
+| project:ecotrack-py | EcoTrack.py — Python carbon-footprint tool | limited | name, purpose, repositoryUrl | README describes transport, energy and diet inputs; calculation source and assumptions not inspected. | Do not claim accuracy or combine capabilities with EcoTrack.js. Relationship remains unresolved. |
+| project:pasinux | pasinux — hobby x86 OS kernel / systems-learning project | public | name, purpose, classification, repositoryUrl | README describes hosted simulator and freestanding x86 kernel; boot/runtime not independently tested. | Hobby/learning project, not a general-purpose production operating system. |
+| project:perpetual | Perpetual — self-updating dashboard and bounded self-repair experiment | limited | name, purpose, classification, repositoryUrl | README documents automated data refresh, tests and bounded repair design. Workflow health/live deployment unverified. | Experimental only. No reliable autonomous-repair or current live-operation claims without tests. |
+| project:self-updating-system | Self-Updating System — scheduled data pipeline and bounded self-repair experiment | limited | name, purpose, classification, repositoryUrl | README documents scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Workflow health unverified. | Experimental only. No reliable production automation or autonomous-repair claims. |
+| project:alder-grove-schools | Alder Grove Schools — fictional school website demo | public | name, purpose, classification, repositoryUrl | README explicitly states the school is fictional and not operating. | Every answer must preserve fictional/non-operating disclaimer. No real school services or enrolment claims. |
+| project:havenwell-pharmacy-demo | Havenwell Pharmacy Demo — fictional pharmacy website concept | public | name, purpose, classification, repositoryUrl | README supports frontend/demo purpose and explicitly says it is not an operating pharmacy. | Must state fictional/non-operating. No medicine ordering, prescription handling, patient accounts or clinical services. |
+| project:cv-studio | CV Studio — local-first browser CV creation workspace | public | name, purpose, verifiedCapabilities, repositoryUrl | Owner-confirmed standalone project; README/product docs describe local-first editing, templates, JSON import/export and browser print/PDF. Usability/output quality not independently tested. | No accounts, server-side CV storage, remote CV APIs or launch-quality claims. |
+| project:hello-world | Hello World — beginner learning site and practice-repository template | public | name, purpose, classification, repositoryUrl | README documents lessons/exercises for Git, GitHub and software-development basics. | Educational resource, not a commercial product. Describe only documented learning content. |
+| project:trading-signal-dropper | Trading Signal Dropper — rule-based trading-signal experiment | limited | name, purpose, classification, repositoryUrl | Repository metadata/source directories establish an experiment candidate; implementation state/live operation unverified. | No performance, profitability, reliability, live-operation, user-outcome or financial-advice claims. |
+
+## 4. Related records that are not standalone owned products
+
+| Record ID | Entity | Candidate allowed fields | Treatment |
+|---|---|---|---|
+| component:agore-android | Agore-Android | name, relationship, repositoryUrl | Component/companion under Agoré unless owner establishes an independent product. |
+| contribution:inalpha-pr-257 | Inalpha contribution | repositoryName, contributionSummary, pullRequestUrl, attribution | External contribution, not an owned product. Re-fetch and verify PR #257 merge state and exact scope before ingestion. |
+| collaboration:beyond-the-page | Beyond the Page | None in initial MVP | Excluded from initial AI answers. Preserve collaborator story ownership and text-only permission if separately reconsidered. |
+
+The portfolio repository and profile identity repositories are not standalone product records.
+
+## 5. Global retrieval constraints
+
+- Only public or limited records can enter a public corpus; each field must also be explicitly allowlisted.
+- Unverified or conflicted fields are not retrieved as current facts.
+- Owner-confirmed facts are never described as independently tested.
+- A URL in a README or portfolio record is not evidence that a deployment is reachable.
+- Private/internal project names, private GitBook material, private repository paths, personal context and prior conversations are excluded from public retrieval.
+- No direct contact details are included; visitors should be directed to the public Contact page.
+- /character and /world are excluded from this corpus.
+- Partner and affiliate relationships are excluded from the initial MVP corpus.
+- Answers about experiments, fictional demos, prototypes, unfinished products or restricted previews must retain their limitations.
+- Model output cannot widen disclosure or field allowlists.
+
+## 6. Readiness status
+
+**Not ready for ingestion.** Remaining work:
+1. Complete deployment/runtime checks where public availability or behavior is material.
+2. Resolve Agoré and Fake OS source/deployment conflicts.
+3. Verify current Trading Tools behavior and external-data limitations.
+4. Verify LUDIVON publication state and EcoTrack.py calculation source.
+5. Re-fetch Inalpha PR #257 and validate exact merged contribution scope.
+6. Attach exact source IDs, line ranges/commit SHAs, review dates and expiry policy to each fact.
+7. Validate records against the versioned manifest schema and test that no denied field can enter visitor context.
+
+No application implementation or deployment is authorized by this draft.
