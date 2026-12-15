@@ -117,6 +117,32 @@ export async function POST(request: NextRequest) {
     return jsonError(400, "Please remove email addresses or phone numbers before sending a question.");
   }
 
+  if (/\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(message)) {
+    const contactRecord = publicKnowledgeCorpus.find(
+      (record) => record.recordId === "capability:contact-page"
+    );
+    const contactSource = contactRecord?.sources.find(
+      (source) => source.sourceId === "src:portfolio:contact-page" && source.uri
+    );
+
+    if (contactRecord && contactSource?.uri) {
+      return NextResponse.json({
+        status: "answered",
+        answer: "Use the public Contact page for written enquiries. This assistant does not provide direct contact details.",
+        sources: [{
+          sourceId: contactSource.sourceId,
+          title: contactRecord.name,
+          uri: contactSource.uri
+        }]
+      }, {
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff"
+        }
+      });
+    }
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL;
   if (!apiKey || !model) {
