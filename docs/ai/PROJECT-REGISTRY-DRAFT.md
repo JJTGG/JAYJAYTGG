@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 2.6  
+**Version:** 2.7  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -24,10 +24,10 @@ These eight records already exist in `lib/portfolio/projects.ts`. Their existing
 |---|---|---|---|
 | Agoré | Beta | Public | Existing record says 18+ social platform; privacy-policy and current capability verification remain open. |
 | AI Arena | Beta | Public | Owner confirms the public beta is accessible. Current repository source contains BYOK and Hosted paths; README is stale and describes the older BYOK-only phase. Do not assert detailed live capabilities without runtime verification. |
-| Trading Tools | Beta | Public | Active development continues. README describes a trading decision-support workspace. READY production deployment matches latest inspected main commit. Current features and market-data freshness remain unverified; public AI disclosure remains limited to name and high-level purpose. |
+| Trading Tools | Beta | Public | Active development continues. README describes a trading decision-support workspace. READY production deployment matches latest inspected main commit. Source inspection identifies Twelve Data integration for quote, symbol-search, time-series and currency-conversion routes, but live behavior and data freshness remain unverified; quote responses expose no as-of timestamp. Public AI disclosure remains limited to name and high-level purpose. |
 | Meayu | In development | Public | Public marketing/product foundation exists. Current main README describes V0 Foundation. Latest observed READY production deployment predates current main; do not present current source capabilities as deployed. Private architecture and planning material are not public AI sources. |
 | Craftmish | In development | Public | Main-branch source supports learning content, roadmaps, skills and a browser-based CSS practice lab; README is stale, runtime not independently checked. |
-| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source review supports a controlled experimentation environment with preserved experiment evidence. READY production deployment matches main, but available evidence does not establish enforcement of the approved restricted-preview policy. Do not publish access claims or preview links until protection is corrected and tested. |
+| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source review supports a controlled experimentation environment with preserved experiment evidence. READY production deployment matches main. Vercel metadata shows SSO excludes the attached `testing-ground-gilt.vercel.app` project domain, while password and trusted-IP restrictions are disabled; this appears to leave the intended restricted-preview policy unenforced on that domain. Direct HTTP testing remains outstanding. Do not publish access claims or preview links; remediation requires authorization. |
 | AUREN | Experiment | Public | Fictional storefront demo; not a functioning commerce backend. |
 | Fake OS | Experiment | Unavailable | Browser desktop simulation; deployment is unverified. Do not describe it as a real operating system. |
 
