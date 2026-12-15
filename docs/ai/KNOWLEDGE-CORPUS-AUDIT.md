@@ -1,0 +1,227 @@
+# JAYJAYTGG AI Knowledge Corpus Audit
+
+**Document:** AI Knowledge Corpus Audit  
+**Version:** 0.1  
+**Status:** Technical audit complete; owner content verification pending  
+**Repository:** `JJTGG/JAYJAYTGG`  
+**Branch:** `JJTGG-patch-1`  
+**Audit date:** 2026-12-15  
+**Related specification:** `docs/ai/AI-INTEGRATION-MASTER-SPECIFICATION.md`
+
+## 1. Purpose
+
+This audit identifies existing portfolio content sources that could support the first Gemini-powered Portfolio Intelligence capability. It distinguishes technically available content from content that is actually approved, current, and safe to provide to an AI model.
+
+**Important:** public visibility does not automatically mean every field should be placed in the model context. This audit does not authorize private-source ingestion, visitor-data retention, new infrastructure, or application changes.
+
+## 2. Existing content architecture
+
+### 2.1 Structured portfolio records
+
+Primary sources:
+- `lib/portfolio/projects.ts`
+- `lib/portfolio/types.ts`
+- `lib/portfolio/index.ts`
+- `lib/portfolio/contributions.ts`
+- `lib/portfolio/collaborations.ts`
+- `lib/portfolio/partners.ts`
+
+The project schema already models:
+- Stable slug and project name.
+- Description and short description.
+- Category and lifecycle.
+- Availability and publication level.
+- Status label.
+- Website and repository URLs.
+- Technologies, capabilities and limitations.
+- Evidence links.
+- TGG HUB ecosystem association.
+
+The `publicProjectRecords` export excludes records marked `Archive / Private`, `Private`, or `Internal`. The legacy adapter in `lib/projects.ts` drops several fields, including technology lists, limitations, availability and evidence. It must not be the primary AI knowledge source.
+
+**Recommendation:** derive AI project knowledge from the typed portfolio records, using an explicit field allowlist and an explicit per-record approval/verification manifest. Do not serialize every field automatically.
+
+### 2.2 Public routes and supporting sources
+
+| Source | Content | AI corpus decision |
+|---|---|---|
+| `app/page.tsx` | Public portfolio positioning and featured project links | Candidate; verify claims and derive short profile summary |
+| `app/about/page.tsx` | Journey, capabilities and working principles | Candidate; timeline and skill claims need owner verification |
+| `lib/portfolio/projects.ts` | Eight structured project records | Candidate source; per-project verification required |
+| `lib/portfolio/contributions.ts` | Inalpha PR contribution with scope and exclusions | Strong candidate; verify PR evidence and preserve scope boundaries |
+| `lib/portfolio/collaborations.ts` | Beyond the Page collaboration and attribution | Candidate; preserve owner attribution and text-only permission |
+| `lib/portfolio/partners.ts` | Partner, affiliate and referral relationships | Exclude from initial general project Q&A; if later included, require neutral language and mandatory commercial disclosures |
+| `app/activity/page.tsx` | Contribution calendar and limited recent public events | Do not treat as complete history or authoritative milestone archive |
+| `app/contact/page.tsx` | Contact instructions and hardcoded email address | Do not put email address in model context; direct visitors to the Contact page |
+| `app/tgg-hub/page.tsx` | Selected TGG HUB ecosystem projects | Candidate only for claims visible on that page; not a complete ecosystem catalogue |
+| `/character` | Explicitly excluded route | Never ingest or modify |
+| `/world` | Separate world experience | Exclude from this AI corpus unless separately approved |
+
+## 3. Current project catalogue inventory
+
+The current `projectRecords` array contains eight records. These are portfolio catalogue entries, not a complete inventory of every public repository or every project the owner has worked on.
+
+| Project | Recorded lifecycle | Recorded availability | Current AI ingestion decision |
+|---|---|---|---|
+| Agoré | Beta | Public | Hold for owner verification of current status, privacy-policy state and current capabilities |
+| AI Arena | Beta | Public | Hold; current record says Public BYOK, but a more recent project status says the public experience is currently unavailable |
+| Trading Tools | Beta | Public | Hold for current feature, integration and market-data limitation verification |
+| Meayu | In development | Public | Hold for current implementation status and disclosure scope; do not ingest private architecture/planning material |
+| Craftmish | In development | Public | Hold for current route, feature and availability verification |
+| Testing Ground | In development | Preview | Hold; access-restricted and must be described as such |
+| AUREN | Experiment | Public | Candidate after confirming the illustrative catalogue and non-commerce limitations remain accurate |
+| Fake OS | Experiment | Unavailable | Do not describe as currently live; repository-only historical/experimental description may be considered after owner review |
+
+No project is automatically approved for the initial AI corpus by this audit. A public project record can be stale even when it is structurally valid.
+
+### 3.1 Catalogue gaps requiring an owner decision
+
+The current catalogue does not include several public or active project/repository names known elsewhere in the owner's work:
+- BuildTrace
+- NEXVARIN
+- LINKSPAN
+- ClutchTopUp
+- TGG HUB's own ecosystem repository
+
+Their omission may be intentional. Do not automatically add them to the portfolio or AI corpus. The owner must decide whether each belongs in the public portfolio, and if so, what public-safe description, status and evidence may be used.
+
+Other private, paused, experimental or internal projects must not be inferred into the corpus merely because they appear in prior planning conversations or private documentation.
+
+## 4. Material consistency and freshness issues
+
+### 4.1 AI Arena status conflict
+
+The current project record describes AI Arena as a public Beta BYOK experience and includes a public website URL. A more recent project status indicates that AI Arena is currently unavailable and further work is postponed.
+
+**Action:** exclude AI Arena from live-status answers until the owner verifies the current public URL, availability and exact status. Historical descriptions may be retained only with an explicit as-of date and clear historical framing.
+
+### 4.2 About-page timeline
+
+The About page currently states that the programming journey began in 2019. Other owner-provided career context places the beginning around 2018.
+
+**Action:** owner must confirm the intended public date. Until then, omit the exact start year from AI answers.
+
+### 4.3 Project lifecycle versus current deployment
+
+The project schema separates lifecycle from availability, which is useful and must be preserved. A project can be in development while its marketing page is public, or be an experiment with no verified deployment.
+
+**Action:** answers must distinguish:
+- lifecycle (what stage the project is in);
+- availability (whether a public site or preview is accessible);
+- publication level (whether the portfolio chooses to feature it);
+- evidence freshness (when the underlying fact was last checked).
+
+Do not compress these dimensions into one generated status label.
+
+### 4.4 Activity-feed limitations
+
+The Activity page uses a third-party contribution calendar service and GitHub's limited public events feed. The page itself correctly warns that the event list is not a complete archive.
+
+**Action:** the AI may link to the Activity page or describe its displayed data as a limited public feed. It must not use the feed to assert complete project history, exact work hours, feature completion or a comprehensive milestone timeline.
+
+## 5. Special content boundaries
+
+### 5.1 Open-source contribution
+
+The Inalpha contribution record is unusually well-scoped: it identifies the merged PR, commit, contribution scope, work explicitly outside scope and verification notes.
+
+Potential AI use:
+- Explain the exact contribution.
+- Distinguish the proposed accounting contract and integration test from runtime accounting implementation.
+- Link directly to the public PR.
+
+Before ingestion, verify the PR is still accessible and that all quantitative claims remain accurate. Do not imply project ownership or maintainership.
+
+### 5.2 Collaboration attribution
+
+The Beyond the Page record explicitly assigns story ownership to the collaborator and limits permitted public presentation to text. Preserve that attribution. Do not ingest story text, screenshots, photographs or other project media.
+
+### 5.3 Partner relationships
+
+The Partners page includes affiliate/referral relationships and tracked destination URLs. AI must not present these relationships as endorsements, recommendations or evidence of product quality.
+
+For the initial MVP:
+- Exclude referral URLs from the model corpus.
+- Do not recommend brokers, exchanges, trading products or financial services.
+- If a visitor asks about a listed relationship, direct them to the Partners page and its disclosures.
+- Preserve the difference between partner, affiliate and referral-programme labels.
+
+### 5.4 Contact information
+
+The Contact page currently contains a hardcoded email address. Do not place the address in model context or generate it in AI responses. For contact questions, link to `/contact`. This keeps contact details controlled by the normal page and avoids a stale duplicate in the AI corpus.
+
+## 6. Proposed initial corpus boundary
+
+The first Portfolio Intelligence MVP should be deliberately narrow.
+
+### Include after owner verification
+- A short professional profile derived from approved public About-page content.
+- Project records explicitly approved for AI use.
+- Approved technology, capability and limitation fields.
+- Public website, portfolio-record and repository links.
+- The verified Inalpha contribution record, with exact scope and PR link.
+- The Beyond the Page collaboration summary with explicit attribution, if the owner wants collaboration questions supported.
+
+### Exclude initially
+- All private repositories, private documentation and internal planning.
+- All unverified or stale project records.
+- Contact email addresses and direct personal contact details.
+- Affiliate/referral tracking URLs and financial-product recommendations.
+- Original third-party creative content and restricted media.
+- Raw GitHub event payloads as a purported complete history.
+- `/character` and `/world` content.
+- Prior conversation history or personal memories as a source for visitor-facing answers.
+
+The model should not receive this audit document as visitor-facing knowledge. It is an internal curation and governance artifact.
+
+## 7. Knowledge manifest requirements
+
+Before enabling Gemini, introduce an explicit manifest for each approved knowledge record. At minimum it should include:
+- Stable knowledge ID.
+- Record type and associated project slug, where applicable.
+- Approved content fields.
+- Approved source references.
+- Owner-review status.
+- `verifiedAt` timestamp.
+- Optional review-by date or maximum freshness period.
+- Public-use permission.
+- Explicit exclusions or claim boundaries.
+
+For project records, a record should be excluded from current-status answers when its verification date is missing or outside the approved freshness window. Historical facts can remain available when clearly dated and source-linked.
+
+The manifest should reference existing source records rather than duplicate their full content. Retrieval must apply field-level allowlists and must never include unapproved fields by default.
+
+## 8. Implementation implications
+
+1. Keep the existing portfolio records as the primary content source.
+2. Do not use `lib/projects.ts` as the AI source because it is a reduced legacy projection.
+3. Add an explicit AI knowledge manifest and deterministic retrieval layer only after owner content approval.
+4. Do not introduce embeddings or a vector database for the initial corpus.
+5. Do not fetch GitHub repositories dynamically for every visitor question.
+6. Treat any future automated repository ingestion as a separate pipeline with a strict public-repository allowlist, field filtering, source URLs, timestamps and review gates.
+7. Validate model-returned source IDs against the exact set retrieved for that request. Never accept model-invented URLs as citations.
+8. Keep visitor questions and generated answers out of the durable knowledge corpus.
+
+## 9. Owner review required
+
+The following items need owner confirmation before Phase 1:
+
+1. Confirm the public programming-start year used on the About page (2018 or 2019, or omit the year).
+2. Confirm AI Arena's current public availability and whether it should remain a featured portfolio project while unavailable.
+3. Review the current public status and limitations for Agoré, Trading Tools, Meayu, Craftmish, Testing Ground, AUREN and Fake OS.
+4. Decide whether BuildTrace, NEXVARIN, LINKSPAN, ClutchTopUp and TGG HUB should be represented in the public portfolio and AI corpus. No automatic inclusion.
+5. Confirm whether the Inalpha contribution and Beyond the Page collaboration should be available to AI answers.
+6. Confirm whether partner-relationship questions should be supported at all; default recommendation is to keep partner details outside the initial MVP corpus.
+7. Approve the exact professional profile summary and capability claims that Gemini may use.
+
+## 10. Audit conclusion
+
+The portfolio already has a useful structured content foundation. A separate vector database or duplicated project database is not justified for the initial MVP.
+
+The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
+
+**Audit result:** technical sources identified; initial corpus boundary proposed; owner verification required; no portfolio code or content changed.
+
+---
+
+**Implementation state:** No Gemini integration, AI knowledge manifest, new dependency, credential, database or deployment change was made by this audit.
