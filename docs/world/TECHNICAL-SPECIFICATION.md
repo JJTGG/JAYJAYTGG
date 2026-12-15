@@ -42,14 +42,14 @@ The initial logical registry contains eight projects:
 | NEXVARIN | `JJTGG/NEXVARIN` — core engineering, systems and deployment infrastructure |
 | BuildTrace | `JJTGG/BuildTrace` — build and project traceability infrastructure |
 | LINKSPAN | `JJTGG/LINKSPAN` — integration, orchestration and connectivity infrastructure |
-| TGG HUB | Ecosystem coordination and central hub; no dedicated `TGG HUB` repository was found in the accessible `JJTGG` repositories, so it is a logical world location and must not ingest events until its source repository is explicitly identified |
+| TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` — central ecosystem coordination and hub facility |
 | Trading Tools | `JJTGG/trading-tools` — decision-support and analytical facility
 
 Registry rules:
 
-- The seven code repositories listed above were verified against the authenticated `JJTGG` GitHub account on 2026-12-15; all are public and not archived at verification time. Default branches: `main` except `JJTGG/BuildTrace`, whose default branch is `master`.
+- Seven project repositories are under the `JJTGG` account; the eighth, `TGG-HUB-Ecosystem/tgg-hub`, is under the separate `TGG-HUB-Ecosystem` GitHub organisation. All eight repositories were verified on 2026-12-15 as public and not archived at verification time. Default branches: `main` except `JJTGG/BuildTrace`, whose default branch is `master`.
 - `JJTGG/trading-tools` is confirmed to exist. Its README describes a trading decision-support workspace, and the repository reports active development.
-- TGG HUB remains an approved eighth world identity, but no dedicated repository named TGG HUB or TGG-DIGITAL-HUB was found in the accessible repositories. Represent it as the ecosystem's central hub without GitHub event ingestion until the owner identifies the correct source repository.
+- TGG HUB's event source is `TGG-HUB-Ecosystem/tgg-hub` (repository ID `1365053935`, default branch `main`). Track it as a separate organisation-owned source, not as a repository under `JJTGG`.
 - Repository visibility and status can change; verify again before enabling ingestion.
 - Each project requires an explicit repository allowlist entry and an approved mapping to a world location.
 - A registered project may be inactive, paused, unavailable or under redevelopment. Its state must reflect verified facts; registration does not imply active development.
@@ -219,7 +219,7 @@ Performance thresholds must be measured on a defined representative device matri
 - Define the world blockout, region layout, project-location mapping and camera/control model.
 - Prototype Three.js / React Three Fiber inside the current application.
 - Validate mobile and desktop rendering, asset loading and performance.
-- Verify all eight repository identities; Trading Tools remains blocked until verified.
+- Verify all eight repository identities and their organisation ownership before enabling ingestion.
 - Specify GitHub ingestion, shared persistence and simulation clock semantics.
 - Review asset licensing, hosting and cost before acquisition or generation.
 
@@ -273,7 +273,7 @@ Production deployment requires separate explicit authorization.
 
 The product direction is approved. The following implementation details must be resolved during Phase 0 rather than assumed:
 
-1. TGG HUB's source repository, if it should contribute GitHub events; seven code repositories are verified, while TGG HUB currently remains a logical central-hub location only.
+1. Confirm the ingestion access path and permissions for the cross-organisation TGG HUB source, `TGG-HUB-Ecosystem/tgg-hub`.
 2. Exact world dimensions, region names, terrain layout and initial landmarks.
 3. Representative device matrix and minimum graphics profile.
 4. Final rendering library versions and WebGPU fallback behaviour.
@@ -296,6 +296,6 @@ Technical adjustments may be made when prototypes or testing expose genuine cons
 ---
 
 **Baseline:** Approved by the project owner on 2026-12-15.
-**Repository verification update:** Seven project repositories verified on 2026-12-15; TGG HUB remains a logical central hub without an identified event-source repository.
+**Repository verification update:** Eight project repositories verified on 2026-12-15 across two GitHub owners: seven under `JJTGG` and `TGG-HUB-Ecosystem/tgg-hub` under the separate `TGG-HUB-Ecosystem` organisation.
 **Cost policy:** Free-first; paid services and assets require separate explicit approval.
 **Implementation status:** Not started by this document.
