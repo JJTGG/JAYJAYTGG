@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.9  
+**Version:** 1.0  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts recorded in factual verification register; field-level knowledge manifest design prepared  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -138,7 +138,7 @@ These are conservative defaults for review, not final owner approvals:
 
 ## 9. Known consistency warnings
 
-1. AI Arena's existing portfolio record says Public BYOK, while the more recent owner-confirmed status is unavailable. The registry must preserve both as dated facts and use the newer status for current answers.
+1. AI Arena is publicly accessible in beta, per the owner's correction on 2026-12-15. The previous audit's Unavailable conclusion was incorrect. Verify the live beta and BYOK/model capability details before expanding claims.
 2. The TGG HUB README describes ClutchTopUp as “Coming Soon”; this is stale relative to the later rebuild direction. Do not repeat it as current.
 3. The current portfolio catalogue is a curated subset, not a complete project inventory.
 4. Repository names and README text do not prove ownership of all underlying creative work, current deployment availability, production readiness, user adoption, or completed capabilities.
