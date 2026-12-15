@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 1.4  
+**Version:** 1.5  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -50,8 +50,8 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | README says activity capture is implemented, but emissions calculation and persistence are not. |
 | EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint toolkit | Source contains transport/energy/diet calculations, an in-memory activity tracker and summaries, plus a separate provenance-aware Decimal factor registry and initial factor-catalog persistence design. Default simple-path factors are illustrative, no production-approved factor dataset is bundled, and durable activity persistence is not implemented. Keep separate from EcoTrack.js. |
 | pasinux | `JJTGG/pasinux` | Hobby x86 operating-system kernel | README describes a hosted simulator and freestanding kernel with boot, scheduling, networking and filesystem work. Verify current state before making present-tense claims. |
-| Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | README describes automated data refresh, testing and bounded repair. Verify live deployment and current automation before claims. |
-| Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | README describes scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Verify current workflow state. |
+| Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | Source defines periodic refresh/rotation and bounded repair. Two recent scheduled Pulse runs passed; this does not establish continuous uptime or reliable autonomous repair. Limited disclosure only. |
+| Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | Three latest inspected scheduled runs failed because `DATA_SOURCE_URL` was missing; tests were skipped. Current self-repair workflow creates an empty investigation PR, not a generated repair. Experimental and not verified as operating. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
 | Havenwell Pharmacy Demo | `JJTGG/havenwell-pharmacy-demo` | Fictional community-pharmacy website concept | Substantive Next.js/React/TypeScript multi-page frontend with responsive navigation and educational-content structure. README explicitly says it is not an operating pharmacy and has no medicine ordering, prescription handling, patient accounts or clinical services. Preserve the fictional/demo disclaimer and do not provide medical-service claims. |
 | CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Owner-confirmed standalone project. Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
