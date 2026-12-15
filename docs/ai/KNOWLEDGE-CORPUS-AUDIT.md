@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.4  
-**Status:** Technical audit complete; complete-coverage policy approved; first-pass repository classifications recorded; owner verification pending  
+**Version:** 0.5  
+**Status:** Technical audit complete; complete-coverage policy approved; first-pass repository classifications recorded; CV Studio classification owner-confirmed; remaining owner verification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -93,14 +93,13 @@ Do not infer public claims from private planning conversations or private docume
 
 The Project Registry Draft records a first-pass review of previously unresolved public repositories. The review confirms that repository inclusion does not automatically make every repository a standalone product:
 
-- **CV Studio** (`JJTGG/cv-generator`) is a substantive local-first browser CV workspace candidate. Its README, product requirements and architecture documentation describe implemented document editing, local persistence, templates and import/export. Usability, print-output and launch-quality verification remain open.
+- **CV Studio** (`JJTGG/cv-generator`) is an owner-confirmed standalone project. Its README, product requirements and architecture documentation describe a substantive local-first browser CV workspace with implemented document editing, local persistence, templates and import/export. Usability, print-output and launch-quality verification remain open.
 - **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
 - **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) is a trading-signal experiment candidate based on package metadata and repository structure. Trading performance, profitability, live operation and reliability are not established.
 - **Super Coin Viewer** (`JJTGG/Super-coin-viewer`) is a small coin-price viewing prototype candidate; current data coverage and deployment are unverified.
 - **Prospect Scout** (`JJTGG/prospect-scout`) contains a small MVP archive but lacks a meaningful description; purpose and capabilities remain unresolved.
 - **Vortyx-T-0** and **ALVORA** remain unclassified because available descriptions are title-only. Framework or repository structure is not enough to infer product purpose.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
-- **bhigfhavee-portfolio** is another person's graphic-design portfolio implementation. Preserve attribution and ownership boundaries; do not treat it as an independently owned JAYJAYTGG product.
 
 These classifications are provisional and do not grant public-answer permission. Per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review.
 
@@ -245,7 +244,7 @@ The portfolio already has a useful structured content foundation. A separate vec
 
 The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
 
-**Audit result:** technical sources identified; complete project-coverage policy approved; public repository discovery registry drafted; private/internal details kept out of this public repository; owner classification and freshness verification remain pending; no portfolio application code or public content changed.
+**Audit result:** technical sources identified; complete project-coverage policy approved; public repository discovery registry drafted; CV Studio confirmed by owner as a standalone project; private/internal details kept out of this public repository; remaining owner classification and freshness verification remain pending; no portfolio application code or public content changed.
 
 ---
 
