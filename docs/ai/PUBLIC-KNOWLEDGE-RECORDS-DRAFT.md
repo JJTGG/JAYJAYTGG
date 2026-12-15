@@ -103,7 +103,7 @@ These omissions are deliberate policy outcomes, not reasons to delay the impleme
 ### 6.2 Required before any record enters the production retrieval corpus
 
 1. Convert each selected candidate into a machine-readable record with a stable ID and exact field allowlist.
-2. Attach a stable source ID to every factual field. Record exact repository path/ref/commit or canonical public URL and observation date; use private owner-confirmation provenance only for facts approved on that basis.
+2. Attach a stable source ID to every factual field. Record exact repository path/ref/commit or canonical public URL and observation date. Owner-confirmed-only facts are suppressed; a mixed-provenance fact is public only when a public non-owner source independently supports it, and private confirmation provenance is stripped.
 3. Apply a defined review interval to time-sensitive facts. Expired facts are suppressed, not automatically refreshed or inferred.
 4. Validate the records against the versioned schema and reject unknown fields, duplicate IDs, invalid timestamps, missing provenance and disallowed disclosure levels.
 5. Test that internal/hold records, excluded fields, direct contact details and unapproved sources cannot enter model context.
