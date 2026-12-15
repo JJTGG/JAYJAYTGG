@@ -11,7 +11,7 @@
 
 The documentation and curation phase is closed. Phase A's typed knowledge contract and policy enforcement, Phase B's curated public corpus, and Phase C's Gemini provider adapter, protected Preview endpoint and assistant page are implemented on `JJTGG-patch-1`. The remaining work is owner-side Preview credential setup, live Gemini verification and Phase D evaluation.
 
-The owner has explicitly approved Phase B corpus population and Gemini integration. This approval covers branch-scoped application code, tests and documentation. It does not authorize paid usage, Production activation, public unauthenticated access, new infrastructure or deployment changes. The owner will configure the Preview API key directly in Vercel; the key must not be shared in chat or committed.
+The owner has explicitly approved Phase B corpus population and Gemini integration. This approval covers branch-scoped application code, tests and documentation. It does not authorize paid usage, Production activation, public unauthenticated access, new infrastructure or deployment changes. The owner will retrieve and configure the Preview API key directly in Vercel; the key must not be shared in chat or committed.
 
 **Target outcome:** a visitor-facing, read-only portfolio assistant that answers bounded questions about the public portfolio using approved, source-linked knowledge and a server-side Google Gemini integration.
 
@@ -58,7 +58,7 @@ The owner has explicitly approved Phase B corpus population and Gemini integrati
 1. Add the official `@google/genai` SDK (pinned to `3.9.0`) behind `lib/ai/providers/google-gemini.ts`.
 2. Keep the model ID configurable through the server-only `GEMINI_MODEL` environment variable; the initial candidate is `gemini-3.8-flash`, subject to account/project eligibility.
 3. Confirm Free-tier access and quotas in the owner's Google AI Studio project before making a live request. Do not silently fall back to paid usage.
-4. Keep `GEMINI_API_KEY` server-side and scoped to Preview. The integration code is ready, but the key has not been created, configured or used.
+4. Keep `GEMINI_API_KEY` server-side and scoped to Preview. The integration code is ready; no key has been provided to the repository or configured in Vercel.
 5. Add request validation, input-size limits, timeouts, bounded output, error handling and safe fallback.
 6. Do not store full visitor prompts/responses by default.
 7. Show just-in-time disclosure that requests are processed by Google Gemini and accurately describe the selected tier's data-use terms. Do not invite secrets or sensitive personal data.
@@ -66,7 +66,9 @@ The owner has explicitly approved Phase B corpus population and Gemini integrati
 
 **Exit gate:** code-level checks pass in run `49650384027` (typecheck, 26 tests and build). Live Gemini, credential isolation, quota/error behavior and actual Preview access tests remain pending the owner's Preview environment setup.
 
-### Phase D — Evaluation and visitor experience
+### Phase D — Evaluation and visitor experience (not yet authorized)
+
+A Preview-only page and homepage entry point exist as a protected test surface. Broader visitor-experience work remains separate.
 
 1. Create and run a fixed evaluation set covering project discovery, status, limitations, comparisons, unknown questions, prompt injection and disclosure-boundary probes.
 2. Score factual correctness, citation validity, abstention, privacy-boundary compliance, latency and failure handling.
@@ -96,12 +98,12 @@ No production or access-control setting is to be changed as part of this evidenc
 
 The following approvals remain distinct:
 
-1. **Implementation authorization:** Phase A code, tests and branch-scoped CI are approved and complete. Phase B and later work require explicit authorization before implementation.
-2. **Credential authorization/setup:** required before creating or configuring Gemini credentials or environment variables.
-3. **Cost authorization:** required before any paid model, service, plan, hosting upgrade or recurring charge.
-4. **Production authorization:** required before enabling the endpoint for public unauthenticated visitors or deploying the feature to production.
+1. **Implementation authorization:** Phase A, Phase B and Gemini integration code are explicitly approved and implemented on `JJTGG-patch-1`. Phase D evaluation and broader visitor-experience work remain outside the current approval.
+2. **Credential setup:** the owner will create/retrieve the Gemini key and configure `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_VISITOR_ASSISTANT_ENABLED` in Vercel Preview only. The key must not be shared in chat or committed.
+3. **Cost authorization:** no paid model, service, plan, hosting upgrade or recurring charge is approved.
+4. **Production authorization:** enabling the endpoint for public unauthenticated visitors or deploying the feature to Production still requires separate explicit approval.
 
-Approval of this document or the prior owner-review package does not imply any of these permissions.
+The approval recorded on 2026-12-15 covers Phase B and Gemini integration code only; it does not extend to paid usage, Production activation or the remaining Phase D work.
 
 ## 6. Completion criteria
 
