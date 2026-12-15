@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 1.6  
+**Version:** 1.7  
 **Status:** Owner approval complete; source reconciliation identified material conflicts; factual verification register and manifest design prepared; implementation safeguards remain outstanding  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -241,7 +241,7 @@ The owner approved the consolidated classifications, disclosure boundaries, attr
 2. Preserve AI Arena's Public + Beta status per the owner's correction. Verify the live application and detailed BYOK/model behavior before describing specific capabilities.
 3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; independently verify deployment and feature behavior. Craftmish and Testing Ground capability descriptions are now source-supported, but their public runtimes remain unverified.
 4. Complete evidence and freshness checks for all approved project candidates using the Factual Verification Register. Testing Ground and Craftmish source evidence has been checked; README files are stale and should not be treated as current. Their disclosure boundaries are approved; claims still require source support.
-5. Re-fetch Inalpha PR #257 and verify merge state and scope. Beyond the Page remains excluded from initial AI answers under the approved package.
+5. Inalpha PR #257 merge state and exact contribution scope are now verified; preserve the narrow documentation/test attribution. Beyond the Page remains excluded from initial AI answers under the approved package.
 6. Keep partner/affiliate/referral details outside the initial MVP corpus.
 7. Build the profile summary only from approved public About-page facts and corroborated capabilities; no unsupported seniority or duration claims.
 
