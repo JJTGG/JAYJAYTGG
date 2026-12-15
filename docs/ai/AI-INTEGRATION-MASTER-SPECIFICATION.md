@@ -598,7 +598,7 @@ No public AI feature should be enabled until:
 
 1. Gemini Developer API free-tier access and quotas are project/account-specific and can change. The public pricing page listing a model as Free-tier eligible does not prove this owner's project is eligible.
 2. Free-tier model use is subject to Google's product-improvement data-use terms; the visitor disclosure and public-only corpus are mandatory.
-2. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
+3. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
 3. Public GitHub activity endpoints do not provide a complete historical archive.
 4. Serverless rate limiting needs a deliberate implementation; a process-local counter is insufficient for reliable global enforcement.
 5. Existing project records may contain stale status or implementation claims and require an owner review.
