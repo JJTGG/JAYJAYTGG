@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 2.1  
+**Version:** 2.2  
 **Status:** Second evidence reconciliation completed; source-level corrections recorded; runtime access remains unverified; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -212,7 +212,7 @@ Read-only Vercel project, domain and deployment records were inspected on 2026-1
 | Agoré | 2026-12-13; commit `73f399ed366ff5a91fa8e734c0dbee21a9e32b28` | Exact match | `agore.vercel.app` verified | Recent production deployment of current main; corroborates owner-confirmed public site status. README and privacy-policy caveats remain. |
 | Trading Tools | 2026-10-05; commit `00b3c81ec889e236910f3d6a14e94ac2bbfecb01` | Exact match | `trading-tools-xi.vercel.app` verified | Production deployment record exists, but deployment is older; current feature/data behavior still unverified. |
 | Craftmish | 2026-10-28; commit `343acf70b0d9745df321f7d916540847c9c4f41d` | Exact match | `craftmish.vercel.app` verified | Production deployment record exists and matches current main; app behavior not functionally tested. |
-| Testing Ground | 2026-10-27; commit `520f15d753176b0029225256dd413a17db56da80` | Exact match | `testing-ground-gilt.vercel.app` verified | Vercel records a READY production deployment. Project SSO is configured for all deployments except custom domains; the listed custom domain is exempt from that SSO rule. This does not establish whether app-level access controls restrict visitors. Preserve the owner-approved restricted-preview boundary until app-level access is verified. |
+| Testing Ground | 2026-09-27; commit `520f15d753176b0029225256dd413a17db56da80` | Exact match | `testing-ground-gilt.vercel.app` verified | Vercel records a READY production deployment. Project SSO is configured for all deployments except custom domains; the listed custom domain is exempt from that SSO rule. This does not establish whether app-level access controls restrict visitors. Preserve the owner-approved restricted-preview boundary until app-level access is verified. |
 | AUREN | 2026-10-19; commit `4895a12a45880a2eb875a93f2b84c53fa91c097c` | Exact match | `auren-store-delta.vercel.app` verified | Production deployment record exists; fictional-demo disclaimer remains mandatory. |
 | CV Studio | 2026-12-10; commit `25713fc26126f9eddba8007c35d924ec8c48b6a0` | Exact match | `cv-generator-dusky-ten.vercel.app` verified | Recent production deployment record matches current main; usability and output quality still require testing. |
 | PacketStorm | 2026-11-26; commit `922496a0e56d78268c6b9145178f7bf5cb4a431a` | Exact match | `packetstorm-chi.vercel.app` verified | Production deployment record exists and matches current main; runtime performance not tested. |
