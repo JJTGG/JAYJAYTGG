@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 1.9  
+**Version:** 2.0  
 **Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
