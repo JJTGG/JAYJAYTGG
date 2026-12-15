@@ -40,7 +40,8 @@ export default function VisitorAssistant() {
     const message = question.trim();
 
     if (!message || loading) return;
-    if (!acceptedDisclosure) {
+    const isContactQuestion = /\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(message);
+    if (!isContactQuestion && !acceptedDisclosure) {
       setError("Review and accept the Google Gemini data-use notice before sending a question.");
       return;
     }
@@ -218,7 +219,7 @@ export default function VisitorAssistant() {
         <div className="mt-5 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
           <p className="text-sm font-semibold">Google Gemini data-use notice</p>
           <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-            Your question and selected public portfolio excerpts are sent to Google Gemini to generate an answer. This preview may use Google AI Studio&apos;s Free tier; Google may use Free-tier content to improve its products. Do not submit passwords, private information, contact details or sensitive personal data.
+            Questions about the portfolio are sent to Google Gemini with selected public excerpts to generate an answer. This preview may use Google AI Studio&apos;s Free tier; Google may use Free-tier content to improve its products. Do not submit passwords, private information, contact details or sensitive personal data. Contact requests are handled locally and are not sent to Gemini.
           </p>
           <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6">
             <input
@@ -245,7 +246,11 @@ export default function VisitorAssistant() {
           </p>
           <button
             type="submit"
-            disabled={loading || question.trim().length === 0 || !acceptedDisclosure}
+            disabled={
+              loading ||
+              question.trim().length === 0 ||
+              (!acceptedDisclosure && !/\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(question))
+            }
             className="min-h-11 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? "Thinking…" : "Send question"}
