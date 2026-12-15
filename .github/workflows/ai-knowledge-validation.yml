@@ -11,6 +11,9 @@ on:
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
+      - "docs/ai/IMPLEMENTATION-PLAN.md"
+      - "docs/ai/AI-INTEGRATION-MASTER-SPECIFICATION.md"
+      - "docs/ai/KNOWLEDGE-MANIFEST-DESIGN.md"
       - ".github/workflows/ai-knowledge-validation.yml"
   pull_request:
     branches:
@@ -21,6 +24,9 @@ on:
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
+      - "docs/ai/IMPLEMENTATION-PLAN.md"
+      - "docs/ai/AI-INTEGRATION-MASTER-SPECIFICATION.md"
+      - "docs/ai/KNOWLEDGE-MANIFEST-DESIGN.md"
       - ".github/workflows/ai-knowledge-validation.yml"
 
 concurrency:
