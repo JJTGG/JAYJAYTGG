@@ -243,6 +243,9 @@ test("rejects direct contact fields and embedded contact details", () => {
     }
   });
   assert.ok(validateKnowledgeRecord(embeddedPhone).some((error) => error.includes("direct-contact data")));
+
+  const contactMetadata = record({ tags: ["owner@example.com"] });
+  assert.ok(validateKnowledgeRecord(contactMetadata).some((error) => error.includes("tags contains direct-contact data")));
 });
 
 test("retrieves public records deterministically by alias, category and tag", () => {
