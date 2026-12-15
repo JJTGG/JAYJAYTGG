@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 2.2  
-**Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
+**Version:** 2.3  
+**Status:** Curation reference for the wider candidate inventory; a conservative 30-record subset is implemented in `lib/ai/public-records.ts` and validated; Testing Ground and owner-only facts remain excluded  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
 **Branch:** JJTGG-patch-1  
@@ -9,9 +9,9 @@
 
 ## 1. Purpose and use boundary
 
-This document converts owner-approved project classifications and first-pass evidence into candidate public knowledge records. It is a curation artifact for review and later implementation planning.
+This document converts owner-approved project classifications and first-pass evidence into candidate public knowledge records. It remains the curation reference for the wider candidate inventory. A conservative 30-record subset has been implemented in `lib/ai/public-records.ts`; not every candidate row or candidate field is enabled.
 
-It is not a production manifest or application data module; it does not authorize automatic ingestion of repository fields, prove deployment availability, permit disclosure of internal project records or private sources, or authorize application, credential, infrastructure or deployment changes.
+This document is not the application manifest and does not authorize automatic ingestion of repository fields, prove deployment availability, permit disclosure of internal project records or private sources, or authorize Production activation. Phase B corpus population and Gemini integration code have been separately approved and implemented on `JJTGG-patch-1`; credentials and live provider testing remain pending.
 
 The public corpus may contain only the records and fields listed here after their evidence gates pass. Any unlisted field is denied by default. Internal-only registry records are maintained separately and are intentionally not enumerated in this public document.
 
@@ -21,7 +21,7 @@ Each row is one candidate entity. The field allowlist is positive and exact. Evi
 
 | State | Meaning | Retrieval treatment |
 |---|---|---|
-| Owner-confirmed | Explicit owner statement or approval | May be used within the approved boundary; never described as independently tested. |
+| Owner-confirmed | Explicit owner statement or approval | Owner-confirmed-only facts are suppressed from public compilation. A mixed-provenance fact is eligible only when a public non-owner source also supports it; private confirmation provenance is stripped. |
 | Source-supported | Repository or public portfolio source directly supports the claim | May be used with limitations; does not establish live deployment. |
 | Corroborated | Multiple independent sources support the claim | May be used within their shared scope. |
 | Unverified | Evidence absent or not inspected | Do not retrieve as a current factual claim. |
@@ -86,7 +86,7 @@ The portfolio repository and profile identity repositories are not standalone pr
 
 ## 6. Readiness status
 
-**Curation baseline complete; candidate records are not enabled for retrieval.** The remaining work is divided into two classes so unresolved evidence does not hold the entire project indefinitely.
+**Curation baseline complete; a conservative 30-record subset is implemented and enabled only behind the protected Preview route.** The wider candidate inventory remains a review reference. Testing Ground is excluded pending access-control remediation. Unresolved evidence is handled through field suppression rather than optimistic inference.
 
 ### 6.1 Suppress or omit uncertain fields — not a project-wide blocker
 
@@ -112,4 +112,4 @@ These omissions are deliberate policy outcomes, not reasons to delay the impleme
 
 The 28 project records plus related component/contribution/collaboration records are curation entries, not 30 enabled AI facts. Their presence does not bypass these checks.
 
-No application implementation, credentials, paid service or deployment change is authorized by this draft.
+This draft is not an authorization instrument. Phase B corpus implementation and Gemini integration code are approved and implemented on `JJTGG-patch-1`. No API key has been received or used, no Gemini API request has been made, no Vercel environment variable has been changed, and no Production deployment or paid usage has been enabled.
