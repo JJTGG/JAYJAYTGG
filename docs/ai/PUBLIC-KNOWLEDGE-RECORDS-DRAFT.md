@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 2.1  
+**Version:** 2.2  
 **Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
@@ -86,13 +86,30 @@ The portfolio repository and profile identity repositories are not standalone pr
 
 ## 6. Readiness status
 
-**Not ready for ingestion.** Deployment metadata is now available for several projects, but this is not an HTTP or functional test. Remaining work:
-1. Complete deployment/runtime checks where public availability or behavior is material.
-2. Resolve Agoré and Fake OS source/deployment conflicts.
-3. Verify current Trading Tools behavior and external-data limitations.
-4. Verify LUDIVON's actual published content and deployment state; inspect and execute EcoTrack.py's tests and factor-engine validation in a controlled environment.
-5. Validate source IDs, review dates and expiry policy for every candidate fact.
-6. Attach exact source IDs, line ranges/commit SHAs, review dates and expiry policy to each fact.
-7. Validate records against the versioned manifest schema and test that no denied field can enter visitor context.
+**Curation baseline complete; candidate records are not enabled for retrieval.** The remaining work is divided into two classes so unresolved evidence does not hold the entire project indefinitely.
 
-No application implementation or deployment is authorized by this draft.
+### 6.1 Suppress or omit uncertain fields — not a project-wide blocker
+
+- **Agoré:** retain only name, purpose, paused-development context and approved public links. Omit capability, privacy-policy and live-availability claims until directly checked.
+- **Fake OS:** retain the bounded browser-desktop experiment description and repository link. Omit live/unavailable status until deployment is directly checked.
+- **Trading Tools:** retain name and high-level decision-support purpose only. Do not retrieve market quotes, live-data coverage, freshness, supported instruments, performance or profitability claims. Twelve Data is source-identified, but live provider behavior and quote freshness are not verified.
+- **Testing Ground:** retain name and high-level purpose only. Do not expose access state, preview URLs or any claim that the restriction is enforced. The owner-approved policy is restricted preview; deployment configuration indicates a likely enforcement gap. This project is excluded from the initial visitor corpus until the access-control gap is remediated and tested.
+- **Meayu:** retain name and high-level purpose only; do not present current-main capabilities as deployed while production deployment metadata is older.
+- **LUDIVON:** retain name and intended editorial scope only. Do not claim published articles, launch, indexing or audience while all inspected articles remain drafts and deployment is unverified.
+- **Other untested demos and prototypes:** retain only their explicitly approved bounded identity/purpose fields and their limitations. No live availability or runtime capability is inferred from CI or deployment metadata.
+
+These omissions are deliberate policy outcomes, not reasons to delay the implementation foundation.
+
+### 6.2 Required before any record enters the production retrieval corpus
+
+1. Convert each selected candidate into a machine-readable record with a stable ID and exact field allowlist.
+2. Attach a stable source ID to every factual field. Record exact repository path/ref/commit or canonical public URL and observation date; use private owner-confirmation provenance only for facts approved on that basis.
+3. Apply a defined review interval to time-sensitive facts. Expired facts are suppressed, not automatically refreshed or inferred.
+4. Validate the records against the versioned schema and reject unknown fields, duplicate IDs, invalid timestamps, missing provenance and disallowed disclosure levels.
+5. Test that internal/hold records, excluded fields, direct contact details and unapproved sources cannot enter model context.
+6. Validate model-returned citations against the exact source IDs retrieved for that request.
+7. Keep the initial corpus deliberately small. Add projects only when their own field-level evidence is ready; complete registry coverage does not require every project to be retrievable on day one.
+
+The 28 project records plus related component/contribution/collaboration records are curation entries, not 30 enabled AI facts. Their presence does not bypass these checks.
+
+No application implementation, credentials, paid service or deployment change is authorized by this draft.
