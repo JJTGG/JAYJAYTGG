@@ -44,7 +44,7 @@ fs.rmSync(outputDirectory, { recursive: true, force: true });
 
 test("compiles the curated public corpus with unique record and source IDs", () => {
   assert.equal(publicKnowledgeRecords.length, 31);
-  assert.ok(publicKnowledgeCorpus.length >= 25);
+  assert.equal(publicKnowledgeCorpus.length, 31);
   assert.equal(new Set(publicKnowledgeRecords.map((record) => record.recordId)).size, 31);
 
   const sourceIds = publicKnowledgeRecords.flatMap((record) =>
@@ -85,7 +85,9 @@ test("includes a Contact page route without exposing direct contact details", ()
   const contact = publicKnowledgeCorpus.find((record) => record.recordId === "capability:contact-page");
   assert.ok(contact);
   assert.equal(contact.facts.url.value, "https://jayjaytgg.vercel.app/contact");
-  assert.doesNotMatch(JSON.stringify(publicKnowledgeCorpus), /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  const serialized = JSON.stringify(publicKnowledgeCorpus);
+  assert.doesNotMatch(serialized, /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  assert.doesNotMatch(serialized, /(?:^|[^\d])(?:\+?\d[\s().-]*){9,15}\d?(?:$|[^\d])/);
 });
 
 test("keeps sensitive or unresolved project claims out of public facts", () => {
