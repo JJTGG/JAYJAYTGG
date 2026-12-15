@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.1  
-**Status:** Technical audit complete; owner content verification pending  
+**Version:** 0.2  
+**Status:** Technical audit complete; corpus policy approved; owner content verification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -39,7 +39,7 @@ The project schema already models:
 
 The `publicProjectRecords` export excludes records marked `Archive / Private`, `Private`, or `Internal`. The legacy adapter in `lib/projects.ts` drops several fields, including technology lists, limitations, availability and evidence. It must not be the primary AI knowledge source.
 
-**Recommendation:** derive AI project knowledge from the typed portfolio records, using an explicit field allowlist and an explicit per-record approval/verification manifest. Do not serialize every field automatically.
+**Recommendation:** derive AI project knowledge from typed portfolio records and a complete owner-maintained project registry, using an explicit field allowlist, disclosure classification and per-record verification manifest. Every project belongs in the knowledge architecture; project status or absence from the current portfolio catalogue is not a reason to omit its record. Do not serialize every field automatically.
 
 ### 2.2 Public routes and supporting sources
 
@@ -72,7 +72,7 @@ The current `projectRecords` array contains eight records. These are portfolio c
 | AUREN | Experiment | Public | Candidate after confirming the illustrative catalogue and non-commerce limitations remain accurate |
 | Fake OS | Experiment | Unavailable | Do not describe as currently live; repository-only historical/experimental description may be considered after owner review |
 
-No project is automatically approved for the initial AI corpus by this audit. A public project record can be stale even when it is structurally valid.
+All projects are to be represented in the AI knowledge architecture. Inclusion does not grant unrestricted public disclosure: each record must carry an explicit disclosure level and permitted fields. Public-facing answers may use only approved public or limited-disclosure material. Internal material remains inaccessible to the visitor-facing model. A public project record can be stale even when it is structurally valid.
 
 ### 3.1 Catalogue gaps requiring an owner decision
 
@@ -83,9 +83,9 @@ The current catalogue does not include several public or active project/reposito
 - ClutchTopUp
 - TGG HUB's own ecosystem repository
 
-Their omission may be intentional. Do not automatically add them to the portfolio or AI corpus. The owner must decide whether each belongs in the public portfolio, and if so, what public-safe description, status and evidence may be used.
+Their omission from the portfolio catalogue does not exclude them from the AI knowledge architecture. Create a project record for each after owner review, with a public-safe description, verified status, evidence and disclosure level. The AI knowledge registry should account for every project, including projects not featured in the public portfolio.
 
-Other private, paused, experimental or internal projects must not be inferred into the corpus merely because they appear in prior planning conversations or private documentation.
+Do not infer public claims from private planning conversations or private documentation. Such sources may help identify a project for registry completeness, but they do not become visitor-facing knowledge without explicit disclosure approval.
 
 ## 4. Material consistency and freshness issues
 
@@ -93,7 +93,7 @@ Other private, paused, experimental or internal projects must not be inferred in
 
 The current project record describes AI Arena as a public Beta BYOK experience and includes a public website URL. A more recent project status indicates that AI Arena is currently unavailable and further work is postponed.
 
-**Action:** exclude AI Arena from live-status answers until the owner verifies the current public URL, availability and exact status. Historical descriptions may be retained only with an explicit as-of date and clear historical framing.
+**Action:** retain AI Arena in the knowledge architecture. Until its current public availability is verified, answers must describe the availability as unverified or currently unavailable according to the latest owner-confirmed status; do not present the old Public BYOK label as current fact. Historical descriptions may be retained with an explicit as-of date and clear historical framing.
 
 ### 4.2 About-page timeline
 
@@ -150,11 +150,19 @@ For the initial MVP:
 
 The Contact page currently contains a hardcoded email address. Do not place the address in model context or generate it in AI responses. For contact questions, link to `/contact`. This keeps contact details controlled by the normal page and avoids a stale duplicate in the AI corpus.
 
-## 6. Proposed initial corpus boundary
+## 6. Approved corpus policy and initial public-answer boundary
 
-The first Portfolio Intelligence MVP should be deliberately narrow.
+The owner approved a complete project-coverage policy on 2026-12-15: every project must have a place in the AI knowledge architecture, including projects absent from the current portfolio catalogue and projects that are paused, unavailable, experimental, private or internal. No project is to be silently excluded.
 
-### Include after owner verification
+This is not blanket authorization to expose all project information. Every record must be classified by disclosure level, and the visitor-facing model may retrieve only explicitly approved fields. Internal-only records can exist for registry completeness while remaining inaccessible to public answer generation.
+
+### Include in the knowledge architecture
+- A registry record for every known project, with stable identity and owner-reviewed classification.
+- Public-safe professional profile and project information after owner verification.
+- Verified status, lifecycle, availability, capabilities, limitations and source evidence, with dates.
+- Projects missing from the current portfolio catalogue, after owner review of what may be disclosed.
+
+### Include in the initial public-answer corpus after owner verification
 - A short professional profile derived from approved public About-page content.
 - Project records explicitly approved for AI use.
 - Approved technology, capability and limitation fields.
@@ -162,9 +170,9 @@ The first Portfolio Intelligence MVP should be deliberately narrow.
 - The verified Inalpha contribution record, with exact scope and PR link.
 - The Beyond the Page collaboration summary with explicit attribution, if the owner wants collaboration questions supported.
 
-### Exclude initially
-- All private repositories, private documentation and internal planning.
-- All unverified or stale project records.
+### Keep inaccessible to the visitor-facing model initially
+- Private repositories, private documentation and internal planning unless specific fields are explicitly approved for public disclosure.
+- Unverified or stale claims as current facts; retain registry identity and mark status as unverified instead.
 - Contact email addresses and direct personal contact details.
 - Affiliate/referral tracking URLs and financial-product recommendations.
 - Original third-party creative content and restricted media.
@@ -187,7 +195,7 @@ Before enabling Gemini, introduce an explicit manifest for each approved knowled
 - Public-use permission.
 - Explicit exclusions or claim boundaries.
 
-For project records, a record should be excluded from current-status answers when its verification date is missing or outside the approved freshness window. Historical facts can remain available when clearly dated and source-linked.
+For project records, missing or stale verification must not remove the project from the registry. Instead, suppress unverified claims from current-status answers and clearly state when status cannot be confirmed. Historical facts can remain available when clearly dated and source-linked. Disclosure level and field-level permission must be checked independently of freshness.
 
 The manifest should reference existing source records rather than duplicate their full content. Retrieval must apply field-level allowlists and must never include unapproved fields by default.
 
@@ -209,7 +217,7 @@ The following items need owner confirmation before Phase 1:
 1. Confirm the public programming-start year used on the About page (2018 or 2019, or omit the year).
 2. Confirm AI Arena's current public availability and whether it should remain a featured portfolio project while unavailable.
 3. Review the current public status and limitations for Agoré, Trading Tools, Meayu, Craftmish, Testing Ground, AUREN and Fake OS.
-4. Decide whether BuildTrace, NEXVARIN, LINKSPAN, ClutchTopUp and TGG HUB should be represented in the public portfolio and AI corpus. No automatic inclusion.
+4. Review the public-safe description, status, evidence and disclosure level for BuildTrace, NEXVARIN, LINKSPAN, ClutchTopUp and TGG HUB; all must be represented in the knowledge registry, but public disclosure remains field-controlled.
 5. Confirm whether the Inalpha contribution and Beyond the Page collaboration should be available to AI answers.
 6. Confirm whether partner-relationship questions should be supported at all; default recommendation is to keep partner details outside the initial MVP corpus.
 7. Approve the exact professional profile summary and capability claims that Gemini may use.
@@ -220,7 +228,7 @@ The portfolio already has a useful structured content foundation. A separate vec
 
 The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
 
-**Audit result:** technical sources identified; initial corpus boundary proposed; owner verification required; no portfolio code or content changed.
+**Audit result:** technical sources identified; complete project-coverage policy approved; disclosure and freshness controls required; owner verification remains pending; no portfolio application code or public content changed.
 
 ---
 
