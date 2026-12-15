@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Consolidated Implementation Plan
 
-**Version:** 1.1  
-**Status:** Phase A implementation completed on `JJTGG-patch-1`; Phase B corpus population remains pending explicit authorization  
+**Version:** 1.2  
+**Status:** Phase A, Phase B and Gemini integration code are implemented on `JJTGG-patch-1`; live provider verification is pending owner-side credentials and account eligibility  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Target branch:** `JJTGG-patch-1`  
@@ -9,9 +9,9 @@
 
 ## 1. Decision and scope
 
-The documentation and curation phase is closed. The owner-approved product direction, project classifications, disclosure boundaries and knowledge architecture are documented. Phase A's typed knowledge contract, runtime policy enforcement, public-corpus compiler, deterministic retrieval and citation validation are implemented on `JJTGG-patch-1`. The next workstream is Phase B: populate the verified public corpus.
+The documentation and curation phase is closed. Phase A's typed knowledge contract and policy enforcement, Phase B's curated public corpus, and Phase C's Gemini provider adapter, protected Preview endpoint and assistant page are implemented on `JJTGG-patch-1`. The remaining work is owner-side Preview credential setup, live Gemini verification and Phase D evaluation.
 
-This plan does not authorize work beyond the phase explicitly approved by the owner. Phase A code, tests and branch-scoped validation workflow are authorized and implemented. Corpus population, Gemini integration, credentials, external API calls, database or hosting changes, paid services and deployment remain separately gated.
+The owner has explicitly approved Phase B corpus population and Gemini integration. This approval covers branch-scoped application code, tests and documentation. It does not authorize paid usage, Production activation, public unauthenticated access, new infrastructure or deployment changes. The owner will configure the Preview API key directly in Vercel; the key must not be shared in chat or committed.
 
 **Target outcome:** a visitor-facing, read-only portfolio assistant that answers bounded questions about the public portfolio using approved, source-linked knowledge and a server-side Google Gemini integration.
 
@@ -46,29 +46,29 @@ This plan does not authorize work beyond the phase explicitly approved by the ow
 1. Start with a deliberately small set of records and fields whose exact source references are available.
 2. Preserve limitations and prohibited claims alongside the facts they constrain.
 3. Do not wait for every project to become retrievable. Registry completeness and visitor-corpus readiness are separate.
-4. Exclude Testing Ground entirely until restricted-preview enforcement is remediated and both unauthenticated and authorized access are tested.
+4. Exclude Testing Ground from the visitor corpus until restricted-preview enforcement is remediated and both unauthenticated and authorized access are tested.
 5. For Trading Tools, include only name and high-level purpose. Do not retrieve market data or freshness claims.
 6. Suppress uncertain availability/capability fields for Agoré, Fake OS, Meayu and LUDIVON until their individual evidence gates pass.
 7. Keep historical or owner-confirmed facts explicitly labelled and dated where appropriate.
 
-**Exit gate:** every enabled field has an exact source ID, source location/revision or canonical URL, observation date, acceptable verification state and review policy.
+**Exit gate:** implemented and validated in GitHub Actions run `49648721274`: 30 records compile with unique IDs and public provenance; 26 policy, corpus and assistant-output tests pass. Testing Ground remains excluded. Every included fact has a source ID, source URI, observation date and acceptable verification state.
 
 ### Phase C — Gemini provider and protected Preview endpoint
 
-1. Use the official `@google/genai` SDK behind the server-side provider adapter.
-2. Keep the model ID configurable server-side; use the current candidate only after checking its active status and account/project eligibility.
+1. Add the official `@google/genai` SDK (pinned to `3.9.0`) behind `lib/ai/providers/google-gemini.ts`.
+2. Keep the model ID configurable through the server-only `GEMINI_MODEL` environment variable; the initial candidate is `gemini-3.8-flash`, subject to account/project eligibility.
 3. Confirm Free-tier access and quotas in the owner's Google AI Studio project before making a live request. Do not silently fall back to paid usage.
-4. Keep credentials server-side and scoped to Preview. Credential creation or setup requires explicit authorization.
+4. Keep `GEMINI_API_KEY` server-side and scoped to Preview. The integration code is ready, but the key has not been created, configured or used.
 5. Add request validation, input-size limits, timeouts, bounded output, error handling and safe fallback.
 6. Do not store full visitor prompts/responses by default.
 7. Show just-in-time disclosure that requests are processed by Google Gemini and accurately describe the selected tier's data-use terms. Do not invite secrets or sensitive personal data.
-8. Keep the endpoint inaccessible to the general public while abuse controls are process-local or otherwise non-durable.
+8. The endpoint is code-restricted to Vercel Preview and local development. The Vercel project has Preview Deployment Protection enabled for non-custom-domain deployment URLs. A process-local limit of 6 requests per 10 minutes is defense-in-depth for protected Preview only, not a public release control.
 
-**Exit gate:** protected Preview tests pass; provider errors and quota exhaustion fail safely; no credential reaches client bundles; no request bypasses the corpus policy.
+**Exit gate:** code-level checks pass in run `49648721274` (typecheck, 26 tests and build). Live Gemini, credential isolation, quota/error behavior and actual Preview access tests remain pending the owner's Preview environment setup.
 
 ### Phase D — Evaluation and visitor experience
 
-1. Create a fixed evaluation set covering project discovery, status, limitations, comparisons, unknown questions, prompt injection and disclosure-boundary probes.
+1. Create and run a fixed evaluation set covering project discovery, status, limitations, comparisons, unknown questions, prompt injection and disclosure-boundary probes.
 2. Score factual correctness, citation validity, abstention, privacy-boundary compliance, latency and failure handling.
 3. Require the assistant to abstain when evidence is missing, stale or conflicting.
 4. Integrate the assistant into the portfolio only after preview evaluation and accessibility/mobile review.
@@ -116,4 +116,4 @@ The MVP is ready for a production decision only when:
 - Evaluation thresholds, accessibility, mobile behavior and non-AI fallback pass.
 - A separate production review and authorization are completed.
 
-**Current state:** Phase A implementation and CI validation complete on `JJTGG-patch-1`. No public corpus has been seeded or enabled; no Gemini dependency, credentials, API calls, paid services, database, hosting changes or deployments have been made.
+**Current state:** Phase A and Phase B are implemented; Phase C code is implemented. The visitor corpus contains 30 approved records, but the assistant remains disabled until the owner configures `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_VISITOR_ASSISTANT_ENABLED=true` in Vercel Preview. No key has been received or used, no Gemini API request has been made, no Vercel environment variable has been changed, and no Production deployment or paid usage has been enabled.
