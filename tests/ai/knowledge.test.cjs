@@ -164,6 +164,35 @@ test("never exports internal records or owner-confirmation provenance", () => {
     ]
   });
   assert.deepEqual(compilePublicCorpus([internal, ownerOnly], { asOf: "2026-12-15" }), []);
+
+  const mixedProvenance = record({
+    recordId: "project:mixed",
+    facts: {
+      purpose: {
+        value: "A public project purpose.",
+        sourceIds: ["src:readme", "src:owner"],
+        verification: "owner-confirmed",
+        ownerConfirmedAt: "2026-12-15"
+      }
+    },
+    sources: [
+      {
+        sourceId: "src:readme",
+        kind: "repository-file",
+        uri: "https://github.com/JJTGG/sample/blob/main/README.md",
+        observedAt: "2026-12-15"
+      },
+      {
+        sourceId: "src:owner",
+        kind: "owner-confirmation",
+        observedAt: "2026-12-15"
+      }
+    ]
+  });
+  const [publicMixed] = compilePublicCorpus([mixedProvenance], { asOf: "2026-12-15" });
+  assert.deepEqual(publicMixed.facts.purpose.sourceIds, ["src:readme"]);
+  assert.equal("ownerConfirmedAt" in publicMixed.facts.purpose, false);
+  assert.deepEqual(publicMixed.sources.map((source) => source.sourceId), ["src:readme"]);
 });
 
 
