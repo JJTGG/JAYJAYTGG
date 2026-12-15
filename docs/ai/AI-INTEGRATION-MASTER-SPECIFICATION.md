@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 1.17  
-**Status:** Architecture and consolidated project/disclosure review owner-approved; current factual register 4.1, public records 2.2, project registry 2.8, corpus audit 3.7 and manifest design 1.3 aligned; documentation/curation baseline closed; uncertain facts are suppressed or assigned release gates; Phase A knowledge foundation implemented on `JJTGG-patch-1` with typecheck, policy tests and application build passing; Phase B corpus population awaits explicit authorization; Gemini account eligibility remains unverified
+**Version:** 1.18  
+**Status:** Phase A knowledge foundation and Phase B corpus are implemented; Gemini provider adapter, Preview-only endpoint and assistant test page are implemented on `JJTGG-patch-1`; GitHub Actions run `49648721274` passed typecheck, 26 policy/corpus/assistant tests and full build; owner-side Gemini credentials, account eligibility and live Preview test remain pending
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -352,7 +352,7 @@ Consequences:
 - Treat 429, 403, 5xx, timeout and malformed model output as distinct operational cases.
 - Return a useful, non-sensitive fallback message.
 - Do not automatically switch to a more expensive model after a quota or availability failure.
-- Record aggregate operational metrics without logging full visitor prompts by default.
+- Do not log full visitor prompts or responses. Aggregate operational metrics are not yet implemented; add them before public release without collecting prompt content.
 - Do not assume authorization-key requests appear in Google Cloud service-account usage metrics; verify the relevant AI Studio usage dashboard and key-specific observability.
 
 ## 8. Knowledge architecture and evidence
@@ -409,17 +409,9 @@ Do not introduce a database or vector service merely because it is common in RAG
 
 The first AI release is read-only.
 
-Proposed request fields:
-- `message`: required, bounded plain text.
-- `projectSlug`: optional, must match an existing public project record.
-- `context`: optional, constrained to a small enumerated set of page or interaction contexts.
-- `conversationId`: optional ephemeral identifier; not a durable user identity.
+Implemented request contract: `POST /api/intelligence` accepts only a JSON object containing one required `message` string (1–600 characters). Unknown fields are rejected. Same-origin validation is required. No project slug, client-supplied context, model ID, conversation ID or history is accepted.
 
-Proposed response fields:
-- `answer`: plain text or a constrained safe rich-text representation.
-- `sources`: zero or more validated references to approved public records.
-- `status`: answered, partially answered, needs clarification, unsupported or unavailable.
-- `followUps`: optional suggested questions grounded in available material.
+Implemented response contract: `answer` is plain text; `status` is `answered` or `unsupported`; `sources` contains only server-mapped source IDs, titles and HTTPS URIs from the current retrieval set. Model-returned URLs, HTML, contact data, duplicate citations, unknown fields and citations outside the retrieved set are rejected. No follow-up field is returned.
 
 Do not accept arbitrary tool names, URLs, routes, system prompts, model names or action payloads from the browser.
 
@@ -441,8 +433,12 @@ Any future model-proposed action must map to a finite server-defined action sche
 - Do not allow visitors to change portfolio records through AI.
 - Keep conventional navigation and accessible fallbacks available.
 - Provide a clear disclosure that the AI is automated and may make mistakes.
+- The current Preview interface requires acknowledgement of the Google Gemini/Free-tier data-use notice before the first request.
+- Each question is processed independently; prior messages are kept only in browser memory and are not sent with later requests.
+- The Preview assistant page is noindex and hidden outside an enabled Preview or local-development environment.
+- Contact requests are answered deterministically with the public Contact page; no direct email/phone details are sent to Gemini.
 
-A production-grade distributed rate limiter may require infrastructure not currently present in the repository. An in-memory serverless counter is not reliable global enforcement because requests may reach different instances and instances may restart.
+The Preview endpoint currently uses a process-local limit of 6 requests per 10 minutes, plus request-size, input-length, same-origin and timeout bounds. This is defense-in-depth only; it is not reliable global enforcement because requests may reach different instances and instances may restart. It must not be reused for public unauthenticated access.
 
 **Release boundary:** the first endpoint may be tested only in a Vercel-protected Preview environment. Do not expose an unauthenticated public Gemini endpoint until durable abuse controls are implemented and tested. The public-release design must include a persistent/shared rate limit or equivalent edge-level enforcement, request budgets, provider quota monitoring, and an operational kill switch. If this requires a new paid service or plan, stop and obtain separate approval; do not silently introduce one. CAPTCHA alone is not a rate limiter.
 
@@ -464,7 +460,7 @@ A production-grade distributed rate limiter may require infrastructure not curre
 - Prefer free-tier-compatible development and existing Vercel infrastructure.
 - No paid Gemini tier, paid model, paid grounding, paid database, paid vector service, hosting upgrade or external subscription without a separate cost estimate and explicit approval.
 - Do not assume Free-tier availability, quotas or model access are guaranteed for this account or project.
-- Check the actual AI Studio project's eligibility, active model limits and usage dashboard before integration testing.
+- Check the actual AI Studio project's eligibility, active model limits and usage dashboard before live integration testing. This check remains pending.
 - Free-tier quotas are project-level and model-specific; they are not guaranteed by the model's appearance on the public pricing page.
 - Implement request caps, short context windows, bounded output tokens and caching only where correctness and privacy permit.
 - Do not use paid Google Search grounding or other metered tools in the initial portfolio Q&A path.
@@ -523,20 +519,18 @@ No public AI feature should be enabled until:
 - Finalise request/response contracts, threat model and provider boundary. **Architecture contract and provider boundary are documented.**
 - Confirm Google AI Studio project eligibility without enabling paid billing. **Account-side check remains a precondition for live integration testing, not a reason to delay implementation planning or non-networked foundation work.**
 
-**Phase 0 documentation exit:** complete. The owner-approved project/disclosure package, expanded registry, factual verification register, candidate record set, manifest contract and consolidated implementation plan are documented. Individual uncertain facts are suppressed. Testing Ground is excluded from the initial visitor corpus pending access-control remediation. The typed manifest contract, strict runtime validation, disclosure-aware public-corpus compiler, deterministic retrieval, contact-data suppression and citation validation are implemented and tested. Candidate records remain documentation-only; exact per-fact provenance review and corpus seeding remain Phase B work.
+**Phase 0 documentation exit:** complete. The owner-approved project/disclosure package, expanded registry, factual verification register, candidate record set, manifest contract and implementation plan are documented. Testing Ground remains excluded pending access-control remediation. The typed manifest contract, strict runtime validation, disclosure-aware compiler, deterministic retrieval, contact-data suppression and citation validation are implemented. Phase B seeded 30 public/limited records with source references and explicit limitations; no private/owner-only provenance is exported.
 
-### Phase 1 — Portfolio Intelligence MVP (in progress; Phase A complete)
+### Phase 1 — Portfolio Intelligence MVP (in progress; Phase A/B complete; Phase C code complete)
 - **Phase A complete:** typed record/source contract, strict runtime validator, disclosure-aware public-corpus compiler, deterministic name/alias/slug/category/tag retrieval, direct-contact-data suppression and citation-source validation are implemented in `lib/ai/knowledge.ts`.
-- **Phase A validation:** GitHub Actions run `49645420136` passed TypeScript typecheck, all 9 knowledge-policy tests and the full application build. The run includes the final Phase A source and test changes.
-- **Phase B pending authorization:** seed only a small set of records whose fields have exact source provenance and approved allowlists.
-- Add the server-side Gemini adapter.
-- Add a read-only intelligence endpoint.
-- Implement structured retrieval from curated project records.
-- Return grounded answers with validated source links.
-- Add limits, error handling and a non-AI fallback.
-- Evaluate accuracy before enabling the feature in the public interface.
+- **Phase A validation:** GitHub Actions run `49645420136` passed TypeScript typecheck, 9 knowledge-policy tests and the full application build.
+- **Phase B complete:** `lib/ai/public-records.ts` seeds 30 records (public profile, 27 project records, Contact page routing record and Inalpha contribution); Testing Ground is excluded. Field allowlists, source IDs/URIs, limitations and prohibited claims are compiled server-side.
+- **Phase C implementation:** `@google/genai` `3.9.0` is pinned; `lib/ai/providers/google-gemini.ts` provides the server-side Gemini adapter; `POST /api/intelligence` is same-origin, Preview-only and feature-flagged; `/assistant` and its homepage entry point appear only in enabled Preview; contact requests route deterministically to the Contact page without Gemini.
+- **Phase B/C code validation:** GitHub Actions run `49648721274` passed TypeScript typecheck, 26 knowledge/corpus/assistant policy tests and the full application build.
+- **Owner setup pending:** configure `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.8-flash` and `AI_VISITOR_ASSISTANT_ENABLED=true` in Vercel Preview only. The API key has not been received or used; no Gemini API request has been made.
+- **Live Preview test pending:** confirm AI Studio model availability, project quota and data-use tier before sending a request. Do not fall back to paid usage.
 
-**Exit gate:** schema and retrieval-isolation tests pass; selected facts have traceable provenance; Gemini account/model eligibility is confirmed; no exposed credentials; bounded usage and working fallback.
+**Exit gate:** code-level schema, corpus, output and citation tests pass. Live provider, Preview protection, credential isolation, quota/error and visitor-flow tests remain pending owner-side Preview setup.
 
 ### Phase 2 — Project Intelligence
 - Add project-scoped context and contextual entry points.
@@ -597,15 +591,15 @@ No public AI feature should be enabled until:
 | First AI capability | Evidence-grounded Portfolio Intelligence | Recommended sequence |
 | Knowledge source | Complete project registry plus explicitly approved public fields from typed records, public pages and documents; per-record disclosure and verification manifest required | Approved direction |
 | Knowledge freshness | Owner verification timestamp and explicit current/historical status required; stale records remain in registry but cannot support current-status claims | Approved control |
-| AI corpus manifest | Every project represented; field-level disclosure allowlists; internal-only records inaccessible to visitor model | Approved policy; implementation pending |
+| AI corpus manifest | Every project represented in the registry; 30 approved public/limited records seeded with field-level allowlists; Testing Ground excluded pending access remediation; internal-only records inaccessible to visitor model | Implemented on `JJTGG-patch-1` |
 | Initial data store | No new database by default; structured source records first | Proposed |
 | Vector database | Defer until retrieval evaluation demonstrates need | Proposed |
-| Initial model candidate | `gemini-3.8-flash`; stable listing and Free-tier pricing checked 2026-12-15; account/project eligibility still unverified | Provisional selection |
-| SDK | Official `@google/genai` JavaScript/TypeScript SDK | Selected for implementation |
-| API surface | Stable text-generation API through provider adapter; prefer `generateContent` for MVP unless a documented requirement dictates otherwise | Selected direction |
+| Initial model candidate | `gemini-3.8-flash`; configured through `GEMINI_MODEL`; account/project eligibility and quota remain unverified | Provisional selection |
+| SDK | Official `@google/genai` JavaScript/TypeScript SDK, pinned to `3.9.0` | Implemented |
+| API surface | Stateless text generation through `models.generateContent` behind provider adapter; `store:false`, structured JSON output, bounded output tokens | Implemented; Interactions API may be reconsidered before stateful/tool-driven expansion |
 | Gemini API key type | Prefer AI Studio authorization key bound to a dedicated service account; verify SDK support before setup | Selected direction; setup pending |
 | Free-tier eligibility | Must be checked in the owner's AI Studio project before API integration | Open; owner action required |
-| Public endpoint abuse control | Protected Preview only until durable/shared rate limiting and kill switch are available | Fixed release gate |
+| Public endpoint abuse control | Code-enforced Preview-only endpoint, Vercel Preview Deployment Protection and process-local limit; durable/shared limiter, request budgets and operational quota monitoring required before public access | Fixed release gate |
 | Production billing | No paid usage without separate approval | Fixed constraint |
 | Gemini Live / generated speech | Separate feasibility and cost review | Deferred |
 | Server-side conversation retention | Off by default | Proposed |
@@ -638,21 +632,20 @@ These references were checked on 2026-12-15 and must be rechecked before impleme
 
 ## 18. Authorization boundaries
 
-The owner has separately authorized Phase A knowledge-foundation code, tests and branch-scoped validation on `JJTGG-patch-1`. This does not authorize:
-- Phase B public-corpus population or enabling visitor-facing retrieval.
-- Adding Gemini dependencies or Gemini application integration.
-- Creating or using API credentials.
-- Enabling paid billing or paid model usage.
-- Creating a new database, vector store or other paid service.
-- Changing Vercel project settings or production resources.
-- Deploying to production.
+The owner has explicitly authorized Phase B public-corpus population and Gemini integration code on `JJTGG-patch-1`. This authorization does not include:
+- Sharing an API key in chat or committing credentials.
+- Enabling paid billing, paid models or other cost-bearing services.
+- Creating a new database, vector store or other infrastructure.
+- Changing Vercel environment settings on the owner's behalf; the owner will configure Preview variables directly.
+- Enabling Production environment variables or deploying to Production.
+- Exposing an unauthenticated public endpoint.
 - Ingesting private repositories or private documents.
 - Storing visitor conversations or personal data server-side.
 
-Those actions require the appropriate implementation review and, where cost or production access is involved, separate explicit approval.
+The current key is not configured, no Gemini API request has been made, and no Production resource has been changed.
 
 ---
 
 **Baseline:** Product direction and consolidated project/disclosure package approved by the owner on 2026-12-15.  
-**Document state:** Master specification v1.17; factual verification register, project registry, candidate public records and knowledge-manifest design remain aligned. Google AI Studio project eligibility remains unverified.  
-**Implementation state:** Phase A knowledge contract, validator, compiler, deterministic retrieval, contact-data suppression and citation validation are implemented on `JJTGG-patch-1`. No Phase B corpus has been enabled; no Gemini dependency, credentials, API calls, database, infrastructure or deployment changes have been made.
+**Document state:** Master specification v1.18; factual verification register, project registry, candidate public records and knowledge-manifest design remain aligned. Google AI Studio project eligibility remains unverified.  
+**Implementation state:** Phase A and Phase B are implemented; Phase C integration code is implemented on `JJTGG-patch-1`. The 30-record corpus is server-side and the assistant is disabled until Preview environment variables are configured by the owner. No API key has been received or used, no Gemini API request has been made, no Vercel environment variable has been changed, and no Production deployment or paid usage has been enabled.
