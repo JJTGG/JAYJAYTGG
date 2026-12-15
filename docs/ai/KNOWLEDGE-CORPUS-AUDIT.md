@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.3  
-**Status:** Owner approval complete; third source-reconciliation pass includes Trading Tools, Testing Ground, Perpetual, Self-Updating System, PacketStorm and Vortyx workflow evidence; Testing Ground restricted-preview policy reconfirmed with enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
+**Version:** 2.4  
+**Status:** Owner approval complete; source reconciliation now includes ALVORA and BLACKBOX branch-head CI evidence plus Agoré CI audit details; ALVORA stage corrected to early prototype; Testing Ground restricted-preview policy reconfirmed with enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -97,7 +97,7 @@ The Project Registry Draft records a branch-aware review of previously unresolve
 - **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
 - **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) is a trading-signal experiment candidate based on package metadata and repository structure. Trading performance, profitability, live operation and reliability are not established.
 - **Vortyx-T-0** is a decision-runtime prototype candidate: its `main` branch contains an event-submission/control-room interface, state retrieval and runtime decisions represented as `SPEAK`, `WAIT` and `SILENCE`. Its README is title-only, so the broader architecture and actual decision logic still require review.
-- **ALVORA** has meaningful architecture, bootstrap, resource-model and roadmap documentation on `docs/initial-architecture` and `feat/mvp-foundation`, although `main` is only a title-level README. The owner approved `limited` public disclosure of its identity, high-level purpose (self-hosted developer-cloud platform), planning/architecture stage and unavailable status. Detailed architecture, resource models, deployment plans, specifications and implementation details remain internal. It is not an implemented or production-ready platform.
+- **ALVORA** has a minimal `main` branch, architecture documentation on `docs/initial-architecture`, and an early Go prototype on `feat/mvp-foundation`. Its branch-head Go CI passed on 2026-11-29. Correct the lifecycle from planning/architecture to early prototype; no public deployment or production readiness was established. Keep public disclosure limited to identity, high-level purpose, early-stage lifecycle and availability. APIs, architecture, resource models, deployment plans and implementation details remain internal.
 - **BLACKBOX** has a meaningful Python incident-response foundation on `feature/blackbox-foundation`. The owner approved `limited` public disclosure of its high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal.
 - **Havenwell Pharmacy Demo** is a substantive fictional community-pharmacy website concept. Its README explicitly rules out a real pharmacy, medicine ordering, prescription handling, patient accounts and clinical services; any public summary must preserve those limitations.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
@@ -106,7 +106,7 @@ These classifications are provisional and do not grant public-answer permission 
 
 ## 4. Branch-aware discovery and exclusion policy
 
-The repository inventory must not equate the default branch with the entire repository. Review relevant non-default branches, tags and commit history before classifying a repository as empty, inactive or lacking implementation. ALVORA and BLACKBOX demonstrate why this matters: their meaningful architecture documentation or prototype implementation exists outside `main`. Vortyx-T-0 demonstrates the inverse case: its default branch contains meaningful code despite a minimal README.
+The repository inventory must not equate the default branch with the entire repository. Review relevant non-default branches, tags and commit history before classifying a repository as empty, inactive or lacking implementation. ALVORA and BLACKBOX demonstrate why this matters: meaningful architecture or prototype implementation exists outside `main`. Vortyx-T-0 demonstrates the inverse case: its default branch contains meaningful code despite a minimal README.
 
 Apply the owner's exclusion filter to repositories with no meaningful activity or development in the two-year period ending 2026-12-15. Exclude Super Coin Viewer, Prospect Scout and FunWorld explicitly. Commit churn, automated pulses, README-only edits or branch names alone do not constitute meaningful project activity.
 
