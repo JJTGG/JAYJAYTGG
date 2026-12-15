@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101a1b">
+  <title>WORLD — 3D Feasibility Prototype</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a1b;color:#edf2ec}
+    canvas{display:block;width:100%;height:100%;touch-action:none}
+    #hud{position:fixed;inset:0;pointer-events:none}
+    .top{position:absolute;left:22px;top:18px;display:flex;gap:12px;align-items:center}
+    .mark{width:9px;height:9px;border-radius:50%;background:#b7c9a8;box-shadow:0 0 18px #b7c9a8}
+    .brand{font-size:11px;letter-spacing:.22em;font-weight:650}
+    .sub{font-size:10px;color:#b4c0b7;letter-spacing:.08em;margin-top:4px}
+    .readout{position:absolute;right:22px;top:18px;text-align:right;font-size:10px;letter-spacing:.12em;color:#d2d9d1}
+    .panel{position:absolute;left:22px;bottom:22px;max-width:min(420px,calc(100vw - 44px));padding:14px 16px;border:1px solid #ffffff24;background:#0c1515b8;backdrop-filter:blur(14px);border-radius:9px}
+    .panel strong{font-size:12px;letter-spacing:.08em;font-weight:600}
+    .panel p{margin:6px 0 0;color:#c1cbc1;font-size:11px;line-height:1.55}
+    .controls{position:absolute;right:22px;bottom:22px;display:flex;gap:7px;pointer-events:auto}
+    button{border:1px solid #ffffff35;background:#101a1bcc;color:#e9eee7;padding:9px 12px;border-radius:6px;font:inherit;font-size:10px;letter-spacing:.08em;cursor:pointer}
+    button[aria-pressed=true]{background:#dce6d2;color:#17201a;border-color:#dce6d2}
+    button:focus-visible{outline:2px solid #dce6d2;outline-offset:3px}
+    #hint{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:10px;color:#d3ddd2;background:#101a1b88;border:1px solid #ffffff20;border-radius:30px;padding:8px 12px;white-space:nowrap}
+    #mobile{display:none;position:absolute;inset:auto 0 0;height:190px;pointer-events:none}
+    #stick{position:absolute;left:24px;bottom:26px;width:112px;height:112px;border:1px solid #ffffff4a;border-radius:50%;background:#101a1b66;pointer-events:auto;touch-action:none}
+    #nub{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#dce6d2a8;border:1px solid #fff8}
+    #look{position:absolute;right:20px;bottom:25px;width:42vw;height:140px;pointer-events:auto}
+    @media(max-width:700px){.top{left:14px;top:14px}.readout{right:14px;top:14px}.panel{left:14px;bottom:15px;max-width:calc(100vw - 28px);padding:10px 12px}.controls{right:14px;bottom:112px;gap:5px}.controls button{padding:8px 9px;font-size:9px}#hint{top:58px;font-size:9px}#mobile{display:block}.panel p{max-width:290px}}
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="top"><span class="mark"></span><div><div class="brand">WORLD / FIELD STUDY 01</div><div class="sub">A living landscape, before the city</div></div></div>
+    <div class="readout"><div id="mode">EXPLORE MODE</div><div id="position" style="margin-top:5px;color:#aab8ad">0.0 / 0.0</div></div>
+    <div id="hint">Click to capture the mouse · WASD to move · Space / Shift to rise or descend</div>
+    <div class="panel"><strong id="location">THE GREEN BASIN</strong><p id="description">Procedural terrain and a real-time 3D environment. This is a rendering and navigation test, not yet the finished civilization.</p></div>
+    <div class="controls">
+      <button id="explore" aria-pressed="true">EXPLORE</button>
+      <button id="fly" aria-pressed="false">FLY</button>
+      <button id="overview" aria-pressed="false">OVERVIEW</button>
+    </div>
+    <div id="mobile"><div id="stick"><div id="nub"></div></div><div id="look"></div></div>
+  </div>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
+    const scene = new THREE.Scene();
+    const sky = new THREE.Color(0x9aada9);
+    scene.background = sky;
+    scene.fog = new THREE.FogExp2(0xa4b5ae, 0.0027);
+
+    const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.1, 1800);
+    camera.position.set(0, 3.2, 16);
+    const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+    renderer.setSize(innerWidth,innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    document.body.appendChild(renderer.domElement);
+
+    const hemi = new THREE.HemisphereLight(0xdce8e2,0x53604b,2.0);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xffe2bd,3.2);
+    sun.position.set(-110,170,85);
+    sun.castShadow=true;
+    sun.shadow.mapSize.set(2048,2048);
+    sun.shadow.camera.left=-150;sun.shadow.camera.right=150;sun.shadow.camera.top=150;sun.shadow.camera.bottom=-150;
+    sun.shadow.bias=-0.00015;
+    scene.add(sun);
+
+    function hash(x,z){const n=Math.sin(x*127.1+z*311.7)*43758.5453;return n-Math.floor(n)}
+    function noise(x,z){
+      const ix=Math.floor(x), iz=Math.floor(z), fx=x-ix, fz=z-iz;
+      const sx=fx*fx*(3-2*fx), sz=fz*fz*(3-2*fz);
+      const a=hash(ix,iz),b=hash(ix+1,iz),c=hash(ix,iz+1),d=hash(ix+1,iz+1);
+      return THREE.MathUtils.lerp(THREE.MathUtils.lerp(a,b,sx),THREE.MathUtils.lerp(c,d,sx),sz)*2-1;
+    }
+    function heightAt(x,z){
+      const broad=noise(x*.008,z*.008)*12;
+      const hills=noise(x*.025+30,z*.025-20)*4.2;
+      const detail=noise(x*.09-10,z*.09+15)*.65;
+      const basin=-Math.exp(-((x+8)*(x+8)+(z-6)*(z-6))/1700)*7;
+      return broad+hills+detail+basin;
+    }
+    const terrainGeo=new THREE.PlaneGeometry(700,700,220,220);
+    terrainGeo.rotateX(-Math.PI/2);
+    const pos=terrainGeo.attributes.position;
+    const colors=[];
+    const low=new THREE.Color(0x485a42), grass=new THREE.Color(0x71805a), high=new THREE.Color(0x8b8c75), rock=new THREE.Color(0x77776b);
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),z=pos.getZ(i),y=heightAt(x,z);
+      pos.setY(i,y);
+      const slope=Math.abs(noise(x*.04,z*.04));
+      const c=new THREE.Color();
+      if(y>13)c.copy(high).lerp(rock,Math.min(.8,(y-13)/14));
+      else c.copy(low).lerp(grass,THREE.MathUtils.clamp((y+8)/18,0,1));
+      c.multiplyScalar(.94+slope*.09);
+      colors.push(c.r,c.g,c.b);
+    }
+    terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    terrainGeo.computeVertexNormals();
+    const terrain=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
+    terrain.receiveShadow=true;terrain.castShadow=true;scene.add(terrain);
+
+    const waterGeo=new THREE.PlaneGeometry(250,250,1,1);waterGeo.rotateX(-Math.PI/2);
+    const water=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:0x527d7c,roughness:.27,metalness:.08,transparent:true,opacity:.82}));
+    water.position.set(-22,-1.9,16);water.receiveShadow=true;scene.add(water);
+
+    const trunkGeo=new THREE.CylinderGeometry(.13,.22,2.7,7);
+    const crownGeo=new THREE.ConeGeometry(1.25,4.2,8);
+    const trunkMat=new THREE.MeshStandardMaterial({color:0x594b39,roughness:1});
+    const crownMat=new THREE.MeshStandardMaterial({color:0x344b39,roughness:1});
+    const trunks=new THREE.InstancedMesh(trunkGeo,trunkMat,680);
+    const crowns=new THREE.InstancedMesh(crownGeo,crownMat,680);
+    const dummy=new THREE.Object3D();
+    let count=0;
+    for(let i=0;i<2200 && count<680;i++){
+      const x=(hash(i,3)-.5)*280,z=(hash(i,7)-.5)*280;
+      if(Math.hypot(x+5,z-4)<19)continue;
+      const y=heightAt(x,z);
+      if(y>19 || (x>-38&&x<18&&z>-35&&z<12))continue;
+      const s=.65+hash(i,11)*1.05;
+      dummy.position.set(x,y+1.25*s,z);dummy.scale.set(s,s,s);dummy.rotation.y=hash(i,13)*Math.PI*2;dummy.updateMatrix();trunks.setMatrixAt(count,dummy.matrix);
+      dummy.position.set(x,y+3.3*s,z);dummy.scale.set(s,s,s);dummy.rotation.y=hash(i,17)*Math.PI*2;dummy.updateMatrix();crowns.setMatrixAt(count,dummy.matrix);
+      count++;
+    }
+    trunks.count=count;crowns.count=count;trunks.castShadow=true;crowns.castShadow=true;scene.add(trunks,crowns);
+
+    function building(x,z,w,h,d,color){
+      const group=new THREE.Group();
+      const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.82}));
+      body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;group.add(body);
+      const roof=new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.78,Math.max(1.2,h*.32),4),new THREE.MeshStandardMaterial({color:0x555b51,roughness:.9}));
+      roof.position.y=h+.45;roof.rotation.y=Math.PI/4;roof.castShadow=true;group.add(roof);
+      group.position.set(x,heightAt(x,z),z);scene.add(group);return group;
+    }
+    building(4,0,5,4,5,0xaaa18a);
+    building(12,-8,3.5,3,4,0x8e9689);
+    building(-5,-13,4.5,3.5,4.5,0x9d9b84);
+    building(18,7,3,2.8,3.5,0x8d8c7b);
+
+    const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(5,20,16),new THREE.MeshBasicMaterial({color:0xffe2b9}));
+    sunDisc.position.copy(sun.position).multiplyScalar(1.5);scene.add(sunDisc);
+
+    const keys={};
+    addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault()});
+    addEventListener('keyup',e=>keys[e.code]=false);
+    let yaw=0,pitch=-.08,mode='explore',locked=false,overview=false;
+    const direction=new THREE.Vector3();
+    const velocity=new THREE.Vector3();
+    const clock=new THREE.Clock();
+    const modeLabel=document.querySelector('#mode');
+    const hint=document.querySelector('#hint');
+    function setMode(next){
+      mode=next;
+      document.querySelectorAll('.controls button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===next)));
+      modeLabel.textContent=next.toUpperCase()+' MODE';
+      if(next==='overview'){camera.position.set(0,145,185);camera.lookAt(0,0,0);overview=true;hint.textContent='World-scale overview · Select Explore or Fly to return';}
+      else{overview=false;if(next==='explore'){camera.position.y=Math.max(heightAt(camera.position.x,camera.position.z)+1.7,2);hint.textContent='Click to capture the mouse · WASD to move · Space / Shift to rise or descend';}else{hint.textContent='Fly mode · WASD to move · Space / Shift to rise or descend';}}
+    }
+    document.querySelector('#explore').onclick=()=>setMode('explore');
+    document.querySelector('#fly').onclick=()=>setMode('fly');
+    document.querySelector('#overview').onclick=()=>setMode('overview');
+    renderer.domElement.addEventListener('click',()=>{if(innerWidth>700&&mode!=='overview'&&!locked)renderer.domElement.requestPointerLock?.()});
+    document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
+    document.addEventListener('mousemove',e=>{if(!locked||mode==='overview')return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=THREE.MathUtils.clamp(pitch,-1.48,1.48)});
+
+    let stickX=0,stickY=0,lookTouch=null,lastTouch=null;
+    const stick=document.querySelector('#stick'),nub=document.querySelector('#nub'),look=document.querySelector('#look');
+    stick.addEventListener('pointerdown',e=>{stick.setPointerCapture(e.pointerId);moveStick(e)});
+    stick.addEventListener('pointermove',e=>{if(stick.hasPointerCapture(e.pointerId))moveStick(e)});
+    stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);
+    function moveStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const l=Math.hypot(dx,dy),m=35;if(l>m){dx=dx/l*m;dy=dy/l*m}stickX=dx/m;stickY=dy/m;nub.style.transform='translate('+dx+'px,'+dy+'px)'}
+    function resetStick(){stickX=stickY=0;nub.style.transform=''}
+    look.addEventListener('pointerdown',e=>{look.setPointerCapture(e.pointerId);lastTouch={x:e.clientX,y:e.clientY}});
+    look.addEventListener('pointermove',e=>{if(!look.hasPointerCapture(e.pointerId)||!lastTouch)return;const dx=e.clientX-lastTouch.x,dy=e.clientY-lastTouch.y;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.004,-1.48,1.48);lastTouch={x:e.clientX,y:e.clientY}});
+    look.addEventListener('pointerup',()=>lastTouch=null);look.addEventListener('pointercancel',()=>lastTouch=null);
+
+    function animate(){
+      requestAnimationFrame(animate);
+      const dt=Math.min(clock.getDelta(),.04);
+      if(!overview){
+        const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;
+        const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
+        const fast=keys.ShiftLeft||keys.ShiftRight;
+        const speed=mode==='fly'?(fast?34:18):(fast?11:5.5);
+        direction.set(Math.sin(yaw),0,Math.cos(yaw));
+        const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+        camera.position.addScaledVector(direction,-forward*speed*dt);
+        camera.position.addScaledVector(right,side*speed*dt);
+        if(mode==='fly'){if(keys.Space)camera.position.y+=speed*dt;if(fast&&keys.ControlLeft)camera.position.y-=speed*dt;}
+        else{const ground=heightAt(camera.position.x,camera.position.z)+1.75;camera.position.y=THREE.MathUtils.lerp(camera.position.y,ground,Math.min(1,dt*9));}
+        camera.position.x=THREE.MathUtils.clamp(camera.position.x,-330,330);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-330,330);
+        camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
+        document.querySelector('#position').textContent=camera.position.x.toFixed(1)+' / '+camera.position.z.toFixed(1);
+      }
+      renderer.render(scene,camera);
+    }
+    animate();
+    addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+  </script>
+</body>
+</html>
