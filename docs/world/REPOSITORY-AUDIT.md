@@ -30,7 +30,7 @@ The existing application can host a client-rendered 3D route, but the renderer a
 
 ## 3. Existing /world implementation
 
-The route is implemented in `app/world/page.tsx` (approximately 1,021 lines at audit time).
+The route is implemented in `app/world/page.tsx` (approximately 1,021 lines at audit time). A recursive repository tree inspection of the target branch confirms `app/world/` contains only this `page.tsx`; there is no `app/world/layout.tsx`, route-specific stylesheet, sibling component, asset or route handler.
 
 It is a self-contained client component. Its direct imports are Next.js `Link` and React `useEffect`/`useState`; it does not import a separate world renderer or world-specific component library.
 
@@ -81,6 +81,8 @@ Before deleting or replacing it:
 
 No deletion or replacement has been performed in this audit.
 
+A repository-wide GitHub code search for the legacy storage key (`jayjaytgg-living-civilization-v1`), core simulation identifiers (`WorldState`, `advanceOneDay`) and the legacy `Field Shelter` structure found matches only in `app/world/page.tsx`. This is a strong indication that the legacy simulation is isolated, but GitHub code search is not a substitute for a local full-text scan of the checked-out branch. A link/reference search for `/world` did not return matches; route discovery and navigation behaviour must still be checked locally.
+
 ## 6. Project source registry
 
 Eight project sources are now identified across two GitHub owners:
@@ -104,7 +106,7 @@ This audit used GitHub source inspection. It did not run the application locally
 
 Still required during Workstream 0:
 
-- Inspect the complete `app/world/` directory and repository-wide references to legacy world code.
+- Run a local full-text scan of the checked-out branch for legacy symbols and `/world` links; remote GitHub code search found only the route file for the legacy identifiers.
 - Confirm the branch head and clean working-tree state in the user's local checkout before local implementation.
 - Run the existing build and static checks in the local development environment.
 - Decide the route-shell/layout approach.
