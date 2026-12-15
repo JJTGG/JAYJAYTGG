@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** Owner approval complete; source reconciliation identified material conflicts; factual verification register and manifest design prepared; implementation safeguards remain outstanding  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records the owner's approval of the proposed classifications, disclosure boundaries, exclusions and content decisions on 2026-12-15. The [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) reconciles source conflicts, and the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) defines the field-level retrieval contract.
+**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records the owner's approval of the proposed classifications, disclosure boundaries, exclusions and content decisions on 2026-12-15. The [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) reconciles source conflicts and records inspected source revisions; the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) defines the field-level retrieval contract.
 
 This audit identifies existing portfolio content sources that could support the first Gemini-powered Portfolio Intelligence capability. It distinguishes technically available content from content that is actually approved, current, and safe to provide to an AI model.
 
@@ -249,7 +249,7 @@ The owner approved the consolidated classifications, disclosure boundaries, attr
 
 The portfolio already has a useful structured content foundation. A separate vector database or duplicated project database is not justified for the initial MVP.
 
-The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
+The remaining blocker is **source reconciliation and freshness**, not owner approval or retrieval technology. The AI must not turn stale or conflicting portfolio records into confident, current-sounding answers.
 
 **Audit result:** complete project coverage and disclosure package owner-approved; branch-aware public repository discovery completed; source conflicts recorded in the Factual Verification Register; knowledge manifest contract documented; ALVORA and BLACKBOX limited disclosure boundaries owner-approved; Havenwell Pharmacy Demo fictional-service limitations preserved; Super Coin Viewer, Prospect Scout and FunWorld excluded; CV Studio standalone classification owner-confirmed; private/internal details kept out of this public repository; factual verification and freshness checks remain outstanding; no portfolio application code or public content changed.
 
