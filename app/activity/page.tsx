@@ -115,8 +115,8 @@ function getActivityDescription(event: GitHubEvent) {
       return {
         title: "Pushed code",
         detail:
-          String(commits || 1) +
-          (commits === 1 ? " commit" : " commits") +
+          String(commitCount) +
+          (commitCount === 1 ? " commit" : " commits") +
           (ref ? " to " + ref.replace("refs/heads/", "") : ""),
         url: head ? repoUrl + "/commit/" + head : repoUrl
       };
