@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.5  
+**Version:** 0.6  
 **Status:** Branch-aware discovery completed; CV Studio classification and ALVORA limited-disclosure boundary owner-approved; remaining owner review pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -45,7 +45,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | ClutchTopUp | `JJTGG/clutchtopup` | Commercial top-up platform rebuild | README is insufficient. Use only a minimal owner-approved identity/status record until a public-safe description is approved. |
 | LUDIVON | `JJTGG/LUDIVON` | Independent gaming and technology publication | Public repository describes Android gaming and game guides. Launch/indexing status requires verification. |
 | PacketStorm | `JJTGG/PacketStorm` | Interactive system architecture and traffic simulator | README describes a simulator and its features; deployment and current feature state require verification. |
-| BLACKBOX | `JJTGG/BLACKBOX` | Incident-response and engineering-operations prototype | `feature/blackbox-foundation` contains a Python 3.11+ incident-response foundation with SQLite persistence, role-based authorization, bounded agents, evidence validation, audit history, task execution and an HTTP interface. The README explicitly says it is not a production deployment; the default branch does not represent this implementation. |
+| BLACKBOX | `JJTGG/BLACKBOX` | Incident-response and engineering-operations prototype | Owner-approved limited disclosure: purpose, prototype classification, experimental-development stage and not-production-ready availability only. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal. |
 | Vortyx-T-0 | `JJTGG/Vortyx-T-0` | Event-driven decision-runtime prototype | `main` contains a Next.js control-room interface that submits events, retrieves state and displays runtime decisions (`SPEAK`, `WAIT`, `SILENCE`). README is title-only; broader architecture, actual decision logic, persistence guarantees and deployment state need verification. |
 | EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | README says activity capture is implemented, but emissions calculation and persistence are not. |
 | EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint tracking tool | Separate repository and materially different implementation from EcoTrack.js. Confirm whether these are one product family or separate projects. |
@@ -91,7 +91,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 - **Repository-only artifact:** empty, title-only or otherwise lacking meaningful project evidence. Keep it in repository discovery notes, but do not manufacture a project record or public capability summary.
 - **Unresolved candidate:** evidence exists but is insufficient for a responsible classification. Keep the uncertainty explicit and restrict public AI answers to verified identity/link information, if approved.
 
-CV Studio's standalone-project classification is owner-confirmed. ALVORA's high-level identity and purpose, planning/architecture lifecycle, unavailable status and `limited` disclosure boundary are owner-approved. Its detailed technical material remains internal. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
+CV Studio's standalone-project classification is owner-confirmed. ALVORA's high-level identity and purpose, planning/architecture lifecycle, unavailable status and `limited` disclosure boundary are owner-approved. BLACKBOX's high-level purpose, prototype classification, experimental-development stage, not-production-ready status and `limited` disclosure boundary are also owner-approved. Their detailed technical material remains internal. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
 
 ## 5. Repository exclusion and inactivity filter
 
@@ -156,6 +156,6 @@ These are conservative defaults for review, not final owner approvals:
 
 ---
 
-**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA's limited public description approved by owner; BLACKBOX and Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
+**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA and BLACKBOX limited public descriptions approved by owner; Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
 
 **Implementation state:** No portfolio application code, AI integration, credentials, database or deployment settings were changed.
