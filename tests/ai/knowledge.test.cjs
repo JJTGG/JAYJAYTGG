@@ -8,13 +8,21 @@ const { execFileSync } = require("node:child_process");
 const sourcePath = path.resolve(__dirname, "../../lib/ai/knowledge.ts");
 const compilerPath = path.resolve(__dirname, "../../node_modules/typescript/bin/tsc");
 const outputDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "ai-knowledge-"));
+const compilerConfigPath = path.join(outputDirectory, "tsconfig.json");
+fs.writeFileSync(compilerConfigPath, JSON.stringify({
+  compilerOptions: {
+    module: "commonjs",
+    target: "es2022",
+    skipLibCheck: true,
+    strict: true,
+    outDir: outputDirectory
+  },
+  files: [sourcePath]
+}));
 execFileSync(process.execPath, [
   compilerPath,
-  sourcePath,
-  "--module", "commonjs",
-  "--target", "es2022",
-  "--skipLibCheck",
-  "--outDir", outputDirectory
+  "--project",
+  compilerConfigPath
 ], { stdio: "pipe" });
 
 const {
