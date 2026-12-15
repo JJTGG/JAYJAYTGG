@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
 **Version:** 0.1  
-**Status:** Repository discovery completed; owner classification pending  
+**Status:** Repository discovery completed; first-pass classification policy applied; owner classification pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
@@ -52,6 +52,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | README describes scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Verify current workflow state. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
 | FunWorld Ecosystem | `JJTGG/FunWorld-Ecosystem` | Web3 ecosystem concept / repository | README describes DEX aggregation, games, launchpad and staking direction. Current activity and whether this remains an active project are unverified. |
+| CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
 
 ### 3.1 Related repositories and project components
 
@@ -63,21 +64,37 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | `JJTGG/JAYJAYTGG` | This portfolio repository | Treat as the source of the portfolio itself, not automatically as a separate portfolio project. |
 | `JJTGG/JJTGG` | Profile/repository identity | Not classified as a standalone product. |
 
-## 4. Public repositories requiring owner classification
+## 4. Repository classification: projects, experiments and non-project artifacts
 
-The following public repositories were discovered, but their available README material was insufficient to determine whether each is a standalone project, prototype, template, learning exercise, component, or abandoned experiment:
+The owner approved retaining meaningful experiments, prototypes and learning projects in the registry, provided they are classified accurately and are not presented as finished products. The registry covers every meaningful project; it does not automatically promote every repository into a product record.
 
-- `JJTGG/Vortyx-T-0`
-- `JJTGG/ALVORA`
-- `JJTGG/trading-signal-dropper`
-- `JJTGG/Super-coin-viewer`
-- `JJTGG/cv-generator`
-- `JJTGG/freshclone`
-- `JJTGG/prospect-scout`
-- `JJTGG/Hello-World`
-- `JJTGG/bhigfhavee-portfolio`
+A repository is evidence and a container, not itself proof of a standalone product. Classify the work by purpose, implementation substance, ownership, relationship to other work and current state. Where evidence is insufficient, retain an unresolved discovery entry rather than inventing a description.
 
-These are not discarded. They remain unresolved discovery records until their project identity, relationship to other work and disclosure level are classified. Empty repositories are not treated as implemented products.
+### 4.1 First-pass classifications from the unresolved repository review
+
+| Repository | Evidence reviewed | Provisional classification | AI registry treatment |
+|---|---|---|---|
+| `JJTGG/Vortyx-T-0` | README is title-only; repository contains a Next.js/React app structure and package scripts. | Unclassified application candidate | Keep unresolved. Do not infer its purpose, features or maturity from its framework. |
+| `JJTGG/ALVORA` | README contains only the project name; no substantive description was established. | Unclassified repository candidate | Keep unresolved; identity/link only, no capability claims. |
+| `JJTGG/trading-signal-dropper` | README is title-only; package metadata describes an autonomous, rule-based trading-signal system; source, scripts and tests directories exist. | Trading-signal experiment/prototype candidate | Retain as an experiment candidate. Do not claim trading performance, profitability, reliability or live operation; do not present outputs as financial advice. Implementation and current state require review. |
+| `JJTGG/Super-coin-viewer` | README says it is a page for viewing coin prices; repository contains a small ZIP artifact. | Small prototype/experiment candidate | Retain as a limited experiment record; do not claim current market-data coverage, accuracy, uptime or deployment. |
+| `JJTGG/prospect-scout` | README is title-only; repository contains a small MVP ZIP artifact. | MVP/prototype candidate, purpose unverified | Retain as unresolved limited record; do not infer prospecting capabilities from the name. |
+| `JJTGG/freshclone` | Public repository contains a license file; README is absent and no substantive project evidence was established. | Empty or uninitialized repository candidate | Keep in repository audit only for now. Do not create a product/project capability record unless meaningful work is confirmed. |
+| `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
+| `JJTGG/cv-generator` | Substantive README, product requirements and architecture docs describe CV Studio, a local-first browser CV workspace. | Substantive standalone product candidate | Promoted to the additional public project candidate list as **CV Studio**. Keep claims bounded by documented implementation and outstanding usability/print/launch verification. |
+| `JJTGG/bhigfhavee-portfolio` | README and repository assets identify a graphic-design portfolio for another named portfolio owner. | Collaboration / portfolio implementation | Handle as attributed collaboration evidence, not as an independently owned JAYJAYTGG product. |
+
+### 4.2 Classification rules
+
+- **Product:** a coherent user-facing solution with a defined purpose and meaningful implementation. Product status does not imply production readiness or commercial operation.
+- **Prototype / experiment:** a meaningful but incomplete implementation or technical exploration. Preserve it as such; do not inflate it into a finished product.
+- **Educational project / learning resource:** intentionally teaches or demonstrates a skill or workflow. Describe its learning purpose, not commercial-product maturity.
+- **Component / related repository:** belongs under a parent project unless there is evidence it has an independent user, purpose and lifecycle.
+- **Collaboration / external contribution:** preserve attribution and exact ownership boundaries; do not claim another person's work as an owned product.
+- **Repository-only artifact:** empty, title-only or otherwise lacking meaningful project evidence. Keep it in repository discovery notes, but do not manufacture a project record or public capability summary.
+- **Unresolved candidate:** evidence exists but is insufficient for a responsible classification. Keep the uncertainty explicit and restrict public AI answers to verified identity/link information, if approved.
+
+These are provisional classifications based on repository contents inspected during this pass. They are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
 
 ## 5. Private and internal project records
 
@@ -128,8 +145,8 @@ These are conservative defaults for review, not final owner approvals:
 
 ## 9. Next review sequence
 
-1. Owner classifies the additional public project candidates and unresolved public repositories.
-2. Owner confirms the canonical public description, lifecycle and disclosure level for each.
+1. Owner reviews the provisional classifications and confirms or corrects project identity, ownership and public descriptions.
+2. Owner confirms lifecycle, current availability and disclosure level for each record.
 3. A separate restricted registry is established for private/internal records without exposing their details in this public repository.
 4. The AI knowledge manifest is generated from approved records with explicit field allowlists and freshness checks.
 5. Retrieval is implemented only after the registry and disclosure controls pass review.
