@@ -353,7 +353,7 @@ const normalizeSearchText = (value: string): string =>
   value.normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 const getSearchTokens = (value: string): string[] =>
