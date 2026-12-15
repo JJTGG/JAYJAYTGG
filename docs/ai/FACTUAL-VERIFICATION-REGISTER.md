@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.4  
+**Version:** 1.5  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -28,7 +28,7 @@ No application source, public project content, credentials, infrastructure, or d
 
 | ID | Finding | Evidence | AI treatment |
 |---|---|---|---|
-| FV-01 | AI Arena's portfolio record still declares `Beta`, `Public`, and `Beta · Public BYOK`. | `lib/portfolio/projects.ts`, slug `ai-arena`, current branch. | **Stale.** Owner-confirmed current status is unavailable. Do not describe BYOK as currently accessible. |
+| FV-01 | AI Arena is publicly accessible in beta, per owner correction. The current main-branch app source contains a BYOK arena and a separate Hosted access path; README is stale and still describes the older no-account BYOK-only phase. | Owner correction (2026-12-15); `JJTGG/ai-arena/app/page.tsx`; `app/arena/page.tsx`; `app/hosted/page.tsx`; `app/guide/page.tsx`; `README.md`. | **Availability owner-confirmed; capabilities source-supported but not live-tested.** Preserve Public + Beta. The source documents BYOK and Hosted modes. Do not describe exact model lineup, pricing, quotas, eligibility or current operational health without fresh runtime verification. |
 | FV-02 | Agoré's portfolio record says Beta/Public, while its repository README calls it pre-release software under active development. The privacy-policy document is version 0.2 and explicitly marked draft/not approved; the legal layout links to `/privacy`, but the expected `app/(legal)/privacy/page.tsx` route file was not found. | Portfolio record; `JJTGG/Agore/README.md`; `JJTGG/Agore/docs/privacy-policy.md`; `JJTGG/Agore/app/(legal)/layout.tsx`. | Owner context says the site is live and development is paused. Treat the README's active-development wording as stale until reconciled. Do not imply the privacy policy is approved or that the linked privacy route is implemented. |
 | FV-03 | Fake OS's portfolio record says Unavailable, but its repository README advertises a GitHub Pages live demo. | `lib/portfolio/projects.ts` and `JJTGG/fake-os/README.md`. | **Conflict.** Owner/portfolio status remains unavailable; the README URL is not proof of current deployment. Suppress live-availability claims until tested. |
 | FV-04 | Testing Ground's README is stale: it says the first experiment is pending, but the current main-branch implementation contains an experiment registry, run reader, Inalpha experiment records, execution documentation, GitHub Actions workflows and preserved run results. | README; `core/registry.ts`; `app/experiments/page.tsx`; `experiments/inalpha/README.md`; `experiments/inalpha/execution.md`; result artifacts. | **Resolved at source level.** Portfolio capability description is supported. Describe controlled, revision-pinned experiments and recorded evidence, not a general-purpose benchmark engine or live production LLM/market evaluation. Preview remains access-restricted; runtime availability not tested. |
@@ -38,6 +38,8 @@ No application source, public project content, credentials, infrastructure, or d
 | FV-08 | The portfolio's Beyond the Page collaboration record permits text-only presentation and assigns creative/story ownership to the collaborator. | `lib/portfolio/collaborations.ts`. | Do not include in the initial AI corpus under the approved package. If reconsidered later, preserve text-only permission and attribution exactly. |
 
 ## 3. Curated portfolio catalogue — current source reconciliation
+
+**AI Arena source correction:** the prior AI Arena row in this register incorrectly treated it as unavailable. The owner confirms public beta availability. The current `JJTGG/ai-arena` `main` branch also contains the newer BYOK and Hosted application paths; its README is stale and still describes an earlier BYOK-only phase. The actual deployment could not be independently opened through the available browser retrieval, so public availability remains owner-confirmed rather than independently live-verified.
 
 The About page source was fetched from `JJTGG-patch-1` at blob SHA `701235fca870bc24015fb5bdfeecfcac671bcb40`; the displayed `2019` value occurs in its rendered timeline content.
 
@@ -153,6 +155,11 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/auren-store:README.md` | `622943a95a10b2c566edf275ecd0bc679d56bbcb` | Storefront implementation claims; must retain fictional-demo limitation from approved portfolio record. |
 | `JJTGG/fake-os:README.md` | `72c7b30e717fbfa768ddf97d98068ba51c8fbe4d` | README advertises a GitHub Pages demo; deployment not independently verified. |
 | `JJTGG/cv-generator:README.md` | `eb4d0151967ac5952b5435ae1047abb44ee6cd3a` | CV Studio local-first product features and data/privacy boundaries. |
+| `JJTGG/ai-arena:README.md` | `69a9913eefaaffe7a90e8a541269eccef7a6a022` | Stale BYOK-only/no-account product description. |
+| `JJTGG/ai-arena:app/page.tsx` | `cc38be4563aee65e77b15cf0f6de316f1d3e8355` | Current homepage describes BYOK and Hosted entry paths. |
+| `JJTGG/ai-arena:app/arena/page.tsx` | `d638a9753395d8c859b4796879a4eeae9760cee3` | BYOK multi-provider arena implementation. |
+| `JJTGG/ai-arena:app/hosted/page.tsx` | `4ad105a6a6ddb681ff27b5995b2f68f136638c8c` | Hosted account/access flow. |
+| `JJTGG/ai-arena:app/guide/page.tsx` | `29bda329836f2a4cbc46d0d423674f50abecf22e` | BYOK setup guide and documented provider responsibilities. |
 | `JJTGG/craftmish:src/app/page.tsx` | `fa6140f2c81a414cdc0a72dc28e4e8e5256a6d04` | Learning knowledge areas and navigation. |
 | `JJTGG/craftmish:src/app/practice/page.tsx` | `f0752aec901ea2b00fdd655a8256f378dc02fc5a` | Available practice activity and limitations. |
 | `JJTGG/craftmish:src/app/practice/css-card-layout/page.tsx` | `188624860130a34c1c9eb613b1236b5a718f1f3f` | Browser-based CSS lab implementation. |
