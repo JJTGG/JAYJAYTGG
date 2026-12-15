@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 1.15  
-**Status:** Architecture and consolidated project/disclosure review owner-approved; factual verification register 3.8, candidate public records 2.0, project registry 2.6, corpus audit 3.3 and manifest design 1.2 reconciled; Testing Ground restricted-preview intent reconfirmed with enforcement remediation outstanding; BuildTrace Phase 0 workspace CI/simulator checks and TGG HUB production deployment metadata verified; direct runtime checks, Testing Ground enforcement, Gemini account eligibility and implementation authorization remain pending
+**Version:** 1.16  
+**Status:** Architecture and consolidated project/disclosure review owner-approved; current factual register 4.1, public records 2.2, project registry 2.8, corpus audit 3.7 and manifest design 1.2 aligned; documentation/curation baseline closed; uncertain facts are suppressed or assigned release gates; implementation plan prepared; Gemini account eligibility and separate implementation authorization remain pending
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -516,14 +516,16 @@ No public AI feature should be enabled until:
 
 ### Phase 0 — Foundation and content audit
 - Audit the complete portfolio content model and public project records. **Technical source audit completed; see the companion Knowledge Corpus Audit.**
-- Identify stale, conflicting or unsupported claims. **Initial discrepancies have been recorded; owner verification remains pending.**
-- Define the approved public knowledge corpus and source-review process. **A complete project-coverage policy is approved; the discovery-stage project registry is drafted. Individual project classification, disclosure and current-status verification remain pending.**
-- Finalise request/response contracts, threat model and provider boundary.
-- Confirm Google AI Studio project eligibility without enabling paid billing.
+- Identify stale, conflicting or unsupported claims. **First-pass source reconciliation completed; unresolved claims are explicitly suppressed or assigned project-specific release gates in the Factual Verification Register and Public Knowledge Records.**
+- Define the approved public knowledge corpus and source-review process. **Owner-approved classifications and disclosure boundaries are consolidated in the project registry and candidate public records. Candidate records remain disabled until per-fact provenance, schema validation and retrieval-isolation tests pass.**
+- Finalise request/response contracts, threat model and provider boundary. **Architecture contract and provider boundary are documented.**
+- Confirm Google AI Studio project eligibility without enabling paid billing. **Account-side check remains a precondition for live integration testing, not a reason to delay implementation planning or non-networked foundation work.**
 
-**Exit gate:** owner-approved knowledge records and source boundaries, a verification manifest, confirmed Google AI Studio project eligibility, and an architecture/cost/privacy decision record.
+**Phase 0 documentation exit:** complete. The owner-approved project/disclosure package, expanded registry, factual verification register, candidate record set, manifest contract and consolidated implementation plan are documented. Individual uncertain facts are suppressed. Testing Ground is excluded from the initial visitor corpus pending access-control remediation. The candidate corpus is not production-ready until the machine-readable manifest, exact per-fact provenance, formal validation and retrieval-isolation tests exist.
 
 ### Phase 1 — Portfolio Intelligence MVP
+- Implement the machine-readable manifest and schema validator from the approved design.
+- Seed only a small set of records whose fields have exact source provenance and approved allowlists.
 - Add the server-side Gemini adapter.
 - Add a read-only intelligence endpoint.
 - Implement structured retrieval from curated project records.
@@ -531,7 +533,7 @@ No public AI feature should be enabled until:
 - Add limits, error handling and a non-AI fallback.
 - Evaluate accuracy before enabling the feature in the public interface.
 
-**Exit gate:** acceptable factual accuracy, no exposed credentials, bounded usage and working fallback.
+**Exit gate:** schema and retrieval-isolation tests pass; selected facts have traceable provenance; Gemini account/model eligibility is confirmed; no exposed credentials; bounded usage and working fallback.
 
 ### Phase 2 — Project Intelligence
 - Add project-scoped context and contextual entry points.
