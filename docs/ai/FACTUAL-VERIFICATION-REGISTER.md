@@ -169,13 +169,6 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/trading-tools:src/server/billing.js` | `ae3999dfd9f1e8b65e016dcefb90b6aa76f50496` | Source-level billing/provider integration evidence; not a public capability claim. |
 | `JJTGG/Meayu:README.md` | `98f924eaef641f5ba88cbd314459b80f8cd8da1f` | V0 Foundation status and incremental build framing. |
 | `JJTGG/craftmish:README.md` | `2a3471a57d5891f06f423da1b641c922558fd146` | README is title-only; source routes substantiate learning content and a CSS practice lab. |
-| `JJTGG/testing-ground:README.md` | `9be88e800ba2542f6bdf757b8738e706b18a5ae6` | Stale README; contradicted by main-branch registry, Inalpha experiment records and results. |
-| `JJTGG/testing-ground:app/page.tsx` | `85f686dc37b0d6603ca198ba5ae3d6a853bb7704` | Homepage reads experiment registry and results; no visible authentication gate in inspected route. |
-| `JJTGG/testing-ground:app/experiments/page.tsx` | `7f7e16758ff308a05d93b99c2d4e1dc4f8d8af5a` | Experiment registry page; no visible authentication gate in inspected route. |
-| `JJTGG/testing-ground:app/layout.tsx` | `bb8e703c4334011bcf15f1e0064412995544b73b` | Shared layout; no auth middleware or guard imported. |
-| `JJTGG/testing-ground:core/registry.ts` | `dce55eb8dcc14b64d83073e93593498239b908c6` | Typed registry reader. |
-| `JJTGG/testing-ground:experiments/registry.json` | `380d12611ab71d3da666651b56b6166941960264` | One active Inalpha experiment record. |
-| `JJTGG/testing-ground:core/results/reader.ts` | `da454df5fe41577eade8a133de25b8a5b6b48de4` | Reads preserved JSON run records from the repository. |
 | `JJTGG/testing-ground` source review | Current main-branch source | Controlled experiment registry and preserved experiment evidence; implementation details withheld from public planning documentation. |
 
 | `JJTGG/ALVORA` prototype-branch workflow | Workflow run `46294731931` | Go formatting, vet and test checks passed on 2026-11-29; detailed branch/path references withheld from public planning documentation. |
@@ -214,10 +207,7 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/craftmish:src/app/page.tsx` | `fa6140f2c81a414cdc0a72dc28e4e8e5256a6d04` | Learning knowledge areas and navigation. |
 | `JJTGG/craftmish:src/app/practice/page.tsx` | `f0752aec901ea2b00fdd655a8256f378dc02fc5a` | Available practice activity and limitations. |
 | `JJTGG/craftmish:src/app/practice/css-card-layout/page.tsx` | `188624860130a34c1c9eb613b1236b5a718f1f3f` | Browser-based CSS lab implementation. |
-| `JJTGG/testing-ground:core/registry.ts` | `dce55eb8dcc14b64d83073e93593498239b908c6` | Typed experiment registry. |
-| `JJTGG/testing-ground:app/experiments/page.tsx` | `7f7e16758ff308a05d93b99c2d4e1dc4f8d8af5a` | Registry and recorded run presentation. |
-| `JJTGG/testing-ground:experiments/inalpha/execution.md` | `7f0a535ce6dd902c90f0c0c7fa4a742cbac2c3cd` | Controlled execution boundary and explicit limitations. |
-| `JJTGG/testing-ground:experiments/inalpha/README.md` | `e21394018c2a70ad6cd1a172f3abed8665e15ec3` | Revision-pinned statistical-correction experiment and bounded conclusion. |
+| `JJTGG/testing-ground` (main-branch source review) | Current repository review | Controlled experimentation purpose and existence of experiment records supported. Detailed routes, workflow names, experiment identities and implementation paths are withheld from public planning documentation. |
 | `JJTGG/BuildTrace:README.md` | `bbc342a941156df88ba5ac753491b7510c724226` | Pre-implementation status and Phase 0 validation milestone. |
 | `JJTGG/NEXVARIN:README.md` | `fc82c4673691d8c9718f903b1cba36f7c344199b` | Initial engine implementation/integration status and production-readiness caveat. |
 | `JJTGG/LINKSPAN:README.md` | `e5688f3f4dfda31d4bddf9db85f9d4341121f3ff` | Initial implementation/bootstrap and private architecture boundary. |
