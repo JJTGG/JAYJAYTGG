@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.7  
-**Status:** Branch-aware discovery completed; CV Studio classification and ALVORA/BLACKBOX limited-disclosure boundaries owner-approved; consolidated owner review package prepared; owner review pending  
+**Version:** 0.8  
+**Status:** Consolidated project classifications and disclosure boundaries owner-approved on 2026-12-15; factual verification and freshness checks remain pending before visitor-facing use  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
@@ -14,7 +14,7 @@ The owner approved complete project coverage: every project must have a registry
 
 Registry inclusion is not public-disclosure permission. The visitor-facing model may retrieve only explicitly approved fields. Private and internal records must remain inaccessible to public answer generation. Repository visibility alone does not establish permission to ingest every file, issue, commit, secret, or discussion.
 
-This is a draft inventory, not an approval of every description or status below. Repository descriptions are treated as discovery evidence; current deployment, functionality and owner disclosure decisions remain subject to verification. Discovery checks must inspect relevant branches, tags and commit history, not only the default branch. A missing implementation or README on `main` is not proof that a repository is empty or inactive.
+The owner approved the classifications and disclosure boundaries in the Consolidated Owner Review Package on 2026-12-15. This approval does not certify every technical description or current status; factual verification and freshness checks remain mandatory before visitor-facing use. Repository descriptions are treated as discovery evidence; current deployment, functionality and owner disclosure decisions remain subject to verification. Discovery checks must inspect relevant branches, tags and commit history, not only the default branch. A missing implementation or README on `main` is not proof that a repository is empty or inactive.
 
 ## 2. Existing curated portfolio catalogue
 
@@ -91,7 +91,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 - **Repository-only artifact:** empty, title-only or otherwise lacking meaningful project evidence. Keep it in repository discovery notes, but do not manufacture a project record or public capability summary.
 - **Unresolved candidate:** evidence exists but is insufficient for a responsible classification. Keep the uncertainty explicit and restrict public AI answers to verified identity/link information, if approved.
 
-CV Studio's standalone-project classification is owner-confirmed. ALVORA's high-level identity and purpose, planning/architecture lifecycle, unavailable status and `limited` disclosure boundary are owner-approved. BLACKBOX's high-level purpose, prototype classification, experimental-development stage, not-production-ready status and `limited` disclosure boundary are also owner-approved. Their detailed technical material remains internal. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
+CV Studio's standalone-project classification is owner-confirmed. ALVORA's high-level identity and purpose, planning/architecture lifecycle, unavailable status and `limited` disclosure boundary are owner-approved. BLACKBOX's high-level purpose, prototype classification, experimental-development stage, not-production-ready status and `limited` disclosure boundary are also owner-approved. Their detailed technical material remains internal. The consolidated package's remaining classifications, disclosure levels, lifecycle descriptions and availability boundaries are owner-approved; their underlying technical and current-status claims still require evidence-based verification before visitor-facing use.
 
 ## 5. Repository exclusion and inactivity filter
 
@@ -156,6 +156,6 @@ These are conservative defaults for review, not final owner approvals:
 
 ---
 
-**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA and BLACKBOX limited public descriptions approved by owner; Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
+**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA and BLACKBOX limited public descriptions approved by owner; Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; owner approval of the consolidated classification and disclosure package is complete; factual and current-status verification remains pending.
 
 **Implementation state:** No portfolio application code, AI integration, credentials, database or deployment settings were changed.
