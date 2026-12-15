@@ -22,7 +22,8 @@ fs.writeFileSync(compilerConfigPath, JSON.stringify({
   files: [
     path.join(aiDirectory, "knowledge.ts"),
     path.join(aiDirectory, "public-records.ts"),
-    path.join(aiDirectory, "assistant.ts")
+    path.join(aiDirectory, "assistant.ts"),
+    path.join(aiDirectory, "contact-intent.ts")
   ]
 }));
 
