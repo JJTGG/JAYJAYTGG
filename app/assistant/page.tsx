@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import VisitorAssistant from "@/components/VisitorAssistant";
+import VisitorAssistant from "../../components/VisitorAssistant";
 
 export const metadata: Metadata = {
   title: "Portfolio Assistant",
