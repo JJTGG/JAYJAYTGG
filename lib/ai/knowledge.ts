@@ -53,6 +53,9 @@ export type KnowledgeRecord = {
   entityType: "project" | "profile" | "contribution" | "collaboration" | "capability";
   slug: string;
   name: string;
+  aliases?: string[];
+  categories?: string[];
+  tags?: string[];
   disclosure: {
     level: DisclosureLevel;
     allowedFields: string[];
@@ -86,6 +89,27 @@ const isDate = (value: unknown): value is string => {
 const hasOnlyKeys = (value: Record<string, unknown>, allowed: string[]) =>
   Object.keys(value).every((key) => allowed.includes(key));
 
+const CONTACT_FIELD_NAMES = new Set([
+  "address", "email", "emailaddress", "personalemail", "phone", "phonenumber",
+  "telephone", "mobile", "mobilephone", "whatsapp", "telegram", "contact",
+  "contactdetails", "contactinformation", "directcontact", "streetaddress",
+  "homeaddress", "residentialaddress"
+]);
+
+const isContactField = (field: string): boolean =>
+  CONTACT_FIELD_NAMES.has(field.toLowerCase().replace(/[^a-z0-9]/g, ""));
+
+const containsDirectContactData = (value: unknown): boolean => {
+  if (typeof value === "string") {
+    const email = /\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/i;
+    const phone = /(?:^|[^\\d])(?:\\+?\\d[\\s().-]*){9,15}\\d?(?:$|[^\\d])/;
+    return email.test(value) || phone.test(value);
+  }
+  if (Array.isArray(value)) return value.some(containsDirectContactData);
+  if (isObject(value)) return Object.values(value).some(containsDirectContactData);
+  return false;
+};
+
 const SOURCE_KEYS = [
   "sourceId", "kind", "uri", "repository", "path", "ref", "commitSha",
   "lineStart", "lineEnd", "observedAt"
@@ -99,7 +123,7 @@ export function validateKnowledgeRecord(input: unknown): string[] {
   const errors: string[] = [];
   if (!isObject(input)) return ["record must be an object"];
 
-  if (!hasOnlyKeys(input, ["schemaVersion", "recordId", "entityType", "slug", "name", "disclosure", "facts", "limitations", "prohibitedClaims", "sources", "recordReviewedAt"])) errors.push("record contains unknown keys");
+  if (!hasOnlyKeys(input, ["schemaVersion", "recordId", "entityType", "slug", "name", "aliases", "categories", "tags", "disclosure", "facts", "limitations", "prohibitedClaims", "sources", "recordReviewedAt"])) errors.push("record contains unknown keys");
   if (input.schemaVersion !== 1) errors.push("schemaVersion must equal 1");
   if (!isNonEmptyString(input.recordId)) errors.push("recordId is required");
   if (!["project", "profile", "contribution", "collaboration", "capability"].includes(String(input.entityType))) {
@@ -108,6 +132,12 @@ export function validateKnowledgeRecord(input: unknown): string[] {
   if (!isNonEmptyString(input.slug)) errors.push("slug is required");
   if (!isNonEmptyString(input.name)) errors.push("name is required");
   if (!isDate(input.recordReviewedAt)) errors.push("recordReviewedAt must be YYYY-MM-DD");
+  for (const key of ["aliases", "categories", "tags"]) {
+    const value = input[key];
+    if (value !== undefined && (!Array.isArray(value) || !value.every(isNonEmptyString))) {
+      errors.push(key + " must be an array of non-empty strings");
+    }
+  }
 
   const disclosure = input.disclosure;
   if (!isObject(disclosure)) {
@@ -139,6 +169,10 @@ export function validateKnowledgeRecord(input: unknown): string[] {
         continue;
       }
       if (!hasOnlyKeys(rawFact, FACT_KEYS)) errors.push("fact " + field + " contains unknown keys");
+      if (isContactField(field)) errors.push("fact field is prohibited direct-contact data: " + field);
+      if ("value" in rawFact && containsDirectContactData(rawFact.value)) {
+        errors.push("fact " + field + " contains direct-contact data");
+      }
       if (!("value" in rawFact)) errors.push("fact " + field + " is missing value");
       if (!Array.isArray(rawFact.sourceIds) || rawFact.sourceIds.length === 0 || !rawFact.sourceIds.every(isNonEmptyString)) {
         errors.push("fact " + field + " must reference at least one sourceId");
@@ -210,6 +244,9 @@ export function validateKnowledgeRecord(input: unknown): string[] {
 
   if (isObject(input.disclosure) && Array.isArray(input.disclosure.allowedFields) && isObject(input.facts)) {
     const allowed = new Set(input.disclosure.allowedFields.filter(isNonEmptyString));
+    for (const field of input.disclosure.allowedFields) {
+      if (isContactField(field)) errors.push("disclosure allowlist contains prohibited direct-contact field: " + field);
+    }
     for (const field of Object.keys(input.facts)) {
       if (!allowed.has(field)) errors.push("fact field is not allowlisted: " + field);
     }
@@ -280,6 +317,9 @@ export function compilePublicCorpus(
       entityType: record.entityType,
       slug: record.slug,
       name: record.name,
+      aliases: record.aliases ?? [],
+      categories: record.categories ?? [],
+      tags: record.tags ?? [],
       disclosure: {
         level: record.disclosure.level,
         allowedFields: Object.keys(facts)
@@ -294,6 +334,116 @@ export function compilePublicCorpus(
   }
 
   return output;
+}
+
+
+export type RetrievalOptions = {
+  maxRecords?: number;
+  maxFactsPerRecord?: number;
+};
+
+const RETRIEVAL_STOP_WORDS = new Set([
+  "a", "an", "the", "is", "are", "was", "were", "what", "which", "who",
+  "where", "when", "why", "how", "show", "tell", "me", "about", "project",
+  "projects", "of", "for", "in", "on", "with", "using", "does", "do", "did",
+  "can", "you", "i", "and", "or", "to", "this", "that", "it"
+]);
+
+const normalizeSearchText = (value: string): string =>
+  value.normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .trim();
+
+const getSearchTokens = (value: string): string[] =>
+  normalizeSearchText(value)
+    .split(/\\s+/)
+    .filter((token) => token.length > 1 && !RETRIEVAL_STOP_WORDS.has(token));
+
+const flattenSearchValue = (value: unknown): string => {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return String(value);
+  if (Array.isArray(value)) return value.map(flattenSearchValue).join(" ");
+  if (isObject(value)) return Object.values(value).map(flattenSearchValue).join(" ");
+  return "";
+};
+
+export function retrievePublicKnowledge(
+  records: PublicKnowledgeRecord[],
+  query: string,
+  options: RetrievalOptions = {}
+): PublicKnowledgeRecord[] {
+  if (!Array.isArray(records)) throw new Error("records must be an array");
+  if (typeof query !== "string" || query.trim().length === 0 || query.length > 200) return [];
+
+  const maxRecords = options.maxRecords ?? 3;
+  const maxFactsPerRecord = options.maxFactsPerRecord ?? 8;
+  if (!Number.isInteger(maxRecords) || maxRecords < 1 || maxRecords > 10) {
+    throw new Error("maxRecords must be an integer between 1 and 10");
+  }
+  if (!Number.isInteger(maxFactsPerRecord) || maxFactsPerRecord < 1 || maxFactsPerRecord > 20) {
+    throw new Error("maxFactsPerRecord must be an integer between 1 and 20");
+  }
+
+  const normalizedQuery = normalizeSearchText(query);
+  const queryTokens = getSearchTokens(query);
+  if (!normalizedQuery || queryTokens.length === 0) return [];
+
+  const ranked = records.flatMap((record) => {
+    if (!record || !["public", "limited"].includes(record.disclosure?.level)) return [];
+    if (record.sources.some((source) => source.kind === "owner-confirmation")) return [];
+
+    const metadata = [
+      record.name,
+      record.slug,
+      ...(record.aliases ?? []),
+      ...(record.categories ?? []),
+      ...(record.tags ?? [])
+    ].map(normalizeSearchText).filter(Boolean);
+    const metadataText = metadata.join(" ");
+    const metadataTokens = new Set(metadata.flatMap(getSearchTokens));
+
+    let score = 0;
+    if (metadata.includes(normalizedQuery)) score = 100;
+    else if (metadata.some((item) => item.includes(normalizedQuery))) score = 80;
+    else {
+      const matchedTokens = queryTokens.filter((token) => metadataTokens.has(token)).length;
+      const coverage = matchedTokens / queryTokens.length;
+      if (coverage >= 0.5) score = 30 + Math.round(coverage * 40);
+    }
+    if (score === 0) return [];
+
+    const factEntries = Object.entries(record.facts);
+    const matchingFacts = factEntries.filter(([field, fact]) => {
+      const factText = normalizeSearchText(field + " " + flattenSearchValue(fact.value));
+      return queryTokens.some((token) => factText.includes(token));
+    });
+    const selectedFacts = (matchingFacts.length > 0 ? matchingFacts : factEntries)
+      .slice(0, maxFactsPerRecord);
+    const facts = Object.fromEntries(selectedFacts);
+    const sourceIds = new Set(selectedFacts.flatMap(([, fact]) => fact.sourceIds));
+    const sources = record.sources.filter((source) => sourceIds.has(source.sourceId));
+
+    return [{
+      score,
+      record: {
+        ...record,
+        facts,
+        sources
+      }
+    }];
+  });
+
+  return ranked
+    .sort((a, b) => b.score - a.score || a.record.name.localeCompare(b.record.name))
+    .slice(0, maxRecords)
+    .map(({ record }) => record);
+}
+
+export function getRetrievedSourceIds(records: PublicKnowledgeRecord[]): string[] {
+  return [...new Set(records.flatMap((record) =>
+    Object.values(record.facts).flatMap((fact) => fact.sourceIds)
+  ))];
 }
 
 export function validateCitationIds(
