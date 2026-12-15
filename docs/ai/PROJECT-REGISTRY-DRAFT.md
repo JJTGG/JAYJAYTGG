@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 1.7  
+**Version:** 1.8  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -47,14 +47,14 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | PacketStorm | `JJTGG/PacketStorm` | Interactive system architecture and traffic simulator | README describes a simulator and its features; deployment and current feature state require verification. |
 | BLACKBOX | `JJTGG/BLACKBOX` | Incident-response and engineering-operations prototype | Owner-approved limited disclosure: purpose, prototype classification, experimental-development stage and not-production-ready availability only. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal. |
 | Vortyx-T-0 | `JJTGG/Vortyx-T-0` | Event-driven decision-runtime prototype | `main` contains a Next.js control-room interface that submits events, retrieves state and displays runtime decisions (`SPEAK`, `WAIT`, `SILENCE`). README is title-only; broader architecture, actual decision logic, persistence guarantees and deployment state need verification. |
-| EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | README says activity capture is implemented, but emissions calculation and persistence are not. |
+| EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | Latest main-commit GitHub Pages static build and deployment workflow passed; README still states emissions calculation and durable persistence are not implemented. Direct runtime behavior is unverified. |
 | EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint toolkit | Source contains transport/energy/diet calculations, an in-memory activity tracker and summaries, plus a separate provenance-aware Decimal factor registry and initial factor-catalog persistence design. Default simple-path factors are illustrative, no production-approved factor dataset is bundled, and durable activity persistence is not implemented. Keep separate from EcoTrack.js. |
 | pasinux | `JJTGG/pasinux` | Hobby x86 operating-system kernel | README describes a hosted simulator and freestanding kernel with boot, scheduling, networking and filesystem work. Verify current state before making present-tense claims. |
 | Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | Source defines periodic refresh/rotation and bounded repair. Two recent scheduled Pulse runs passed; this does not establish continuous uptime or reliable autonomous repair. Limited disclosure only. |
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | Three latest inspected scheduled runs failed because `DATA_SOURCE_URL` was missing; tests were skipped. Current self-repair workflow creates an empty investigation PR, not a generated repair. Experimental and not verified as operating. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
 | Havenwell Pharmacy Demo | `JJTGG/havenwell-pharmacy-demo` | Fictional community-pharmacy website concept | Substantive Next.js/React/TypeScript multi-page frontend with responsive navigation and educational-content structure. README explicitly says it is not an operating pharmacy and has no medicine ordering, prescription handling, patient accounts or clinical services. Preserve the fictional/demo disclaimer and do not provide medical-service claims. |
-| CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Owner-confirmed standalone project. Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
+| CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Owner-confirmed standalone project. README/product documentation describes local-first editing, multiple documents, templates, JSON import/export and browser print/PDF. Latest main-commit build workflow passed and Vercel deployment metadata matches main; usability, accessibility and print-output quality remain unverified. No account or server-side CV storage is described. |
 
 ### 3.1 Related repositories and project components
 
