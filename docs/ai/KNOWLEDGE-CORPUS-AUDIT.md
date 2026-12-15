@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.4  
-**Status:** Owner approval complete; source reconciliation now includes ALVORA and BLACKBOX branch-head CI evidence plus Agoré CI audit details; ALVORA stage corrected to early prototype; Testing Ground restricted-preview policy reconfirmed with enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
+**Version:** 2.5  
+**Status:** Owner approval complete; source reconciliation now includes ALVORA, BLACKBOX and Agoré CI evidence plus EcoTrack.js, CV Studio and Trading Signal Dropper checks; ALVORA stage corrected to early prototype; Testing Ground restricted-preview enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -93,9 +93,9 @@ Do not infer public claims from private planning conversations or private docume
 
 The Project Registry Draft records a branch-aware review of previously unresolved public repositories. The review inspects non-default branches where relevant and confirms that repository inclusion does not automatically make every repository a standalone product:
 
-- **CV Studio** (`JJTGG/cv-generator`) is an owner-confirmed standalone project. Its README, product requirements and architecture documentation describe a substantive local-first browser CV workspace with implemented document editing, local persistence, templates and import/export. Usability, print-output and launch-quality verification remain open.
+- **CV Studio** (`JJTGG/cv-generator`) is an owner-confirmed standalone project. Its README and product docs describe a local-first browser CV workspace with editing, local persistence, templates, JSON import/export and browser print/PDF. The latest main-commit build workflow passed and Vercel deployment metadata matches main; usability, accessibility and output quality remain untested.
 - **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
-- **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) is a trading-signal experiment candidate based on package metadata and repository structure. Trading performance, profitability, live operation and reliability are not established.
+- **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) has a substantive TypeScript implementation and test directories on `main`, despite a title-only README. No CI workflow/run or independent test execution was found. Trading performance, profitability, predictive accuracy, live operation and reliability are not established; keep public disclosure to its approved limited identity and high-level purpose.
 - **Vortyx-T-0** is a decision-runtime prototype candidate: its `main` branch contains an event-submission/control-room interface, state retrieval and runtime decisions represented as `SPEAK`, `WAIT` and `SILENCE`. Its README is title-only, so the broader architecture and actual decision logic still require review.
 - **ALVORA** has a minimal `main` branch and branch-aware evidence of an early prototype beyond the previous planning-only stage. Its prototype-branch CI passed on 2026-11-29. Correct the lifecycle to early prototype; no public deployment or production readiness was established. Keep public disclosure limited to identity, high-level purpose, early-stage lifecycle and availability. Architecture and implementation details remain internal.
 - **BLACKBOX** has a meaningful Python incident-response foundation on `feature/blackbox-foundation`. The owner approved `limited` public disclosure of its high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal.
