@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 2.4  
+**Version:** 2.5  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
