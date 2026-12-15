@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.3  
-**Status:** Repository discovery completed; CV Studio classification owner-confirmed; remaining owner classification and disclosure review pending  
+**Version:** 0.4  
+**Status:** Branch-aware repository discovery completed; CV Studio classification owner-confirmed; remaining owner classification and disclosure review pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
@@ -14,7 +14,7 @@ The owner approved complete project coverage: every project must have a registry
 
 Registry inclusion is not public-disclosure permission. The visitor-facing model may retrieve only explicitly approved fields. Private and internal records must remain inaccessible to public answer generation. Repository visibility alone does not establish permission to ingest every file, issue, commit, secret, or discussion.
 
-This is a draft inventory, not an approval of every description or status below. Repository descriptions are treated as discovery evidence; current deployment, functionality and owner disclosure decisions remain subject to verification.
+This is a draft inventory, not an approval of every description or status below. Repository descriptions are treated as discovery evidence; current deployment, functionality and owner disclosure decisions remain subject to verification. Discovery checks must inspect relevant branches, tags and commit history, not only the default branch. A missing implementation or README on `main` is not proof that a repository is empty or inactive.
 
 ## 2. Existing curated portfolio catalogue
 
@@ -38,20 +38,21 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | Project / candidate | Repository evidence | Provisional classification | Public-answer state |
 |---|---|---|---|
 | TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` | Independent product ecosystem / umbrella layer | Candidate. Existing README is a foundational overview and may be stale; owner verification required. |
+| ALVORA | `JJTGG/ALVORA` | Self-hosted full-stack developer-cloud platform | Meaningful architecture, bootstrap, resource-model and roadmap documentation exists on `docs/initial-architecture` and `feat/mvp-foundation`; `main` is not representative of the complete repository. Planning/architecture phase; not implemented or production-ready. |
 | BuildTrace | `JJTGG/BuildTrace` | Open-source project-memory and continuity platform | Pre-implementation per README; not a usable application. Public summary candidate after owner review. |
 | NEXVARIN | `JJTGG/NEXVARIN` | Infrastructure engineering project | Active development per README; production readiness explicitly not established. |
 | LINKSPAN | `JJTGG/LINKSPAN` | Integration and orchestration infrastructure | Initial implementation-bootstrap phase per README. Product direction and provisional architecture must not be overstated as completed functionality. |
 | ClutchTopUp | `JJTGG/clutchtopup` | Commercial top-up platform rebuild | README is insufficient. Use only a minimal owner-approved identity/status record until a public-safe description is approved. |
 | LUDIVON | `JJTGG/LUDIVON` | Independent gaming and technology publication | Public repository describes Android gaming and game guides. Launch/indexing status requires verification. |
 | PacketStorm | `JJTGG/PacketStorm` | Interactive system architecture and traffic simulator | README describes a simulator and its features; deployment and current feature state require verification. |
-| BLACKBOX | `JJTGG/BLACKBOX` | Autonomous incident-response and engineering-operations platform concept | README currently provides only a title-level description. Do not infer implementation or capability claims. |
+| BLACKBOX | `JJTGG/BLACKBOX` | Incident-response and engineering-operations prototype | `feature/blackbox-foundation` contains a Python 3.11+ incident-response foundation with SQLite persistence, role-based authorization, bounded agents, evidence validation, audit history, task execution and an HTTP interface. The README explicitly says it is not a production deployment; the default branch does not represent this implementation. |
+| Vortyx-T-0 | `JJTGG/Vortyx-T-0` | Event-driven decision-runtime prototype | `main` contains a Next.js control-room interface that submits events, retrieves state and displays runtime decisions (`SPEAK`, `WAIT`, `SILENCE`). README is title-only; broader architecture, actual decision logic, persistence guarantees and deployment state need verification. |
 | EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | README says activity capture is implemented, but emissions calculation and persistence are not. |
 | EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint tracking tool | Separate repository and materially different implementation from EcoTrack.js. Confirm whether these are one product family or separate projects. |
 | pasinux | `JJTGG/pasinux` | Hobby x86 operating-system kernel | README describes a hosted simulator and freestanding kernel with boot, scheduling, networking and filesystem work. Verify current state before making present-tense claims. |
 | Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | README describes automated data refresh, testing and bounded repair. Verify live deployment and current automation before claims. |
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | README describes scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Verify current workflow state. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
-| FunWorld Ecosystem | `JJTGG/FunWorld-Ecosystem` | Web3 ecosystem concept / repository | README describes DEX aggregation, games, launchpad and staking direction. Current activity and whether this remains an active project are unverified. |
 | CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Owner-confirmed standalone project. Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
 
 ### 3.1 Related repositories and project components
@@ -67,18 +68,15 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 
 The owner approved retaining meaningful experiments, prototypes and learning projects in the registry, provided they are classified accurately and are not presented as finished products. The registry covers every meaningful project; it does not automatically promote every repository into a product record.
 
-A repository is evidence and a container, not itself proof of a standalone product. Classify the work by purpose, implementation substance, ownership, relationship to other work and current state. Where evidence is insufficient, retain an unresolved discovery entry rather than inventing a description.
+A repository is evidence and a container, not itself proof of a standalone product. Classify the work by purpose, implementation substance, ownership, relationship to other work and current state. Inspect default and non-default branches, tags and relevant commit history before concluding that implementation is absent. A repository with meaningful implementation outside `main` remains eligible for project classification. Where evidence is insufficient, retain an unresolved discovery entry rather than inventing a description.
 
 ### 4.1 First-pass classifications from the unresolved repository review
 
 | Repository | Evidence reviewed | Provisional classification | AI registry treatment |
 |---|---|---|---|
-| `JJTGG/Vortyx-T-0` | README is title-only; repository contains a Next.js/React app structure and package scripts. | Unclassified application candidate | Keep unresolved. Do not infer its purpose, features or maturity from its framework. |
 | `JJTGG/ALVORA` | README contains only the project name; no substantive description was established. | Unclassified repository candidate | Keep unresolved; identity/link only, no capability claims. |
 | `JJTGG/trading-signal-dropper` | README is title-only; package metadata describes an autonomous, rule-based trading-signal system; source, scripts and tests directories exist. | Trading-signal experiment/prototype candidate | Retain as an experiment candidate. Do not claim trading performance, profitability, reliability or live operation; do not present outputs as financial advice. Implementation and current state require review. |
-| `JJTGG/Super-coin-viewer` | README says it is a page for viewing coin prices; repository contains a small ZIP artifact. | Small prototype/experiment candidate | Retain as a limited experiment record; do not claim current market-data coverage, accuracy, uptime or deployment. |
-| `JJTGG/prospect-scout` | README is title-only; repository contains a small MVP ZIP artifact. | MVP/prototype candidate, purpose unverified | Retain as unresolved limited record; do not infer prospecting capabilities from the name. |
-| `JJTGG/freshclone` | Public repository contains a license file; README is absent and no substantive project evidence was established. | Empty or uninitialized repository candidate | Keep in repository audit only for now. Do not create a product/project capability record unless meaningful work is confirmed. |
+| `JJTGG/freshclone` | Default branch contains a license file; two extractor-named branches exist, but the inspected branch paths did not expose a README or conventional project manifest. | Unresolved branch-only repository candidate | Do not call it empty based on `main`; however, branch names alone do not establish meaningful implementation. Keep out of project records pending deeper source evidence. |
 | `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
 | `JJTGG/cv-generator` | Substantive README, product requirements and architecture docs describe CV Studio, a local-first browser CV workspace. | Owner-confirmed standalone project | Confirmed by the owner as a standalone project. Keep capability claims bounded by documented implementation and outstanding usability/print/launch verification. |
 
@@ -94,13 +92,19 @@ A repository is evidence and a container, not itself proof of a standalone produ
 
 CV Studio's standalone-project classification is owner-confirmed. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
 
-## 5. Private and internal project records
+## 5. Repository exclusion and inactivity filter
+
+The owner authorized excluding Super Coin Viewer, Prospect Scout and FunWorld, along with other repositories that show no meaningful activity or development within the two-year review window ending 2026-12-15. These exclusions are not project records and must not be promoted into visitor-facing knowledge. The filter is based on meaningful work, not merely commit noise, repository creation date, branch names or default-branch appearance. Older work with continuing significance may still be retained when justified.
+
+The repository audit may preserve minimal exclusion decisions for traceability, but the public-facing project registry should contain only meaningful projects and approved records.
+
+## 6. Private and internal project records
 
 Private repositories and internal projects must also be represented in the complete registry. Their names, descriptions, source contents, architecture, credentials, operational details and planning records must not be copied into this public repository or visitor-facing corpus merely to satisfy registry completeness.
 
 A separate restricted registry source is required for private/internal records. Public retrieval must be deny-by-default and must not be able to query that restricted source. No private repository content has been ingested by this discovery pass.
 
-## 6. Required fields for each eventual registry record
+## 7. Required fields for each eventual registry record
 
 Each project record must contain:
 
@@ -118,7 +122,7 @@ Each project record must contain:
 - Current-status confidence: verified, owner-reported, repository-described, stale or unknown.
 - Explicit exclusions and attribution requirements.
 
-## 7. Initial disclosure defaults
+## 8. Initial disclosure defaults
 
 These are conservative defaults for review, not final owner approvals:
 
@@ -131,7 +135,7 @@ These are conservative defaults for review, not final owner approvals:
 - The `/character` route remains excluded from this AI work.
 - The `/world` experience remains separate unless explicitly approved.
 
-## 8. Known consistency warnings
+## 9. Known consistency warnings
 
 1. AI Arena's existing portfolio record says Public BYOK, while the more recent owner-confirmed status is unavailable. The registry must preserve both as dated facts and use the newer status for current answers.
 2. The TGG HUB README describes ClutchTopUp as “Coming Soon”; this is stale relative to the later rebuild direction. Do not repeat it as current.
@@ -141,7 +145,7 @@ These are conservative defaults for review, not final owner approvals:
 6. The activity feed is not a complete development history.
 7. The public registry must not contain private repository names or internal planning details.
 
-## 9. Next review sequence
+## 10. Next review sequence
 
 1. Owner reviews the provisional classifications and confirms or corrects project identity, ownership and public descriptions.
 2. Owner confirms lifecycle, current availability and disclosure level for each record.
@@ -151,6 +155,6 @@ These are conservative defaults for review, not final owner approvals:
 
 ---
 
-**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
+**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA, BLACKBOX and Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
 
 **Implementation state:** No portfolio application code, AI integration, credentials, database or deployment settings were changed.
