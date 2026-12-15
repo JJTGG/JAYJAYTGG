@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
 **Version:** 1.2  
-**Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts recorded in factual verification register; field-level knowledge manifest design prepared  
+**Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
