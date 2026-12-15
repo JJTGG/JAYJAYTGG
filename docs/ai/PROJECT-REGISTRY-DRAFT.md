@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts recorded in factual verification register; field-level knowledge manifest design prepared  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -23,7 +23,7 @@ These eight records already exist in `lib/portfolio/projects.ts`. Their existing
 | Project | Existing lifecycle | Existing availability | Discovery note |
 |---|---|---|---|
 | Agoré | Beta | Public | Existing record says 18+ social platform; privacy-policy and current capability verification remain open. |
-| AI Arena | Beta | Public | Existing BYOK description conflicts with the more recent owner-confirmed unavailable status. Retain the record; do not repeat the old availability label as current. |
+| AI Arena | Beta | Public | Owner confirms the public beta is accessible. Current repository source contains BYOK and Hosted paths; README is stale and describes the older BYOK-only phase. Do not assert detailed live capabilities without runtime verification. |
 | Trading Tools | Beta | Public | Existing decision-support tools description; verify current functionality and external data limitations. |
 | Meayu | In development | Public | Public marketing/product foundation exists. Private architecture and planning material are not public AI sources. |
 | Craftmish | In development | Public | Main-branch source supports learning content, roadmaps, skills and a browser-based CSS practice lab; README is stale, runtime not independently checked. |
