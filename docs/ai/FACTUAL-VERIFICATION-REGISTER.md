@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.8  
+**Version:** 1.9  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -20,7 +20,7 @@ It does **not** treat a README, portfolio status label, deployment URL, search r
 - **Live-verified:** the actual public deployment was successfully accessed and its relevant behavior checked.
 - **Unverified / conflicting:** the available evidence is incomplete or contradictory. Suppress the affected current claim from AI answers.
 
-**Important limitation:** the public portfolio and several project deployment URLs could not be independently opened through the available browser retrieval in this pass. No URL is marked live-verified solely because it appears in source code or a README.
+**Important limitation:** direct HTML retrieval of the public project URLs failed in the available browser retrieval. Read-only Vercel account metadata was therefore used to verify the existence of production deployment records, their READY state, deployed Git commit and verified project-domain records. This is deployment-control-plane evidence, not an independent HTTP/content or functional test. Do not equate a READY deployment with verified application behavior.
 
 No application source, public project content, credentials, infrastructure, or deployment settings were changed.
 
@@ -190,7 +190,34 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/JAYJAYTGG:lib/portfolio/contributions.ts` | `991363386d696d4bb6e20ac8af19fa04daf15da2` | Inalpha PR #257 summary and exact contribution boundary. |
 | `JJTGG/JAYJAYTGG:lib/portfolio/collaborations.ts` | `d530000eb52f1c6b8fb1ce8d52fdcd1dda9a4da8` | Beyond the Page attribution and text-only permissions. |
 
-## 9. Next verification sequence
+## 9. Vercel deployment metadata snapshot
+
+Read-only Vercel project, domain and deployment records were inspected on 2026-12-15. The dates below are deployment creation times in UTC. A READY production deployment means Vercel recorded that deployment as ready; it does not prove every route or feature works. Where noted, the deployment commit was compared with the repository's current main-branch HEAD.
+
+| Project | Latest observed READY production deployment | Deployed commit vs current main | Project-domain record | Interpretation |
+|---|---|---|---|---|
+| AI Arena | 2026-10-15; commit `8f2dd975137b4f46ccb25fc8f4af52b955f7096a` | Exact match | `ai-arena-red.vercel.app` verified | Supports a production deployment of the current main source. Owner separately confirms public beta access. This is not a live functional test. |
+| Agoré | 2026-12-13; commit `73f399ed366ff5a91fa8e734c0dbee21a9e32b28` | Exact match | `agore.vercel.app` verified | Recent production deployment of current main; corroborates owner-confirmed public site status. README and privacy-policy caveats remain. |
+| Trading Tools | 2026-10-05; commit `00b3c81ec889e236910f3d6a14e94ac2bbfecb01` | Exact match | `trading-tools-xi.vercel.app` verified | Production deployment record exists, but deployment is older; current feature/data behavior still unverified. |
+| Craftmish | 2026-10-28; commit `343acf70b0d9745df321f7d916540847c9c4f41d` | Exact match | `craftmish.vercel.app` verified | Production deployment record exists and matches current main; app behavior not functionally tested. |
+| Testing Ground | 2026-10-27; commit `520f15d753176b0029225256dd413a17db56da80` | Exact match | `testing-ground-gilt.vercel.app` verified | Vercel records a READY production deployment. Project SSO is configured for all deployments except custom domains; the listed custom domain is exempt from that SSO rule. This does not establish whether app-level access controls restrict visitors. Preserve the owner-approved restricted-preview boundary until app-level access is verified. |
+| AUREN | 2026-10-19; commit `4895a12a45880a2eb875a93f2b84c53fa91c097c` | Exact match | `auren-store-delta.vercel.app` verified | Production deployment record exists; fictional-demo disclaimer remains mandatory. |
+| CV Studio | 2026-12-10; commit `25713fc26126f9eddba8007c35d924ec8c48b6a0` | Exact match | `cv-generator-dusky-ten.vercel.app` verified | Recent production deployment record matches current main; usability and output quality still require testing. |
+| PacketStorm | 2026-11-26; commit `922496a0e56d78268c6b9145178f7bf5cb4a431a` | Exact match | `packetstorm-chi.vercel.app` verified | Production deployment record exists and matches current main; runtime performance not tested. |
+| Meayu | 2026-10-13; commit `316255ea28150cd286158a5c8ad881d75c8ce129` | **Does not match current main** (`c60aad7f662c13c9a7d75a7ba068b353104d63c5`) | Not checked in this pass | The observed production deployment predates current main. Do not present current main capabilities as deployed. |
+| ClutchTopUp | 2026-09-24; commit `6c3b50a40bf062da1d947db42fb04a99518befd4` | Exact match | Not checked in this pass | Historical production deployment record exists, but owner confirms the service is being rebuilt. Do not imply an operating current service. |
+| Testing Ground and Agoré additional note | Latest non-production deployments were also present in the Vercel history. | Agoré's newest deployment overall is a READY non-production deployment from `JJTGG-patch-1`; production record remains the 2026-12-13 main deployment. | — | Do not mistake the newest deployment overall for the latest production deployment. |
+
+**Interpretation rules:**
+
+- A Vercel domain marked verified means the domain is configured and verified for that project; it is not an HTTP uptime check.
+- A READY production deployment is deployment evidence, not a feature-level test.
+- A deployment that matches current main supports source/deployment alignment at the inspected commit.
+- A deployment behind current main must not be used as proof that current source behavior is deployed.
+- Vercel's `live` project metadata field was not treated as public availability; it is not a substitute for the deployment/domain records or owner confirmation.
+- The direct browser retrieval failure is a limitation of the verification channel, not evidence that the websites are offline.
+
+## 10. Next verification sequence
 
 1. Resolve the remaining portfolio-record conflicts and stale labels identified in Section 3.1. Testing Ground and Craftmish README conflicts are resolved by current source evidence; their README files remain stale.
 2. Inspect the public runtime and latest workflow evidence for Testing Ground and Craftmish; source implementation now supports their bounded descriptions.
