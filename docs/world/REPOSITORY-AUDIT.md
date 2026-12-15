@@ -100,23 +100,32 @@ Eight project sources are now identified across two GitHub owners:
 
 All eight were verified on 2026-12-15 as public and not archived. `JJTGG/BuildTrace` uses `master`; the other seven use `main`. TGG HUB's repository is separately owned by the `TGG-HUB-Ecosystem` organisation and must be treated as a cross-owner source in future ingestion design. Repository identity does not itself prove that event ingestion credentials, organisation-level access or API permissions are configured.
 
-## 7. Validation not yet performed
+## 7. Validation status
 
-This audit used GitHub source inspection. It did not run the application locally and therefore does not establish that the current branch builds or passes runtime tests.
+The current branch was built by Vercel as a preview deployment after the documentation-only audit commit `e5b1ced2d431f1b5d0380f99d4a1c044f990d4d0`.
 
-Still required during Workstream 0:
+- Vercel project: `jayjaytgg` (`prj_QFdmD88lHfxjNjLlzGcD4v4bA5AP`).
+- Preview deployment: `dpl_GyE3eWMtgjPFyYtWjkTAdcYSrRbg`.
+- Branch: `JJTGG-patch-1`.
+- Commit: `e5b1ced2d431f1b5d0380f99d4a1c044f990d4d0`.
+- Deployment state: `READY`.
+- Preview URL: `https://jayjaytgg-g4khobsgd-jayjaytgg-s-projects.vercel.app`.
 
-- Run a local full-text scan of the checked-out branch for legacy symbols and `/world` links; remote GitHub code search found only the route file for the legacy identifiers.
+This confirms the existing application builds and deploys successfully on Vercel for the audited commit. It is not a local build, does not validate uncommitted local files, and does not test a future 3D implementation. No production deployment was created.
+
+Remaining limitations:
+
+- A local full-text scan of the user's former working tree cannot be performed because terminal access is unavailable. Remote GitHub code search found only the route file for the legacy identifiers; the committed remote branch is the authoritative scope for the next changes.
 - Confirm the branch head and clean working-tree state in the user's local checkout before local implementation.
-- Run the existing build and static checks in the local development environment.
+- Run local build/static checks if local access is restored. The current remote branch already passed a Vercel preview build.
 - Decide the route-shell/layout approach.
 - Complete the region/project-territory blockout and technical prototype plan.
 - Validate the exact renderer/library versions and device/performance baseline before detailed asset work.
 
 ## 8. Workstream 0 outcome
 
-**Completed:** Initial stack audit, legacy route inspection, global layout coupling identification, initial replacement boundary and eight-source registry correction.
+**Completed:** Remote repository tree inspection; legacy route isolation review; global layout coupling identification; repository-wide remote search for key legacy symbols; eight-source registry correction; successful Vercel preview build of the audited branch.
 
-**Not completed:** Full directory/reference scan, local build verification, final route-shell decision and technical feasibility prototype.
+**Remaining:** Local-only working-tree verification is unavailable. The route-shell decision and technical feasibility prototype belong to Workstream 1.
 
-**Implementation gate:** Do not begin detailed world implementation or remove legacy files until the remaining checks in Section 7 and the safe-boundary checks in Section 5 are completed.
+**Outcome:** The committed remote branch is sufficiently understood to begin a contained Workstream 1 rendering prototype. Do not remove legacy files or modify `/character`. Keep the existing `/world` route intact until the new renderer is proven.
