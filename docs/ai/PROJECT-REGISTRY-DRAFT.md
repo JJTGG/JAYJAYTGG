@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 2.5  
+**Version:** 2.6  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -37,7 +37,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 
 | Project / candidate | Repository evidence | Provisional classification | Public-answer state |
 |---|---|---|---|
-| TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` | Independent product ecosystem / umbrella layer | Owner-approved identity and positioning. README supports the ecosystem-layer role, but its project-status section still labels Trading Tools, AI Arena and ClutchTopUp “Coming Soon”; do not repeat those stale labels. |
+| TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` | Independent product ecosystem / umbrella layer | Owner-approved identity and positioning. READY Vercel production deployment matches current main and `tgg-hub.vercel.app` is verified; direct runtime not tested. README supports the ecosystem-layer role, but its project-status section still labels Trading Tools, AI Arena and ClutchTopUp “Coming Soon”; do not repeat those stale labels. |
 | ALVORA | `JJTGG/ALVORA` | Self-hosted developer-cloud infrastructure platform | Branch-aware evidence establishes an early prototype stage beyond the previous planning-only description; no public deployment or production readiness verified. Limited visitor disclosure remains identity, high-level purpose, early stage and availability only; implementation and architecture details remain internal. |
 | BuildTrace | `JJTGG/BuildTrace` | Open-source project-memory and continuity platform | Product remains pre-implementation. Branch-aware `validation/phase-0-workspace-spike` contains a web/API/mobile workspace validation prototype; branch-head CI passed builds, domain tests and Android emulator/iOS Simulator smoke checks. This is not a usable product. Public summary remains limited to purpose and lifecycle. |
 | NEXVARIN | `JJTGG/NEXVARIN` | Infrastructure engineering project | Active development per README; production readiness explicitly not established. |
