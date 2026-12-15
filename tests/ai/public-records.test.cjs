@@ -95,7 +95,8 @@ test("keeps sensitive or unresolved project claims out of public facts", () => {
   const byId = Object.fromEntries(publicKnowledgeCorpus.map((record) => [record.recordId, record]));
 
   assert.equal(byId["project:testing-ground"], undefined);
-  assert.equal(byId["project:craftmish"].facts.purpose, undefined);
+  assert.match(byId["project:craftmish"].facts.purpose.value, /learning and knowledge platform/i);
+  assert.equal(byId["project:craftmish"].facts.verifiedCapabilities.value.length, 3);
   assert.equal(byId["project:alvora"].facts.purpose, undefined);
   assert.equal(byId["project:clutchtopup"].facts.purpose, undefined);
   assert.equal(byId["project:trading-signal-dropper"].facts.purpose, undefined);
