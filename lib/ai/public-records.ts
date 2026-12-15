@@ -68,7 +68,8 @@ const seeds: RecordSeed[] = [
     tags: [
       "JavaScript", "TypeScript", "React", "Next.js", "HTML", "CSS",
       "PostgreSQL", "Supabase", "Neon", "Vercel", "AI applications",
-      "product engineering", "frontend", "backend", "infrastructure"
+      "product engineering", "frontend", "backend", "infrastructure",
+      "background", "capabilities", "skills", "technologies", "approach"
     ],
     source: {
       sourceId: "src:profile:about-page",
@@ -894,6 +895,31 @@ const seeds: RecordSeed[] = [
     ],
     prohibitedClaims: [
       "Do not claim performance, profitability, predictive accuracy, reliability, live operation, user outcomes or financial advice."
+    ]
+  },
+  {
+    recordId: "capability:contact-page",
+    entityType: "capability",
+    slug: "contact",
+    name: "Contact page",
+    disclosure: "public",
+    categories: ["portfolio navigation"],
+    tags: ["contact", "email", "phone", "written enquiry", "collaboration"],
+    source: {
+      sourceId: "src:portfolio:contact-page",
+      kind: "portfolio-page",
+      uri: "https://jayjaytgg.vercel.app/contact",
+      observedAt: REVIEWED_AT
+    },
+    facts: {
+      purpose: "The public Contact page is the portfolio route for written enquiries.",
+      url: "https://jayjaytgg.vercel.app/contact"
+    },
+    limitations: [
+      "The assistant does not expose direct contact details."
+    ],
+    prohibitedClaims: [
+      "Do not reproduce email addresses or phone numbers; direct visitors to the public Contact page."
     ]
   },
   {
