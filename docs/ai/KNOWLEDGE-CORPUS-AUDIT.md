@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.5  
+**Version:** 2.6  
 **Status:** Owner approval complete; source reconciliation now includes ALVORA, BLACKBOX and Agoré CI evidence plus EcoTrack.js, CV Studio and Trading Signal Dropper checks; ALVORA stage corrected to early prototype; Testing Ground restricted-preview enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
