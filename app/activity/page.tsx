@@ -106,7 +106,7 @@ function getActivityDescription(event: GitHubEvent) {
     | { html_url?: string; name?: string; tag_name?: string }
     | undefined;
   const head = typeof payload.head === "string" ? payload.head : "";
-  const commits = Array.isArray(payload.commits) ? payload.commits.length : 0;
+  const commitCount = Array.isArray(payload.commits) ? payload.commits.length : 1;
   const ref = typeof payload.ref === "string" ? payload.ref : "";
   const refType = typeof payload.ref_type === "string" ? payload.ref_type : "";
 
