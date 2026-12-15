@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Consolidated Owner Review Package
 
-**Version:** 1.3  
+**Version:** 1.4  
 **Status:** Owner-approved in full on 2026-12-15. Factual verification and freshness checks remain mandatory before visitor-facing use.  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -48,7 +48,7 @@ These eight records already exist in the portfolio catalogue. The recommendation
 | Project | Proposed classification and lifecycle | Availability treatment | Proposed disclosure and public fields |
 |---|---|---|---|
 | Agoré | Social platform; Beta | Public site exists; current feature state and privacy-policy status need verification. | **Public, bounded.** Name, high-level purpose, public site/repository links and only verified capabilities. Do not claim current feature completeness or imply development is active. |
-| AI Arena | AI experimentation platform; Beta / paused further work | Owner-confirmed currently unavailable. Older Public BYOK label is stale as a current-status claim. | **Limited.** Name, high-level purpose and unavailable status. Historical BYOK description only if clearly dated and verified. No claim that the public experience currently works. |
+| AI Arena | AI experimentation platform; Beta | Owner correction on 2026-12-15: publicly accessible and currently in beta. Current source contains BYOK and Hosted paths; detailed live behavior remains to be verified. | **Limited.** Name, high-level purpose, public beta status and approved public URL. Do not claim exact model lineup, pricing, quotas or operational reliability without verification. |
 | Trading Tools | Financial decision-support tools; Beta | Public catalogue entry; current tool behavior, data sources and limitations need verification. | **Limited pending verification.** Name and neutral purpose only. Do not claim predictive accuracy, profitability, investment performance or live-data coverage without evidence. |
 | Meayu | Personalized digital-experience platform; in development | Public marketing/product foundation exists; implementation status must be verified separately. | **Limited.** Publicly approved product purpose and public links only. No private architecture, roadmap, internal contracts or planning material. |
 | Craftmish | Learning platform / CSS practice experience; in development | Public routes and current functionality need verification. | **Public, bounded.** Name, learning purpose, public links and only verified learning features. |
