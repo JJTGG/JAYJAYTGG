@@ -7,6 +7,7 @@ const baseUrl = "https://jayjaytgg.vercel.app";
 const staticRoutes = [
   "",
   "/work",
+  "/activity",
   "/open-source",
   "/collaborations",
   "/collaborations/beyond-the-page",
@@ -19,19 +20,19 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = staticRoutes.map(
     (route) => ({
-      url: `${baseUrl}${route}`
+      url: baseUrl + route
     })
   );
 
   const contributionPages: MetadataRoute.Sitemap = contributions.map(
     (contribution) => ({
-      url: `${baseUrl}/open-source/${contribution.slug}`
+      url: baseUrl + "/open-source/" + contribution.slug
     })
   );
 
   const projectPages: MetadataRoute.Sitemap = projects.map(
     (project) => ({
-      url: `${baseUrl}/work/${project.slug}`
+      url: baseUrl + "/work/" + project.slug
     })
   );
 
