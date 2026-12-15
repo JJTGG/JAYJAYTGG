@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { isContactRequest } from "../lib/ai/contact-intent";
 
 type AssistantSource = {
   sourceId: string;
@@ -40,7 +41,7 @@ export default function VisitorAssistant() {
     const message = question.trim();
 
     if (!message || loading) return;
-    const isContactQuestion = /\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(message);
+    const isContactQuestion = isContactRequest(message);
     if (!isContactQuestion && !acceptedDisclosure) {
       setError("Review and accept the Google Gemini data-use notice before sending a question.");
       return;
@@ -249,7 +250,7 @@ export default function VisitorAssistant() {
             disabled={
               loading ||
               question.trim().length === 0 ||
-              (!acceptedDisclosure && !/\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(question))
+              (!acceptedDisclosure && !isContactRequest(question))
             }
             className="min-h-11 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
