@@ -223,8 +223,6 @@ const seeds: RecordSeed[] = [
     slug: "craftmish",
     name: "Craftmish",
     disclosure: "public",
-    categories: ["learning and knowledge"],
-    tags: ["learning", "knowledge", "CSS", "practice"],
     source: {
       sourceId: "src:project:craftmish:readme",
       kind: "repository-file",
@@ -368,8 +366,6 @@ const seeds: RecordSeed[] = [
     slug: "alvora",
     name: "ALVORA",
     disclosure: "limited",
-    categories: ["developer infrastructure"],
-    tags: ["self-hosted", "developer cloud", "infrastructure"],
     source: {
       sourceId: "src:project:alvora:readme",
       kind: "repository-file",
@@ -479,8 +475,6 @@ const seeds: RecordSeed[] = [
     slug: "clutchtopup",
     name: "ClutchTopUp",
     disclosure: "limited",
-    categories: ["commercial platform"],
-    tags: ["top-up", "digital services"],
     source: {
       sourceId: "src:project:clutchtopup:readme",
       kind: "repository-file",
@@ -883,8 +877,6 @@ const seeds: RecordSeed[] = [
     slug: "trading-signal-dropper",
     name: "Trading Signal Dropper",
     disclosure: "limited",
-    categories: ["trading experiment"],
-    tags: ["trading", "signals", "prototype"],
     source: {
       sourceId: "src:project:trading-signal-dropper:readme",
       kind: "repository-file",
