@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 1.5  
+**Version:** 1.6  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -27,7 +27,7 @@ These eight records already exist in `lib/portfolio/projects.ts`. Their existing
 | Trading Tools | Beta | Public | Active development continues. README describes a trading decision-support workspace. READY production deployment matches latest inspected main commit. Current features and market-data freshness remain unverified; public AI disclosure remains limited to name and high-level purpose. |
 | Meayu | In development | Public | Public marketing/product foundation exists. Private architecture and planning material are not public AI sources. |
 | Craftmish | In development | Public | Main-branch source supports learning content, roadmaps, skills and a browser-based CSS practice lab; README is stale, runtime not independently checked. |
-| Testing Ground | In development | Access classification unresolved | Source supports an experiment registry with one active Inalpha experiment and a manually dispatched sealed-holdout audit workflow. READY production deployment matches main; custom domain is exempt from Vercel SSO, password protection is off, and inspected routes show no auth gate. This conflicts with the owner-approved restricted-preview label; do not state public access or restriction until resolved. |
+| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source supports an experiment registry with one active Inalpha experiment and a manually dispatched sealed-holdout audit workflow. READY production deployment matches main, but password protection is off, SSO excludes custom domains, and inspected routes show no auth gate. Do not publish an access claim or preview link until protection is corrected and tested. |
 | AUREN | Experiment | Public | Fictional storefront demo; not a functioning commerce backend. |
 | Fake OS | Experiment | Unavailable | Browser desktop simulation; deployment is unverified. Do not describe it as a real operating system. |
 
