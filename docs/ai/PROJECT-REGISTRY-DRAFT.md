@@ -26,8 +26,8 @@ These eight records already exist in `lib/portfolio/projects.ts`. Their existing
 | AI Arena | Beta | Public | Existing BYOK description conflicts with the more recent owner-confirmed unavailable status. Retain the record; do not repeat the old availability label as current. |
 | Trading Tools | Beta | Public | Existing decision-support tools description; verify current functionality and external data limitations. |
 | Meayu | In development | Public | Public marketing/product foundation exists. Private architecture and planning material are not public AI sources. |
-| Craftmish | In development | Public | Existing record describes public learning content and a CSS practice activity; verify current routes and features. |
-| Testing Ground | In development | Preview | Access-restricted. Do not imply general public access or completed benchmark capabilities. |
+| Craftmish | In development | Public | Main-branch source supports learning content, roadmaps, skills and a browser-based CSS practice lab; README is stale, runtime not independently checked. |
+| Testing Ground | In development | Preview | Access-restricted preview. Main-branch source supports an experiment registry and controlled Inalpha runs with preserved evidence; do not imply a general-purpose benchmark engine or production LLM/market evaluation. |
 | AUREN | Experiment | Public | Fictional storefront demo; not a functioning commerce backend. |
 | Fake OS | Experiment | Unavailable | Browser desktop simulation; deployment is unverified. Do not describe it as a real operating system. |
 
