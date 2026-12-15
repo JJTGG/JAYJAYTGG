@@ -15,6 +15,7 @@ fs.writeFileSync(compilerConfigPath, JSON.stringify({
     target: "es2022",
     skipLibCheck: true,
     strict: true,
+    rootDir: path.dirname(sourcePath),
     outDir: outputDirectory
   },
   files: [sourcePath]
