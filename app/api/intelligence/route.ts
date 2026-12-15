@@ -7,6 +7,7 @@ import {
 import { publicKnowledgeCorpus } from "../../../lib/ai/public-records";
 import {
   containsSensitiveContactData,
+  isContactRequest,
   parseGroundedAnswer
 } from "../../../lib/ai/assistant";
 import { generateGeminiAnswer } from "../../../lib/ai/providers/google-gemini";
@@ -117,7 +118,7 @@ export async function POST(request: NextRequest) {
     return jsonError(400, "Please remove email addresses or phone numbers before sending a question.");
   }
 
-  if (/\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(message)) {
+  if (isContactRequest(message)) {
     const contactRecord = publicKnowledgeCorpus.find(
       (record) => record.recordId === "capability:contact-page"
     );
