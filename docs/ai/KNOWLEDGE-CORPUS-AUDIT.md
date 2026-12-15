@@ -1,14 +1,16 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.2  
-**Status:** Technical audit complete; corpus policy approved; owner content verification pending  
+**Version:** 0.3  
+**Status:** Technical audit complete; complete-coverage policy approved; discovery registry drafted; owner classification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
 **Related specification:** `docs/ai/AI-INTEGRATION-MASTER-SPECIFICATION.md`
 
 ## 1. Purpose
+
+**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary.
 
 This audit identifies existing portfolio content sources that could support the first Gemini-powered Portfolio Intelligence capability. It distinguishes technically available content from content that is actually approved, current, and safe to provide to an AI model.
 
@@ -91,9 +93,9 @@ Do not infer public claims from private planning conversations or private docume
 
 ### 4.1 AI Arena status conflict
 
-The current project record describes AI Arena as a public Beta BYOK experience and includes a public website URL. A more recent project status indicates that AI Arena is currently unavailable and further work is postponed.
+The current project record describes AI Arena as a public Beta BYOK experience and includes a public website URL. The owner has confirmed that AI Arena is currently unavailable. The earlier Public BYOK label is stale and must not be used as its current availability. Further work is postponed.
 
-**Action:** retain AI Arena in the knowledge architecture. Until its current public availability is verified, answers must describe the availability as unverified or currently unavailable according to the latest owner-confirmed status; do not present the old Public BYOK label as current fact. Historical descriptions may be retained with an explicit as-of date and clear historical framing.
+**Action:** retain AI Arena in the knowledge architecture. Current owner-confirmed availability is Unavailable; do not present the old Public BYOK label as current fact. Reverify before changing the status. Historical descriptions may be retained with an explicit as-of date and clear historical framing.
 
 ### 4.2 About-page timeline
 
@@ -228,7 +230,7 @@ The portfolio already has a useful structured content foundation. A separate vec
 
 The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
 
-**Audit result:** technical sources identified; complete project-coverage policy approved; disclosure and freshness controls required; owner verification remains pending; no portfolio application code or public content changed.
+**Audit result:** technical sources identified; complete project-coverage policy approved; public repository discovery registry drafted; private/internal details kept out of this public repository; owner classification and freshness verification remain pending; no portfolio application code or public content changed.
 
 ---
 
