@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Knowledge Manifest Design
 
-**Version:** 1.1  
-**Status:** Architecture design prepared; documentation-only candidate records drafted; not implemented  
+**Version:** 1.2  
+**Status:** Architecture design prepared; candidate records remain documentation-only; ALVORA example corrected to current branch-verified lifecycle; manifest not implemented  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -199,10 +199,10 @@ This is an illustrative representation of the already approved ALVORA disclosure
       "ownerConfirmedAt": "2026-12-15"
     },
     "lifecycle": {
-      "value": "Planning and architecture.",
-      "sourceIds": ["owner-approved:alvora-stage"],
-      "verification": "owner-confirmed",
-      "ownerConfirmedAt": "2026-12-15"
+      "value": "Early prototype stage; not production-ready.",
+      "sourceIds": ["source:alvora-current-stage"],
+      "verification": "corroborated",
+      "verifiedAt": "2026-12-15"
     },
     "availability": {
       "value": "Not publicly available as a working platform.",
@@ -212,7 +212,8 @@ This is an illustrative representation of the already approved ALVORA disclosure
     }
   },
   "limitations": [
-    "Not an implemented or production-ready platform."
+    "Early prototype; not production-ready.",
+    "No public deployment or working public service has been verified."
   ],
   "prohibitedClaims": [
     "Do not describe detailed architecture or implementation."
@@ -222,7 +223,7 @@ This is an illustrative representation of the already approved ALVORA disclosure
 }
 ```
 
-The example demonstrates the shape only. The actual manifest must use stable source IDs and exact allowlisted fields, and must be validated against a formal schema before use.
+The example demonstrates the shape only. ALVORA's lifecycle value is a post-approval factual correction based on current branch-aware source and CI evidence; it does not widen the approved limited disclosure boundary. The actual manifest must use stable source IDs and exact allowlisted fields, and must be validated against a formal schema before use.
 
 ## 9. Validation requirements
 
