@@ -527,7 +527,7 @@ No public AI feature should be enabled until:
 
 ### Phase 1 — Portfolio Intelligence MVP (in progress; Phase A complete)
 - **Phase A complete:** typed record/source contract, strict runtime validator, disclosure-aware public-corpus compiler, deterministic name/alias/slug/category/tag retrieval, direct-contact-data suppression and citation-source validation are implemented in `lib/ai/knowledge.ts`.
-- **Phase A validation:** GitHub Actions run `49644104190` passed TypeScript typecheck, 9 knowledge-policy tests and the full application build. Final Phase A validation is recorded after the latest branch head passes all required checks.
+- **Phase A validation:** GitHub Actions run `49644805541` passed TypeScript typecheck, all 9 knowledge-policy tests and the full application build. The run includes the final Phase A source and test changes.
 - **Phase B pending authorization:** seed only a small set of records whose fields have exact source provenance and approved allowlists.
 - Add the server-side Gemini adapter.
 - Add a read-only intelligence endpoint.
