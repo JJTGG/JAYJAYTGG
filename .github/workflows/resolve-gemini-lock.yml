@@ -1,0 +1,42 @@
+name: Generate Gemini SDK Lockfile
+
+on:
+  push:
+    branches:
+      - JJTGG-patch-1
+    paths:
+      - "package.json"
+      - ".github/workflows/resolve-gemini-lock.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: JJTGG-patch-1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate package lock
+        run: npm install --package-lock-only --ignore-scripts
+
+      - name: Commit generated lockfile
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "build: lock Google Gen AI SDK dependencies"
+          git push origin HEAD:JJTGG-patch-1
