@@ -139,7 +139,7 @@ These are conservative defaults for review, not final owner approvals:
 ## 9. Known consistency warnings
 
 1. AI Arena is publicly accessible in beta, per the owner's correction on 2026-12-15. The previous audit's Unavailable conclusion was incorrect. Verify the live beta and BYOK/model capability details before expanding claims.
-2. The TGG HUB README describes ClutchTopUp as “Coming Soon”; this is stale relative to the later rebuild direction. Do not repeat it as current.
+2. The TGG HUB README labels Trading Tools, AI Arena and ClutchTopUp as “Coming Soon”; these labels are stale relative to later project states. Do not repeat them as current.
 3. The current portfolio catalogue is a curated subset, not a complete project inventory.
 4. Repository names and README text do not prove ownership of all underlying creative work, current deployment availability, production readiness, user adoption, or completed capabilities.
 5. EcoTrack.js and EcoTrack.py remain separate records. Their current source implementations and intended relationship have not been established as one product family; do not merge their claims.
