@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 2.0  
+**Version:** 2.1  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -75,7 +75,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 
 | Repository | Evidence reviewed | Provisional classification | AI registry treatment |
 |---|---|---|---|
-| `JJTGG/ALVORA` | `main` remains minimal; branch-aware inspection confirms an early prototype on a non-default branch and a separate architecture-documentation branch. Prototype-branch CI passed. | Self-hosted developer-cloud infrastructure platform; early prototype stage | `limited` disclosure: identity, high-level purpose, early-stage lifecycle and no verified public service availability. Keep architecture and implementation details internal. Not production-ready. |
+| `JJTGG/ALVORA` | Branch-aware source review confirms an early prototype beyond the previous planning-only description; prototype-branch CI passed. | Self-hosted developer-cloud infrastructure platform; early prototype stage | `limited` disclosure: identity, high-level purpose, early-stage lifecycle and no verified public service availability. Keep architecture and implementation details internal. Not production-ready. |
 | `JJTGG/trading-signal-dropper` | README is title-only; package metadata describes an autonomous, rule-based trading-signal system; source, scripts and tests directories exist. | Trading-signal experiment/prototype candidate | Retain as an experiment candidate. Do not claim trading performance, profitability, reliability or live operation; do not present outputs as financial advice. Implementation and current state require review. |
 | `JJTGG/freshclone` | Default branch contains a license file; two extractor-named branches exist, but the inspected branch paths did not expose a README or conventional project manifest. | Unresolved branch-only repository candidate | Do not call it empty based on `main`; however, branch names alone do not establish meaningful implementation. Keep out of project records pending deeper source evidence. |
 | `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
