@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.2  
-**Status:** Repository discovery completed; first-pass classification policy applied; owner classification pending  
+**Version:** 0.3  
+**Status:** Repository discovery completed; CV Studio classification owner-confirmed; remaining owner classification and disclosure review pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
@@ -52,14 +52,13 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | README describes scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Verify current workflow state. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
 | FunWorld Ecosystem | `JJTGG/FunWorld-Ecosystem` | Web3 ecosystem concept / repository | README describes DEX aggregation, games, launchpad and staking direction. Current activity and whether this remains an active project are unverified. |
-| CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
+| CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Owner-confirmed standalone project. Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
 
 ### 3.1 Related repositories and project components
 
 | Repository | Provisional relationship | Handling |
 |---|---|---|
 | `JJTGG/Agore-Android` | Android client or companion implementation associated with Agoré | Keep as a component/evidence source under Agoré unless owner identifies it as a separate product. |
-| `JJTGG/beyond-the-page` | Collaboration repository | Preserve the existing collaboration record and attribution. Story ownership remains with the collaborator; public presentation is text-only. |
 | `JJTGG/inalpha` | Repository associated with an external open-source contribution | Do not describe as an owned project. Keep the contribution record scoped to the merged PR. |
 | `JJTGG/JAYJAYTGG` | This portfolio repository | Treat as the source of the portfolio itself, not automatically as a separate portfolio project. |
 | `JJTGG/JJTGG` | Profile/repository identity | Not classified as a standalone product. |
@@ -82,7 +81,6 @@ A repository is evidence and a container, not itself proof of a standalone produ
 | `JJTGG/freshclone` | Public repository contains a license file; README is absent and no substantive project evidence was established. | Empty or uninitialized repository candidate | Keep in repository audit only for now. Do not create a product/project capability record unless meaningful work is confirmed. |
 | `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
 | `JJTGG/cv-generator` | Substantive README, product requirements and architecture docs describe CV Studio, a local-first browser CV workspace. | Substantive standalone product candidate | Promoted to the additional public project candidate list as **CV Studio**. Keep claims bounded by documented implementation and outstanding usability/print/launch verification. |
-| `JJTGG/bhigfhavee-portfolio` | README and repository assets identify a graphic-design portfolio for another named portfolio owner. | Collaboration / portfolio implementation | Handle as attributed collaboration evidence, not as an independently owned JAYJAYTGG product. |
 
 ### 4.2 Classification rules
 
@@ -94,7 +92,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 - **Repository-only artifact:** empty, title-only or otherwise lacking meaningful project evidence. Keep it in repository discovery notes, but do not manufacture a project record or public capability summary.
 - **Unresolved candidate:** evidence exists but is insufficient for a responsible classification. Keep the uncertainty explicit and restrict public AI answers to verified identity/link information, if approved.
 
-These are provisional classifications based on repository contents inspected during this pass. They are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
+CV Studio's standalone-project classification is owner-confirmed. Other classifications remain provisional based on repository contents inspected during this pass; they are not final owner approvals of descriptions, disclosure levels, lifecycle or current availability.
 
 ## 5. Private and internal project records
 
@@ -153,6 +151,6 @@ These are conservative defaults for review, not final owner approvals:
 
 ---
 
-**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified; private/internal sources kept out of this public document; owner classification and current-status verification remain pending.
+**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
 
 **Implementation state:** No portfolio application code, AI integration, credentials, database or deployment settings were changed.
