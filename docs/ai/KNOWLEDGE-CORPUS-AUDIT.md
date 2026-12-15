@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 3.4  
+**Version:** 3.5  
 **Status:** Owner approval complete; source reconciliation includes ALVORA, BLACKBOX, Agoré/Agore-Android CI, EcoTrack.js, CV Studio, Trading Signal Dropper and BuildTrace Phase 0 branch CI/emulator/Simulator evidence; TGG HUB production deployment metadata now matches current main; Testing Ground restricted-preview policy owner-confirmed with enforcement remediation outstanding; direct HTTP/runtime verification remains outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -240,7 +240,7 @@ The owner approved the consolidated classifications, disclosure boundaries, attr
 1. Keep the programming-start year out of AI answers until the About page's displayed 2019 is reconciled with the owner's earlier 2018 context.
 2. Preserve AI Arena's Public + Beta status per the owner's correction. Verify the live application and detailed BYOK/model behavior before describing specific capabilities.
 3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; complete HTTP-level and feature-behavior checks. Trading Tools and Testing Ground deployment metadata matches inspected main commits, but neither metadata nor a READY build proves runtime behavior. Testing Ground's restricted-preview policy is owner-confirmed; Vercel metadata now indicates a likely enforcement gap because SSO excludes the attached project domain and password/trusted-IP protection are disabled. This remains a technical remediation item, not an owner-decision question.
-4. Complete remaining HTTP/runtime and freshness checks for approved project candidates. Testing Ground's restricted-preview policy is owner-confirmed; its Vercel/app-level enforcement must be corrected and tested before any access statement or preview link. Trading Tools source review identifies Twelve Data as the API provider, but live market-data behavior and freshness remain unverified; quote responses expose no as-of timestamp. Meayu's latest observed production deployment predates current main.
+4. Complete remaining HTTP/runtime and freshness checks for approved project candidates. Testing Ground's restricted-preview policy is owner-confirmed; its Vercel/app-level enforcement must be corrected and tested before any access statement or preview link. Trading Tools source review identifies Twelve Data as the API provider, but live market-data behavior and freshness remain unverified; quote responses expose no as-of timestamp. A field-level audit also removed Agoré's unsupported `verifiedCapabilities` field from its public allowlist. Meayu's latest observed production deployment predates current main.
 5. Inalpha PR #257 merge state and exact contribution scope are now verified; preserve the narrow documentation/test attribution. Beyond the Page remains excluded from initial AI answers under the approved package.
 6. Keep partner/affiliate/referral details outside the initial MVP corpus.
 7. Build the profile summary only from approved public About-page facts and corroborated capabilities; no unsupported seniority or duration claims.
