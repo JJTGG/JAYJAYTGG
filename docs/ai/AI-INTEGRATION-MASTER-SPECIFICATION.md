@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.7  
-**Status:** Architecture and consolidated project/disclosure review owner-approved on 2026-12-15; factual verification, account eligibility and implementation authorization remain pending  
+**Version:** 0.8  
+**Status:** Architecture and consolidated project/disclosure review owner-approved; factual verification register and knowledge manifest design prepared; account eligibility and implementation authorization remain pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -11,7 +11,7 @@
 
 ## 1. Executive summary
 
-**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements. The [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded project discovery inventory and provisional classifications. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records the owner's approval of the proposed project, disclosure, attribution and profile decisions on 2026-12-15.
+**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements. The [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded project discovery inventory and provisional classifications. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records full owner approval. The [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) records source conflicts and evidence gates; the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) defines the retrieval contract.
 
 JAYJAYTGG will evolve into an intelligent portfolio experience: a conventional, fully usable professional portfolio enhanced by shared AI reasoning, evidence-grounded project knowledge, contextual exploration, adaptive presentation and optional multimodal interaction.
 
@@ -647,6 +647,6 @@ Those actions require the appropriate implementation review and, where cost or p
 
 ---
 
-**Baseline:** Product direction approved by the owner on 2026-12-15.  
-**Document state:** Draft v0.5; architecture and complete project-coverage/disclosure policy reviewed; project registry discovery drafted. Owner AI Studio eligibility and key setup remain unverified.  
-**Implementation state:** No AI application code or credentials have been added. This review changed documentation only.
+**Baseline:** Product direction and consolidated project/disclosure package approved by the owner on 2026-12-15.  
+**Document state:** Master specification v0.8; factual verification register and knowledge manifest design prepared. Google AI Studio project eligibility remains unverified.  
+**Implementation state:** No AI application code, Gemini dependency, credentials, database, infrastructure or deployment changes have been made. This phase changed documentation only.
