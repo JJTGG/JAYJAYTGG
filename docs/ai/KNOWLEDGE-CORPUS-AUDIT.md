@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 3.6  
-**Status:** Owner approval complete; source reconciliation includes ALVORA, BLACKBOX, Agoré/Agore-Android CI, EcoTrack.js, CV Studio, Trading Signal Dropper and BuildTrace Phase 0 branch CI/emulator/Simulator evidence; TGG HUB production deployment metadata now matches current main; Testing Ground restricted-preview policy owner-confirmed with enforcement remediation outstanding; direct HTTP/runtime verification remains outstanding
+**Version:** 3.7  
+**Status:** Owner approval, repository discovery and first-pass source reconciliation complete; candidate records and field-level disclosure boundaries consolidated; unresolved runtime, freshness and access-control items converted into explicit field-suppression or release gates; no application implementation authorized
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -254,7 +254,7 @@ The remaining blocker is **source reconciliation and freshness**, not owner appr
 
 **Audit result:** complete project coverage and disclosure package owner-approved; branch-aware public repository discovery completed; source conflicts recorded in the Factual Verification Register; knowledge manifest contract and candidate field-level public records drafted; AI Arena public beta status corrected per owner; read-only Vercel deployment/domain metadata reconciled for multiple projects; ALVORA and BLACKBOX limited disclosure boundaries owner-approved; fictional-demo limitations preserved; Super Coin Viewer, Prospect Scout and FunWorld excluded; CV Studio standalone classification owner-confirmed; private/internal details kept out of this public repository; HTTP-level, feature and freshness checks remain outstanding; no portfolio application code or public content changed.
 
-**Candidate-record structural check (2026-12-15):** the public-record draft contains 28 unique project record IDs, all classified `public` or `limited`; every row has an evidence narrative and limitations/denied-claims text. No duplicate IDs, direct email addresses, `internal`/`hold` disclosure rows or malformed table rows were found. The Agoré `verifiedCapabilities` field was removed because its record did not carry capability-level evidence. This is a documentation consistency check only: exact source IDs, per-fact provenance, formal schema validation, and runtime retrieval tests remain outstanding. The candidate records are not an enabled manifest.
+**Candidate-record structural check (2026-12-15):** the draft contains 28 unique project IDs and two related records (one component and one contribution, plus one collaboration record), with no duplicate IDs, direct email addresses, or `internal`/`hold` records. The Agoré `verifiedCapabilities` field was removed because capability-level evidence was absent. This is a documentation consistency check only; it is not formal schema validation and does not prove per-fact provenance or runtime retrieval isolation. Candidate records remain disabled.
 
 ---
 
