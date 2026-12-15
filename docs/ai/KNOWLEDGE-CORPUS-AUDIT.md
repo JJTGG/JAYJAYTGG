@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.5  
-**Status:** Technical audit complete; complete-coverage policy approved; first-pass repository classifications recorded; CV Studio classification owner-confirmed; remaining owner verification pending  
+**Version:** 0.6  
+**Status:** Technical audit complete; complete-coverage policy approved; branch-aware repository review completed; CV Studio classification owner-confirmed; remaining owner verification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -91,19 +91,25 @@ Do not infer public claims from private planning conversations or private docume
 
 ### 3.2 First-pass classification review
 
-The Project Registry Draft records a first-pass review of previously unresolved public repositories. The review confirms that repository inclusion does not automatically make every repository a standalone product:
+The Project Registry Draft records a branch-aware review of previously unresolved public repositories. The review inspects non-default branches where relevant and confirms that repository inclusion does not automatically make every repository a standalone product:
 
 - **CV Studio** (`JJTGG/cv-generator`) is an owner-confirmed standalone project. Its README, product requirements and architecture documentation describe a substantive local-first browser CV workspace with implemented document editing, local persistence, templates and import/export. Usability, print-output and launch-quality verification remain open.
 - **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
 - **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) is a trading-signal experiment candidate based on package metadata and repository structure. Trading performance, profitability, live operation and reliability are not established.
-- **Super Coin Viewer** (`JJTGG/Super-coin-viewer`) is a small coin-price viewing prototype candidate; current data coverage and deployment are unverified.
-- **Prospect Scout** (`JJTGG/prospect-scout`) contains a small MVP archive but lacks a meaningful description; purpose and capabilities remain unresolved.
-- **Vortyx-T-0** and **ALVORA** remain unclassified because available descriptions are title-only. Framework or repository structure is not enough to infer product purpose.
+- **Vortyx-T-0** is a decision-runtime prototype candidate: its `main` branch contains an event-submission/control-room interface, state retrieval and runtime decisions represented as `SPEAK`, `WAIT` and `SILENCE`. Its README is title-only, so the broader architecture and actual decision logic still require review.
+- **ALVORA** has meaningful architecture, bootstrap, resource-model and roadmap documentation on `docs/initial-architecture` and `feat/mvp-foundation`, although `main` is only a title-level README. It is a separate self-hosted developer-cloud project in the documentation/architecture-preparation phase, not an implemented or production-ready platform.
+- **BLACKBOX** has a meaningful Python incident-response foundation on `feature/blackbox-foundation`, including persistence, role-based authorization, bounded agents, evidence validation, audit history, task execution and an HTTP interface. Its README explicitly states that it is not a production deployment; the default branch does not represent the available implementation.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
 
-These classifications are provisional and do not grant public-answer permission. Per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review.
+These classifications are provisional and do not grant public-answer permission. Per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review. Super Coin Viewer, Prospect Scout and FunWorld are excluded from the project inventory at the owner's direction. Other repositories with no meaningful activity or development during the two-year review window ending 2026-12-15 may also be excluded. Do not infer inactivity from `main` alone: inspect relevant branches, tags and commit history before making that determination.
 
-## 4. Material consistency and freshness issues
+## 4. Branch-aware discovery and exclusion policy
+
+The repository inventory must not equate the default branch with the entire repository. Review relevant non-default branches, tags and commit history before classifying a repository as empty, inactive or lacking implementation. ALVORA and BLACKBOX demonstrate why this matters: their meaningful architecture documentation or prototype implementation exists outside `main`. Vortyx-T-0 demonstrates the inverse case: its default branch contains meaningful code despite a minimal README.
+
+Apply the owner's exclusion filter to repositories with no meaningful activity or development in the two-year period ending 2026-12-15. Exclude Super Coin Viewer, Prospect Scout and FunWorld explicitly. Commit churn, automated pulses, README-only edits or branch names alone do not constitute meaningful project activity.
+
+## 5. Material consistency and freshness issues
 
 ### 4.1 AI Arena status conflict
 
@@ -135,7 +141,7 @@ The Activity page uses a third-party contribution calendar service and GitHub's 
 
 **Action:** the AI may link to the Activity page or describe its displayed data as a limited public feed. It must not use the feed to assert complete project history, exact work hours, feature completion or a comprehensive milestone timeline.
 
-## 5. Special content boundaries
+## 6. Special content boundaries
 
 ### 5.1 Open-source contribution
 
@@ -166,7 +172,7 @@ For the initial MVP:
 
 The Contact page currently contains a hardcoded email address. Do not place the address in model context or generate it in AI responses. For contact questions, link to `/contact`. This keeps contact details controlled by the normal page and avoids a stale duplicate in the AI corpus.
 
-## 6. Approved corpus policy and initial public-answer boundary
+## 7. Approved corpus policy and initial public-answer boundary
 
 The owner approved a complete project-coverage policy on 2026-12-15: every project must have a place in the AI knowledge architecture, including projects absent from the current portfolio catalogue and projects that are paused, unavailable, experimental, private or internal. No project is to be silently excluded.
 
@@ -198,7 +204,7 @@ This is not blanket authorization to expose all project information. Every recor
 
 The model should not receive this audit document as visitor-facing knowledge. It is an internal curation and governance artifact.
 
-## 7. Knowledge manifest requirements
+## 8. Knowledge manifest requirements
 
 Before enabling Gemini, introduce an explicit manifest for each approved knowledge record. At minimum it should include:
 - Stable knowledge ID.
@@ -215,7 +221,7 @@ For project records, missing or stale verification must not remove the project f
 
 The manifest should reference existing source records rather than duplicate their full content. Retrieval must apply field-level allowlists and must never include unapproved fields by default.
 
-## 8. Implementation implications
+## 9. Implementation implications
 
 1. Keep the existing portfolio records as the primary content source.
 2. Do not use `lib/projects.ts` as the AI source because it is a reduced legacy projection.
@@ -226,7 +232,7 @@ The manifest should reference existing source records rather than duplicate thei
 7. Validate model-returned source IDs against the exact set retrieved for that request. Never accept model-invented URLs as citations.
 8. Keep visitor questions and generated answers out of the durable knowledge corpus.
 
-## 9. Owner review required
+## 10. Owner review required
 
 The following items need owner confirmation before Phase 1:
 
@@ -238,13 +244,13 @@ The following items need owner confirmation before Phase 1:
 6. Confirm whether partner-relationship questions should be supported at all; default recommendation is to keep partner details outside the initial MVP corpus.
 7. Approve the exact professional profile summary and capability claims that Gemini may use.
 
-## 10. Audit conclusion
+## 11. Audit conclusion
 
 The portfolio already has a useful structured content foundation. A separate vector database or duplicated project database is not justified for the initial MVP.
 
 The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
 
-**Audit result:** technical sources identified; complete project-coverage policy approved; public repository discovery registry drafted; CV Studio confirmed by owner as a standalone project; private/internal details kept out of this public repository; remaining owner classification and freshness verification remain pending; no portfolio application code or public content changed.
+**Audit result:** technical sources identified; complete project-coverage policy approved; branch-aware public repository discovery completed; ALVORA, BLACKBOX and Vortyx-T-0 retained based on verified non-default-branch documentation or implementation evidence; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal details kept out of this public repository; remaining owner classification and freshness verification remain pending; no portfolio application code or public content changed.
 
 ---
 
