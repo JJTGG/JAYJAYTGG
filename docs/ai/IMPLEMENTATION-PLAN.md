@@ -51,7 +51,7 @@ The owner has explicitly approved Phase B corpus population and Gemini integrati
 6. Suppress uncertain availability/capability fields for Agoré, Fake OS, Meayu and LUDIVON until their individual evidence gates pass.
 7. Keep historical or owner-confirmed facts explicitly labelled and dated where appropriate.
 
-**Exit gate:** implemented and validated in GitHub Actions run `49649844848`: 30 records compile with unique IDs and public provenance; 26 policy, corpus and assistant-output tests pass. Testing Ground remains excluded. Every included fact has a source ID, source URI, observation date and acceptable verification state.
+**Exit gate:** implemented and validated in GitHub Actions run `49650384027`: 30 records compile with unique IDs and public provenance; 26 policy, corpus and assistant-output tests pass. Testing Ground remains excluded. Every included fact has a source ID, source URI, observation date and acceptable verification state.
 
 ### Phase C — Gemini provider and protected Preview endpoint
 
@@ -64,7 +64,7 @@ The owner has explicitly approved Phase B corpus population and Gemini integrati
 7. Show just-in-time disclosure that requests are processed by Google Gemini and accurately describe the selected tier's data-use terms. Do not invite secrets or sensitive personal data.
 8. The endpoint is code-restricted to Vercel Preview and local development. The Vercel project has Preview Deployment Protection enabled for non-custom-domain deployment URLs. A process-local limit of 6 requests per 10 minutes is defense-in-depth for protected Preview only, not a public release control.
 
-**Exit gate:** code-level checks pass in run `49649844848` (typecheck, 26 tests and build). Live Gemini, credential isolation, quota/error behavior and actual Preview access tests remain pending the owner's Preview environment setup.
+**Exit gate:** code-level checks pass in run `49650384027` (typecheck, 26 tests and build). Live Gemini, credential isolation, quota/error behavior and actual Preview access tests remain pending the owner's Preview environment setup.
 
 ### Phase D — Evaluation and visitor experience
 
