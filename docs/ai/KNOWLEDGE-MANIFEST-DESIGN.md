@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Knowledge Manifest Design
 
-**Version:** 1.2  
-**Status:** Architecture design prepared; candidate records remain documentation-only; ALVORA example corrected to current branch-verified lifecycle; manifest not implemented  
+**Version:** 1.3  
+**Status:** Typed knowledge contract, strict runtime validator, disclosure-aware public-corpus compiler, deterministic retrieval and citation validator implemented on `JJTGG-patch-1`; candidate records remain documentation-only and are not enabled in the application corpus  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -21,7 +21,7 @@ It must answer, for every candidate fact:
 - What limitations or prohibited claims apply?
 - Can the server validate the source reference returned with an answer?
 
-The manifest is a curated allowlist, not an automatic export of portfolio records or GitHub repositories. Candidate public records are documented in [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md); they are not yet machine-validated or enabled for retrieval.
+The manifest is a curated allowlist, not an automatic export of portfolio records or GitHub repositories. Its typed contract and runtime policy enforcement are implemented in `lib/ai/knowledge.ts`. Candidate public records are documented in [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md); they are not yet loaded into or enabled in the application corpus.
 
 ## 2. Architecture principles
 
@@ -131,7 +131,7 @@ The retrieval layer should execute these checks in this order:
 2. Reject any record whose disclosure level is `internal` or `hold`.
 3. Select only fields explicitly listed in `allowedFields`.
 4. Reject fields with `conflicted`, `stale` or `unverified` state for current factual answers.
-5. Permit `owner-confirmed` facts only where owner confirmation is the appropriate evidence class; do not describe them as independently tested.
+5. Suppress owner-confirmed-only facts from public compilation. A mixed-provenance fact is eligible only when at least one approved non-owner source also supports it; private source IDs and `ownerConfirmedAt` are stripped from the public projection.
 6. Permit `historical` facts only when the answer includes their date or period.
 7. Enforce `reviewAfter`, `validFrom` and `validUntil`.
 8. Include only source references attached to the selected facts.
@@ -165,7 +165,7 @@ The server owns the citation map.
 
 For the initial MVP:
 
-- Read the approved structured records at build time or from a server-only module.
+- Read approved structured records at build time or from a server-only module. The deterministic retrieval function is implemented; the approved corpus itself remains unseeded.
 - Use deterministic matching over project names, aliases, slugs, categories and a small set of explicit tags.
 - Retrieve the smallest set of records and fields needed to answer the request.
 - Keep the model context bounded by record count and field length.
@@ -273,11 +273,17 @@ The manifest design does not change the previously approved security and operati
 
 ## 11. Implementation boundary
 
-This document defines the knowledge architecture contract only. It does not create:
+This document defines the knowledge architecture contract. Phase A has implemented:
 
-- TypeScript types or runtime schemas in the application;
-- a JSON manifest file used by production;
-- an API endpoint or retrieval implementation;
+- TypeScript record/source types and a strict runtime validator;
+- a disclosure-aware public-corpus compiler;
+- bounded deterministic retrieval by name, alias, slug, category and explicit tag;
+- direct-contact-data suppression and citation-source validation.
+
+It does not create or enable:
+
+- a populated production manifest or public corpus;
+- an API endpoint or Gemini retrieval integration;
 - Gemini dependencies or API calls;
 - database tables, vector stores or background jobs;
 - credentials, environment variables or deployment changes.
