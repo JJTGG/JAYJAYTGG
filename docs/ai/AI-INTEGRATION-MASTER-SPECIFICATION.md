@@ -1,7 +1,7 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.8  
+**Version:** 0.9  
 **Status:** Architecture and consolidated project/disclosure review owner-approved; factual verification register and knowledge manifest design prepared; account eligibility and implementation authorization remain pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
@@ -613,7 +613,7 @@ No public AI feature should be enabled until:
 3. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
 3. Public GitHub activity endpoints do not provide a complete historical archive.
 4. Serverless rate limiting needs a deliberate implementation; a process-local counter is insufficient for reliable global enforcement.
-5. Existing project records contain known freshness and consistency risks. The companion audit records an AI Arena availability conflict, an About-page start-year discrepancy, and projects missing from the portfolio catalogue; all projects remain represented in the knowledge registry, while public disclosure and current-status claims require owner review.
+5. Existing project records contain known freshness and consistency risks. The companion audit records an AI Arena beta-capability verification item, an About-page start-year discrepancy, and projects missing from the portfolio catalogue; all projects remain represented in the knowledge registry, while public disclosure and current-status claims require owner review.
 6. Browser speech recognition support and processing behaviour vary by browser and device.
 7. Gemini model names, availability, supported capabilities, pricing and lifecycle change over time.
 8. A future multimodal/real-time voice feature may have materially different latency, cost and privacy characteristics from the existing browser speech controls.
