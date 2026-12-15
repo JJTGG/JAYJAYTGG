@@ -288,4 +288,4 @@ It does not create or enable:
 - database tables, vector stores or background jobs;
 - credentials, environment variables or deployment changes.
 
-Those are implementation tasks and remain outside this documentation-only preparation step.
+Those remain outside the Phase A authorization boundary and require separate approval.
