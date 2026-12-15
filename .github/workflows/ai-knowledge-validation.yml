@@ -23,6 +23,10 @@ on:
       - "tsconfig.json"
       - ".github/workflows/ai-knowledge-validation.yml"
 
+concurrency:
+  group: ai-knowledge-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
