@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.5  
+**Version:** 1.6  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -48,7 +48,7 @@ The current `lib/portfolio/projects.ts` contains eight records. These are struct
 | Project | Portfolio source record | Other evidence checked | Verification result | Current AI handling |
 |---|---|---|---|---|
 | Agoré | Beta / Public / Featured | Repository README describes pre-release software, active development, and an unapproved privacy-policy draft. Owner context: website live, development paused. | **Conflicting/stale.** Public site reachability and actual feature behavior not independently verified in this pass. | Limited, owner-approved boundary; describe the project and paused development only. Do not list capabilities as currently working until rechecked. Preserve 18+ self-attestation limitation and privacy-policy caveat. |
-| AI Arena | Beta / Public / Featured / Public BYOK | Owner confirms publicly accessible beta; exact beta label/version and current BYOK behavior remain to be independently verified. | **Public availability corrected by owner; detailed capability verification remains open.** | Limited; name, high-level AI experimentation purpose, public beta status and approved public URL. Do not claim specific BYOK/model capabilities until tested. |
+| AI Arena | Beta / Public / Featured | Owner confirms publicly accessible beta. Current `main` source contains BYOK and Hosted paths; README is stale. | **Availability owner-confirmed; source-backed paths not live-tested.** | Limited; name, high-level AI experimentation purpose, public beta status and approved public URL. Avoid exact model lineup, pricing, quotas, eligibility and reliability claims until tested. |
 | Trading Tools | Beta / Public / Featured | Repository README describes calculators, market terminal, workspace and product boundaries; a third-party Contra project page also describes the product. | **Repository and external description corroborate scope; deployment and individual features not live-verified.** | Limited until current feature and data-source verification. No performance, profitability, predictive-accuracy or trading-execution claims. |
 | Meayu | In development / Public / Catalogue | Repository README calls the project V0 Foundation and describes an incremental build. Owner-approved planning context says the wider architecture is approved conceptually; public marketing foundation exists. | **Lifecycle supported; implementation scope must not be conflated with the approved architecture.** | Limited; high-level purpose and public marketing availability only. No private architecture or roadmap details. |
 | Craftmish | In development / Public / Catalogue | README is title-only, but main-branch source includes learning areas, roadmaps, skill/concept content and an interactive CSS layout practice lab. | **Source-supported; runtime not tested.** | Limited/public bounded description of a developing knowledge and learning system with content and a CSS practice lab. No full LMS, learner account, certification or persistent progress claims. |
