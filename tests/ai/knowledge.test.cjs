@@ -90,6 +90,11 @@ test("rejects facts outside the explicit allowlist", () => {
   assert.ok(validateKnowledgeRecord(invalid).some((error) => error.includes("not allowlisted")));
 });
 
+test("rejects non-ISO date strings", () => {
+  const invalid = record({ recordReviewedAt: "15-12-2026" });
+  assert.ok(validateKnowledgeRecord(invalid).some((error) => error.includes("recordReviewedAt")));
+});
+
 test("rejects malformed dates and unknown source references", () => {
   const invalid = record({
     recordReviewedAt: "2026-02-31",
