@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 1.0  
-**Status:** Consolidated classifications and disclosure boundaries owner-approved on 2026-12-15; technical verification, freshness checks and implementation safeguards remain outstanding  
+**Version:** 1.1  
+**Status:** Owner approval complete; source reconciliation identified material conflicts; factual verification register and manifest design prepared; implementation safeguards remain outstanding  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records the owner's approval of the proposed classifications, disclosure boundaries, exclusions and content decisions on 2026-12-15.
+**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records the owner's approval of the proposed classifications, disclosure boundaries, exclusions and content decisions on 2026-12-15. The [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) reconciles source conflicts, and the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) defines the field-level retrieval contract.
 
 This audit identifies existing portfolio content sources that could support the first Gemini-powered Portfolio Intelligence capability. It distinguishes technically available content from content that is actually approved, current, and safe to provide to an AI model.
 
@@ -233,17 +233,17 @@ The manifest should reference existing source records rather than duplicate thei
 7. Validate model-returned source IDs against the exact set retrieved for that request. Never accept model-invented URLs as citations.
 8. Keep visitor questions and generated answers out of the durable knowledge corpus.
 
-## 10. Owner review required
+## 10. Owner approval complete; verification gates remain
 
-The following items need owner confirmation before Phase 1:
+The owner approved the consolidated classifications, disclosure boundaries, attribution rules and profile/content decisions on 2026-12-15. The remaining gates are evidence and implementation checks, not repeated owner approval:
 
-1. Confirm the public programming-start year used on the About page (2018 or 2019, or omit the year).
-2. Confirm AI Arena's current public availability and whether it should remain a featured portfolio project while unavailable.
-3. Review the current public status and limitations for Agoré, Trading Tools, Meayu, Craftmish, Testing Ground, AUREN and Fake OS.
-4. Review the public-safe description, status, evidence and disclosure level for BuildTrace, NEXVARIN, LINKSPAN, ClutchTopUp and TGG HUB; all must be represented in the knowledge registry, but public disclosure remains field-controlled. ALVORA's and BLACKBOX's limited disclosure boundaries are approved and no longer pending.
-5. Confirm whether the Inalpha contribution and Beyond the Page collaboration should be available to AI answers.
-6. Confirm whether partner-relationship questions should be supported at all; default recommendation is to keep partner details outside the initial MVP corpus.
-7. Approve the exact professional profile summary and capability claims that Gemini may use.
+1. Keep the programming-start year out of AI answers until the About page's displayed 2019 is reconciled with the owner's earlier 2018 context.
+2. Suppress the stale Public BYOK claim; use owner-confirmed unavailable status. Any future availability change requires fresh verification.
+3. Reconcile the portfolio source conflicts for Agoré, Craftmish, Testing Ground, AUREN and Fake OS; independently verify current deployment and feature behavior.
+4. Complete evidence and freshness checks for all approved project candidates using the Factual Verification Register. Their disclosure boundaries are approved; claims still require source support.
+5. Re-fetch Inalpha PR #257 and verify merge state and scope. Beyond the Page remains excluded from initial AI answers under the approved package.
+6. Keep partner/affiliate/referral details outside the initial MVP corpus.
+7. Build the profile summary only from approved public About-page facts and corroborated capabilities; no unsupported seniority or duration claims.
 
 ## 11. Audit conclusion
 
@@ -251,8 +251,8 @@ The portfolio already has a useful structured content foundation. A separate vec
 
 The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
 
-**Audit result:** technical sources identified; complete project-coverage policy approved; branch-aware public repository discovery completed; ALVORA's and BLACKBOX's limited disclosure boundaries approved by owner; Vortyx-T-0 retained based on verified non-default-branch documentation or implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal details kept out of this public repository; remaining owner classification and freshness verification remain pending; no portfolio application code or public content changed.
+**Audit result:** complete project coverage and disclosure package owner-approved; branch-aware public repository discovery completed; source conflicts recorded in the Factual Verification Register; knowledge manifest contract documented; ALVORA and BLACKBOX limited disclosure boundaries owner-approved; Havenwell Pharmacy Demo fictional-service limitations preserved; Super Coin Viewer, Prospect Scout and FunWorld excluded; CV Studio standalone classification owner-confirmed; private/internal details kept out of this public repository; factual verification and freshness checks remain outstanding; no portfolio application code or public content changed.
 
 ---
 
-**Implementation state:** No Gemini integration, AI knowledge manifest, new dependency, credential, database or deployment change was made by this audit.
+**Implementation state:** No Gemini integration, production knowledge manifest, new dependency, credential, database or deployment change was made by this audit. The manifest design is documentation only.
