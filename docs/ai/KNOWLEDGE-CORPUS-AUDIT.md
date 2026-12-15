@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 3.7  
-**Status:** Owner approval, repository discovery and first-pass source reconciliation complete; candidate records and field-level disclosure boundaries consolidated; unresolved runtime, freshness and access-control items converted into explicit field-suppression or release gates; no application implementation authorized
+**Version:** 3.8  
+**Status:** Owner approval, repository discovery and source reconciliation complete; 30-record public/limited corpus subset implemented with field-level disclosure and source validation; Testing Ground excluded pending access remediation; Gemini integration code implemented on `JJTGG-patch-1`; credentials and live provider verification pending
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -203,7 +203,7 @@ This is not blanket authorization to expose all project information. Every recor
 - `/character` and `/world` content.
 - Prior conversation history or personal memories as a source for visitor-facing answers.
 
-The model should not receive this audit document as visitor-facing knowledge. It is an internal curation and governance artifact.
+The model must not receive this audit document as visitor-facing knowledge. It is an internal curation and governance artifact. The implemented corpus is maintained separately in `lib/ai/public-records.ts` and contains only the approved 30-record subset.
 
 ## 8. Knowledge manifest requirements
 
@@ -252,9 +252,9 @@ The portfolio already has a useful structured content foundation. A separate vec
 
 The remaining blocker is **source reconciliation and freshness**, not owner approval or retrieval technology. The AI must not turn stale or conflicting portfolio records into confident, current-sounding answers.
 
-**Audit result:** complete project coverage and disclosure package owner-approved; branch-aware public repository discovery completed; source conflicts recorded in the Factual Verification Register; knowledge manifest contract and candidate field-level public records drafted; AI Arena public beta status corrected per owner; read-only Vercel deployment/domain metadata reconciled for multiple projects; ALVORA and BLACKBOX limited disclosure boundaries owner-approved; fictional-demo limitations preserved; Super Coin Viewer, Prospect Scout and FunWorld excluded; CV Studio standalone classification owner-confirmed; private/internal details kept out of this public repository; HTTP-level, feature and freshness checks remain outstanding; no portfolio application code or public content changed.
+**Audit result:** complete project coverage and disclosure package owner-approved; branch-aware public repository discovery completed; source conflicts recorded in the Factual Verification Register; knowledge manifest contract and candidate records maintained; a conservative 30-record public/limited subset is implemented on `JJTGG-patch-1`; Testing Ground remains excluded pending access-control remediation; AI Arena public beta status corrected per owner; ALVORA and BLACKBOX limited disclosure boundaries preserved; fictional-demo limitations preserved; Super Coin Viewer, Prospect Scout and FunWorld excluded; CV Studio standalone classification owner-confirmed; private/internal details kept out of visitor-facing corpus. Gemini credentials, live provider behavior, HTTP-level runtime, feature and freshness checks remain outstanding. Assistant implementation changed only on the feature branch; no Production deployment or public-content release occurred.
 
-**Candidate-record structural check (2026-12-15):** the draft contains 28 unique project IDs and three related records (one component, one contribution and one collaboration), with no duplicate IDs, direct email addresses, or `internal`/`hold` records. The Agoré `verifiedCapabilities` field was removed because capability-level evidence was absent. This is a documentation consistency check only; it is not formal schema validation and does not prove per-fact provenance or runtime retrieval isolation. Candidate records remain disabled.
+**Candidate-record structural check (2026-12-15):** the draft contains 28 unique project IDs and three related records (one component, one contribution and one collaboration), with no duplicate IDs, direct email addresses, or `internal`/`hold` records. The Agoré `verifiedCapabilities` field was removed because capability-level evidence was absent. This is a documentation consistency check only; it is not formal schema validation and does not prove runtime retrieval isolation. The implemented 30-record subset has separate automated schema, provenance, disclosure, retrieval and citation tests; the wider candidate inventory remains documentation-only.
 
 ---
 
