@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Knowledge Manifest Design
 
-**Version:** 1.3  
-**Status:** Typed knowledge contract, strict runtime validator, disclosure-aware public-corpus compiler, deterministic retrieval and citation validator implemented on `JJTGG-patch-1`; GitHub Actions run `49645420136` passed typecheck, 9 policy tests and application build; candidate records remain documentation-only and are not enabled in the application corpus  
+**Version:** 1.4  
+**Status:** Typed knowledge contract, strict runtime validator, disclosure-aware compiler, deterministic retrieval, contact-data suppression and citation validation implemented; 30 public/limited records seeded in `lib/ai/public-records.ts`; GitHub Actions run `49648721274` passed typecheck, 26 tests and application build; Testing Ground remains excluded; Gemini Preview route remains disabled pending owner credentials  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -21,7 +21,7 @@ It must answer, for every candidate fact:
 - What limitations or prohibited claims apply?
 - Can the server validate the source reference returned with an answer?
 
-The manifest is a curated allowlist, not an automatic export of portfolio records or GitHub repositories. Its typed contract and runtime policy enforcement are implemented in `lib/ai/knowledge.ts`. Candidate public records are documented in [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md); they are not yet loaded into or enabled in the application corpus.
+The manifest is a curated allowlist, not an automatic export of portfolio records or GitHub repositories. Its typed contract and runtime policy enforcement are implemented in `lib/ai/knowledge.ts`. The initial 30-record application corpus is implemented in `lib/ai/public-records.ts`; the larger candidate inventory remains documented in [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md). Testing Ground is excluded pending access-control remediation.
 
 ## 2. Architecture principles
 
@@ -38,7 +38,7 @@ The manifest is a curated allowlist, not an automatic export of portfolio record
 
 ## 3. Record model
 
-The following TypeScript-like shape is a design contract, not implemented code:
+The following TypeScript shape documents the contract implemented in `lib/ai/knowledge.ts`:
 
 ```ts
 type DisclosureLevel = "public" | "limited" | "internal" | "hold";
@@ -165,7 +165,7 @@ The server owns the citation map.
 
 For the initial MVP:
 
-- Read approved structured records at build time or from a server-only module. The deterministic retrieval function is implemented; the approved corpus itself remains unseeded.
+- Read approved structured records from a server-only module. The 30-record corpus is implemented in `lib/ai/public-records.ts`; the deterministic retrieval function is implemented and used by the Preview endpoint.
 - Use deterministic matching over project names, aliases, slugs, categories and a small set of explicit tags.
 - Retrieve the smallest set of records and fields needed to answer the request.
 - Keep the model context bounded by record count and field length.
@@ -273,19 +273,25 @@ The manifest design does not change the previously approved security and operati
 
 ## 11. Implementation boundary
 
-This document defines the knowledge architecture contract. Phase A has implemented:
+Phase A and B have implemented:
 
 - TypeScript record/source types and a strict runtime validator;
-- a disclosure-aware public-corpus compiler;
+- a disclosure-aware compiler for 30 public/limited records with per-field source IDs and URIs;
 - bounded deterministic retrieval by name, alias, slug, category and explicit tag;
-- direct-contact-data suppression and citation-source validation.
+- direct-contact-data suppression, deterministic Contact page routing and citation-source validation;
+- corpus and assistant-output tests.
 
-It does not create or enable:
+Phase C has implemented:
 
-- a populated production manifest or public corpus;
-- an API endpoint or Gemini retrieval integration;
-- Gemini dependencies or API calls;
-- database tables, vector stores or background jobs;
-- credentials, environment variables or deployment changes.
+- the pinned `@google/genai` server-side provider adapter;
+- a same-origin, Preview-only, feature-flagged intelligence endpoint;
+- a noindex Preview assistant page and Preview-only homepage entry point.
 
-Those remain outside the Phase A authorization boundary and require separate approval.
+It does not enable or authorize:
+
+- public unauthenticated access or Production activation;
+- use of credentials before owner-side Preview configuration;
+- durable conversation storage, database tables, vector stores or background jobs;
+- paid model usage or new paid infrastructure.
+
+The owner has approved Phase B and Gemini integration code. Live Gemini testing awaits the owner's Preview API key and account/model eligibility check.
