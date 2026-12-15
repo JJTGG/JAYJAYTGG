@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:ai-knowledge": "node --test tests/ai/knowledge.test.cjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.4.1",
