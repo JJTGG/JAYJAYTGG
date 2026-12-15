@@ -140,9 +140,11 @@ test("suppresses stale, conflicted and unverified facts", () => {
 
 test("never exports internal records or owner-confirmation provenance", () => {
   const internal = record({
+    recordId: "project:internal",
     disclosure: { level: "internal", allowedFields: ["purpose"], excludedFields: [] }
   });
   const ownerOnly = record({
+    recordId: "project:owner-only",
     facts: {
       purpose: {
         value: "Owner-confirmed statement.",
