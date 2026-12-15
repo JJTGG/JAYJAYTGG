@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { buildGroundedInput } from "../assistant";
 import type { PublicKnowledgeRecord } from "../knowledge";
 
@@ -50,7 +50,7 @@ export async function generateGeminiAnswer(
       responseMimeType: "application/json",
       responseJsonSchema: RESPONSE_SCHEMA,
       maxOutputTokens: 700,
-      thinkingConfig: { thinkingLevel: "LOW" },
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       store: false,
       abortSignal: AbortSignal.timeout(15_000)
     }
