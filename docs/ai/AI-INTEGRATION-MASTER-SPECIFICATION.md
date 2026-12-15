@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.2  
-**Status:** Architecture reviewed; implementation decisions recorded; account-specific eligibility check pending  
+**Version:** 0.3  
+**Status:** Architecture reviewed; repository/content-source audit complete; owner content verification and account eligibility pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -10,6 +10,8 @@
 **Date:** 2026-12-15 (reviewed and updated)
 
 ## 1. Executive summary
+
+**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the existing content sources, stale/conflicting claims, initial corpus boundaries and owner review requirements.
 
 JAYJAYTGG will evolve into an intelligent portfolio experience: a conventional, fully usable professional portfolio enhanced by shared AI reasoning, evidence-grounded project knowledge, contextual exploration, adaptive presentation and optional multimodal interaction.
 
@@ -505,13 +507,13 @@ No public AI feature should be enabled until:
 ## 14. Phased implementation plan
 
 ### Phase 0 — Foundation and content audit
-- Audit the complete portfolio content model and public project records.
-- Identify stale, conflicting or unsupported claims.
-- Define the approved public knowledge corpus and source-review process.
+- Audit the complete portfolio content model and public project records. **Technical source audit completed; see the companion Knowledge Corpus Audit.**
+- Identify stale, conflicting or unsupported claims. **Initial discrepancies have been recorded; owner verification remains pending.**
+- Define the approved public knowledge corpus and source-review process. **A proposed narrow corpus and per-record verification manifest are documented; final owner approval remains pending.**
 - Finalise request/response contracts, threat model and provider boundary.
 - Confirm Google AI Studio project eligibility without enabling paid billing.
 
-**Exit gate:** an approved knowledge corpus, architecture and cost/privacy decision record.
+**Exit gate:** owner-approved knowledge records and source boundaries, a verification manifest, confirmed Google AI Studio project eligibility, and an architecture/cost/privacy decision record.
 
 ### Phase 1 — Portfolio Intelligence MVP
 - Add the server-side Gemini adapter.
@@ -580,7 +582,9 @@ No public AI feature should be enabled until:
 | Shared architecture | Experience Intelligence Engine with provider isolation | Approved direction |
 | Existing voice foundation | Extend current CommandPalette and deterministic command engine | Approved direction |
 | First AI capability | Evidence-grounded Portfolio Intelligence | Recommended sequence |
-| Knowledge source | Curated public portfolio records and approved public documents | Approved direction |
+| Knowledge source | Existing typed portfolio records plus explicitly owner-approved public pages and documents; per-record manifest required | Approved direction |
+| Knowledge freshness | Owner verification timestamp and explicit current/historical status required before retrieval | Proposed control |
+| AI corpus manifest | Allowlisted fields and records; reference existing portfolio data rather than duplicate it | Proposed implementation |
 | Initial data store | No new database by default; structured source records first | Proposed |
 | Vector database | Defer until retrieval evaluation demonstrates need | Proposed |
 | Initial model candidate | `gemini-3.8-flash`; stable listing and Free-tier pricing checked 2026-12-15; account/project eligibility still unverified | Provisional selection |
@@ -601,7 +605,7 @@ No public AI feature should be enabled until:
 3. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
 3. Public GitHub activity endpoints do not provide a complete historical archive.
 4. Serverless rate limiting needs a deliberate implementation; a process-local counter is insufficient for reliable global enforcement.
-5. Existing project records may contain stale status or implementation claims and require an owner review.
+5. Existing project records contain known freshness and consistency risks. The companion audit records an AI Arena availability conflict, an About-page start-year discrepancy, and portfolio catalogue omissions; owner review is required before ingestion.
 6. Browser speech recognition support and processing behaviour vary by browser and device.
 7. Gemini model names, availability, supported capabilities, pricing and lifecycle change over time.
 8. A future multimodal/real-time voice feature may have materially different latency, cost and privacy characteristics from the existing browser speech controls.
