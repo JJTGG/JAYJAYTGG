@@ -153,6 +153,23 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/auren-store:README.md` | `622943a95a10b2c566edf275ecd0bc679d56bbcb` | Storefront implementation claims; must retain fictional-demo limitation from approved portfolio record. |
 | `JJTGG/fake-os:README.md` | `72c7b30e717fbfa768ddf97d98068ba51c8fbe4d` | README advertises a GitHub Pages demo; deployment not independently verified. |
 | `JJTGG/cv-generator:README.md` | `eb4d0151967ac5952b5435ae1047abb44ee6cd3a` | CV Studio local-first product features and data/privacy boundaries. |
+| `JJTGG/BuildTrace:README.md` | `bbc342a941156df88ba5ac753491b7510c724226` | Pre-implementation status and Phase 0 validation milestone. |
+| `JJTGG/NEXVARIN:README.md` | `fc82c4673691d8c9718f903b1cba36f7c344199b` | Initial engine implementation/integration status and production-readiness caveat. |
+| `JJTGG/LINKSPAN:README.md` | `e5688f3f4dfda31d4bddf9db85f9d4341121f3ff` | Initial implementation/bootstrap and private architecture boundary. |
+| `JJTGG/clutchtopup:README.md` | `83ced1d9d7ca443d6cf385b321838713caf7afc4` | Title-only README; no visitor-facing capability evidence. |
+| `JJTGG/LUDIVON:README.md` | `e73b635e235b4dfa9520ff683f6ebd48481211bd` | Editorial purpose and publication technology; no launch proof. |
+| `JJTGG/PacketStorm:README.md` | `223bb997dd5d21f044aeef585459fc1695c0519f` | Simulator features; no runtime/performance verification. |
+| `JJTGG/EcoTrack.js:README.md` | `6682039ca0e1427bbdc490a34b1b0636c8696a29` | Activity capture with no emissions calculation or persistence. |
+| `JJTGG/EcoTrack.py:README.md` | `73dc56349fa2dff13becadc98de7626f71561cb0` | Claimed carbon-footprint estimation; calculation source not yet inspected. |
+| `JJTGG/pasinux:README.md` | `aac700ec6d066a29b35ccfab70cae667cfe390cf` | Hobby kernel and hosted/freestanding implementation claims. |
+| `JJTGG/perpetual:README.md` | `a4a35fa083519b1fa36b26f56cb94ac9760638ec` | Scheduled dashboard/test/self-repair design; current workflow health not checked. |
+| `JJTGG/self-updating-system:README.md` | `acf7a47a213215dcb4286c692cb104dae0017c24` | Scheduled pipeline and reviewed self-repair PR design. |
+| `JJTGG/alder-grove-schools:README.md` | `f9b3ddf7dc14f3be6180d6d561261d7a613f08d7` | Explicit fictional school disclaimer. |
+| `JJTGG/havenwell-pharmacy-demo:README.md` | `07aff54cfa37f07de39eaa4b5e626b19c3f0fb8a` | Explicit fictional pharmacy/non-operating disclaimer. |
+| `JJTGG/Vortyx-T-0:README.md` | `6767f6423ed1e57e0a59512d7f2e0ab035d84e53` | Title-only README; implementation evidence is in source. |
+| `JJTGG/BLACKBOX:README.md` | `6ff20c80d09a010e37220c552f1ff2fb1aa81284` | Title-only default-branch README; implementation evidence is on a feature branch. |
+| `JJTGG/ALVORA:README.md` | `8d58b6c7503a86eed6442a76d166dbd96aa65d7a` | Title-only default-branch README; architecture evidence is on non-default branches. |
+| `TGG-HUB-Ecosystem/tgg-hub:README.md` | `3788292997f50e694a14b8b3218c87b127fe8412` | Ecosystem role and independent-project positioning. |
 | `JJTGG/JAYJAYTGG:lib/portfolio/contributions.ts` | `991363386d696d4bb6e20ac8af19fa04daf15da2` | Inalpha PR #257 summary and exact contribution boundary. |
 | `JJTGG/JAYJAYTGG:lib/portfolio/collaborations.ts` | `d530000eb52f1c6b8fb1ce8d52fdcd1dda9a4da8` | Beyond the Page attribution and text-only permissions. |
 
