@@ -244,34 +244,6 @@ const seeds: RecordSeed[] = [
     ]
   },
   {
-    recordId: "project:testing-ground",
-    entityType: "project",
-    slug: "testing-ground",
-    name: "Testing Ground",
-    disclosure: "limited",
-    categories: ["research and experimentation", "engineering"],
-    tags: ["experiments", "testing", "technology evaluation"],
-    source: {
-      sourceId: "src:project:testing-ground:readme",
-      kind: "repository-file",
-      uri: "https://github.com/JJTGG/testing-ground/blob/main/README.md",
-      repository: "JJTGG/testing-ground",
-      path: "README.md",
-      ref: "main",
-      observedAt: REVIEWED_AT
-    },
-    facts: {
-      purpose: "An environment for bringing external technologies into controlled experiments, testing them under defined conditions and preserving what is learned."
-    },
-    limitations: [
-      "This record does not establish public access or the enforcement state of the restricted preview."
-    ],
-    prohibitedClaims: [
-      "Do not publish a preview URL or claim that the deployed access restriction is correctly enforced.",
-      "Do not describe it as a general-purpose benchmark platform or claim production LLM or market-evaluation results."
-    ]
-  },
-  {
     recordId: "project:auren",
     entityType: "project",
     slug: "auren",
