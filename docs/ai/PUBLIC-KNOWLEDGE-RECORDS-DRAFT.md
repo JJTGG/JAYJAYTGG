@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 2.0  
+**Version:** 2.1  
 **Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
@@ -32,7 +32,7 @@ Each row is one candidate entity. The field allowlist is positive and exact. Evi
 
 | Record ID | Name / classification | Disclosure | Candidate allowed fields | Evidence and state | Mandatory limitations / denied claims |
 |---|---|---|---|---|---|
-| project:agore | Agoré — social platform | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl, verifiedCapabilities | Purpose/URLs: portfolio source-supported. Development paused/site live: owner-confirmed. Vercel records a READY production deployment on 2026-12-13 whose commit matches current main; verified domain record exists. | Do not assert current features, privacy-policy approval, data handling or safety controls until checked. |
+| project:agore | Agoré — social platform | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl | Purpose/URLs: portfolio source-supported. Development paused/site live: owner-confirmed. Vercel records a READY production deployment on 2026-12-13 whose commit matches current main; verified domain record exists. Current capabilities are not yet verified for AI disclosure. | Do not assert current features, privacy-policy approval, data handling or safety controls until checked. |
 | project:ai-arena | AI Arena — multi-model AI workspace | limited | name, purpose, lifecycle, availability, websiteUrl | Public beta/accessibility: owner-confirmed 2026-12-15. Multi-model comparison purpose: portfolio/source-supported. Vercel records a READY production deployment on 2026-10-15 whose commit matches current main. Direct HTTP/function test not completed. Portfolio structured record and README retain stale legacy status wording. | Do not claim detailed current capabilities, model lineup, pricing, quotas, provider reliability, account/age eligibility or operational health without fresh verification. README and portfolio status wording require reconciliation. |
 | project:trading-tools | Trading Tools — trading decision-support workspace | limited | name, purpose | Purpose and active-development status: repository-supported. Vercel records a READY production deployment whose commit matches the latest inspected main revision. Direct HTTP, current feature behavior and market-data freshness remain unverified. | Public-facing record remains name and high-level purpose only. No profitability, predictive accuracy, investment performance, guaranteed outcomes, trading execution, live-data coverage or financial-advice claims. |
 | project:meayu | Meayu — personalized digital-experience platform | limited | name, purpose, websiteUrl, repositoryUrl | High-level purpose and V0 foundation stage: owner-approved and repository-supported. Vercel's latest observed READY production deployment is from 2026-10-13 and does not match current main; current source/deployment alignment is unresolved. | Exclude private architecture, roadmap, contracts, implementation details and unsupported capability claims. |
