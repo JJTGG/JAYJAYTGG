@@ -202,6 +202,18 @@ test("rejects direct contact fields and embedded contact details", () => {
     }
   });
   assert.ok(validateKnowledgeRecord(embeddedEmail).some((error) => error.includes("direct-contact data")));
+
+  const embeddedPhone = record({
+    facts: {
+      purpose: {
+        value: "Call me at 08012345678.",
+        sourceIds: ["src:readme"],
+        verification: "verified",
+        verifiedAt: "2026-12-15"
+      }
+    }
+  });
+  assert.ok(validateKnowledgeRecord(embeddedPhone).some((error) => error.includes("direct-contact data")));
 });
 
 test("retrieves public records deterministically by alias, category and tag", () => {
