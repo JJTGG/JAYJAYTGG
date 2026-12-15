@@ -224,23 +224,31 @@ const seeds: RecordSeed[] = [
     slug: "craftmish",
     name: "Craftmish",
     disclosure: "public",
+    categories: ["learning and knowledge", "software development education"],
+    tags: ["learning", "knowledge", "technologies", "concepts", "skills", "roadmaps", "practice"],
     source: {
-      sourceId: "src:project:craftmish:readme",
+      sourceId: "src:project:craftmish:homepage",
       kind: "repository-file",
-      uri: "https://github.com/JJTGG/craftmish/blob/main/README.md",
+      uri: "https://github.com/JJTGG/craftmish/blob/main/src/app/page.tsx",
       repository: "JJTGG/craftmish",
-      path: "README.md",
+      path: "src/app/page.tsx",
       ref: "main",
       observedAt: REVIEWED_AT
     },
     facts: {
-      name: "Craftmish"
+      purpose: "A software-development learning and knowledge platform organized around technologies, concepts, practical skills and structured learning paths.",
+      verifiedCapabilities: [
+        "Explore knowledge areas covering technologies, concepts, skills and learning paths.",
+        "Follow structured learning paths that connect knowledge, practice, projects and evidence.",
+        "Use a learning cycle centred on understanding, application, observation, verification and transfer."
+      ],
+      repositoryUrl: "https://github.com/JJTGG/craftmish"
     },
     limitations: [
-      "The README inspected for this record is title-only; no feature claims are made from it."
+      "The inspected homepage describes the learning structure and practice direction; it does not establish a complete learning management system, learner accounts, certifications or persistent learner progress."
     ],
     prohibitedClaims: [
-      "Do not claim a complete learning management system, learner accounts, certifications or persistent learner progress."
+      "Do not claim learner accounts, certifications or persistent learner progress."
     ]
   },
   {
