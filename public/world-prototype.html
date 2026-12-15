@@ -162,7 +162,7 @@
       document.querySelectorAll('.controls button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===next)));
       modeLabel.textContent=next.toUpperCase()+' MODE';
       if(next==='overview'){camera.position.set(0,145,185);camera.lookAt(0,0,0);overview=true;hint.textContent='World-scale overview · Select Explore or Fly to return';}
-      else{overview=false;if(next==='explore'){camera.position.y=Math.max(heightAt(camera.position.x,camera.position.z)+1.7,2);hint.textContent='Click to capture the mouse · WASD to move · Space / Shift to rise or descend';}else{hint.textContent='Fly mode · WASD to move · Space to rise · Ctrl / C to descend';}}
+      else{overview=false;if(next==='explore'){camera.position.y=Math.max(heightAt(camera.position.x,camera.position.z)+1.7,2);hint.textContent=innerWidth>700?'Click to capture the mouse · WASD to move · Mouse to look':'Joystick to move · Drag to look around';}else{hint.textContent='Fly mode · WASD to move · Space to rise · Ctrl / C to descend';}}
     }
     document.querySelector('#explore').onclick=()=>setMode('explore');
     document.querySelector('#fly').onclick=()=>setMode('fly');
