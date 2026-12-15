@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Repository discovery completed; first-pass classification policy applied; owner classification pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
