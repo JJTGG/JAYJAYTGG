@@ -154,11 +154,25 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/Agore:docs/privacy-policy.md` | `eaca00476df309c391a9108b8616d1baaa081125` | Privacy policy v0.2 explicitly draft and not approved for publication. |
 | `JJTGG/Agore:app/(legal)/layout.tsx` | `0cc4ed9cd941e9065bfff02bb48bb2ef13701668` | Navigation links to legal routes; not proof that route pages exist. |
 | `JJTGG/trading-tools:README.md` | `8f58773f4702e582432e19b3b25f470593afed2c` | Product scope and explicit non-execution boundaries. |
+| `JJTGG/trading-tools:package.json` | `d234e12cf0e56e0b24375d489750c16a9f62d5c8` | Current package scripts and declared application dependencies. |
+| `JJTGG/trading-tools:src/server/billing.js` | `ae3999dfd9f1e8b65e016dcefb90b6aa76f50496` | Source-level billing/provider integration evidence; not a public capability claim. |
 | `JJTGG/Meayu:README.md` | `98f924eaef641f5ba88cbd314459b80f8cd8da1f` | V0 Foundation status and incremental build framing. |
 | `JJTGG/craftmish:README.md` | `2a3471a57d5891f06f423da1b641c922558fd146` | README is title-only; source routes substantiate learning content and a CSS practice lab. |
 | `JJTGG/testing-ground:README.md` | `9be88e800ba2542f6bdf757b8738e706b18a5ae6` | Stale README; contradicted by main-branch registry, Inalpha experiment records and results. |
+| `JJTGG/testing-ground:app/page.tsx` | `85f686dc37b0d6603ca198ba5ae3d6a853bb7704` | Homepage reads experiment registry and results; no visible authentication gate in inspected route. |
+| `JJTGG/testing-ground:app/experiments/page.tsx` | `7f7e16758ff308a05d93b99c2d4e1dc4f8d8af5a` | Experiment registry page; no visible authentication gate in inspected route. |
+| `JJTGG/testing-ground:app/layout.tsx` | `bb8e703c4334011bcf15f1e0064412995544b73b` | Shared layout; no auth middleware or guard imported. |
+| `JJTGG/testing-ground:core/registry.ts` | `dce55eb8dcc14b64d83073e93593498239b908c6` | Typed registry reader. |
+| `JJTGG/testing-ground:experiments/registry.json` | `380d12611ab71d3da666651b56b6166941960264` | One active Inalpha experiment record. |
+| `JJTGG/testing-ground:core/results/reader.ts` | `da454df5fe41577eade8a133de25b8a5b6b48de4` | Reads preserved JSON run records from the repository. |
+| `JJTGG/testing-ground:.github/workflows/inalpha-sealed-holdout-evaluation.yml` | `03a795d3ba4dcd15bc56510454f952de85190c84` | Manually dispatched sealed-holdout audit workflow; not push CI. |
 | `JJTGG/auren-store:README.md` | `622943a95a10b2c566edf275ecd0bc679d56bbcb` | Storefront implementation claims; must retain fictional-demo limitation from approved portfolio record. |
+| `JJTGG/auren-store:app/page.tsx` | `e944715eedfa56ef8a8b4c25806133ad45ca6e70` | Storefront homepage composes catalogue/editorial sections. |
+| `JJTGG/auren-store:data/products.ts` | `7739c84eede44a380bad655f23290e4c5f4298f6` | Local product catalogue; not evidence of a real operating shop. |
 | `JJTGG/fake-os:README.md` | `72c7b30e717fbfa768ddf97d98068ba51c8fbe4d` | README advertises a GitHub Pages demo; deployment not independently verified. |
+| `JJTGG/fake-os:index.html` | `261935f9e03f39a9f157f8e12f0c2d915b9c6fdc` | Browser desktop app shell on main. |
+| `JJTGG/fake-os:manifest.webmanifest` | `bde28fb62a2112c4622ab60a7ad54aac1c8329bc` | Installable web-app manifest. |
+| `JJTGG/fake-os:sw.js` | `c511053eb8d372ec8ba013d7c75aa258cd3b810c` | Service-worker app-shell cache and offline fallback. |
 | `JJTGG/cv-generator:README.md` | `eb4d0151967ac5952b5435ae1047abb44ee6cd3a` | CV Studio local-first product features and data/privacy boundaries. |
 | `JJTGG/ai-arena:README.md` | `69a9913eefaaffe7a90e8a541269eccef7a6a022` | Stale BYOK-only/no-account product description. |
 | `JJTGG/ai-arena:app/page.tsx` | `cc38be4563aee65e77b15cf0f6de316f1d3e8355` | Current homepage describes BYOK and Hosted entry paths. |
