@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.3  
-**Status:** Technical audit complete; complete-coverage policy approved; discovery registry drafted; owner classification pending  
+**Version:** 0.4  
+**Status:** Technical audit complete; complete-coverage policy approved; first-pass repository classifications recorded; owner verification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -88,6 +88,21 @@ The current catalogue does not include several public or active project/reposito
 Their omission from the portfolio catalogue does not exclude them from the AI knowledge architecture. Create a project record for each after owner review, with a public-safe description, verified status, evidence and disclosure level. The AI knowledge registry should account for every project, including projects not featured in the public portfolio.
 
 Do not infer public claims from private planning conversations or private documentation. Such sources may help identify a project for registry completeness, but they do not become visitor-facing knowledge without explicit disclosure approval.
+
+### 3.2 First-pass classification review
+
+The Project Registry Draft records a first-pass review of previously unresolved public repositories. The review confirms that repository inclusion does not automatically make every repository a standalone product:
+
+- **CV Studio** (`JJTGG/cv-generator`) is a substantive local-first browser CV workspace candidate. Its README, product requirements and architecture documentation describe implemented document editing, local persistence, templates and import/export. Usability, print-output and launch-quality verification remain open.
+- **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
+- **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) is a trading-signal experiment candidate based on package metadata and repository structure. Trading performance, profitability, live operation and reliability are not established.
+- **Super Coin Viewer** (`JJTGG/Super-coin-viewer`) is a small coin-price viewing prototype candidate; current data coverage and deployment are unverified.
+- **Prospect Scout** (`JJTGG/prospect-scout`) contains a small MVP archive but lacks a meaningful description; purpose and capabilities remain unresolved.
+- **Vortyx-T-0** and **ALVORA** remain unclassified because available descriptions are title-only. Framework or repository structure is not enough to infer product purpose.
+- **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
+- **bhigfhavee-portfolio** is another person's graphic-design portfolio implementation. Preserve attribution and ownership boundaries; do not treat it as an independently owned JAYJAYTGG product.
+
+These classifications are provisional and do not grant public-answer permission. Per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review.
 
 ## 4. Material consistency and freshness issues
 
