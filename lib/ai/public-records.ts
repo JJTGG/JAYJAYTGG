@@ -768,7 +768,7 @@ const seeds: RecordSeed[] = [
       repositoryUrl: "https://github.com/JJTGG/alder-grove-schools"
     },
     limitations: [
-      "All school information is illustrative and does not describe a real institution."
+      "Alder Grove Schools is fictional; all school information is illustrative and does not describe a real institution."
     ],
     prohibitedClaims: [
       "Do not imply the school operates, enrols students or provides real educational services."
