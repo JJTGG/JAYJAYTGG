@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.5  
-**Status:** Architecture reviewed; repository/content-source audit complete; first-pass project classifications recorded; owner content verification and account eligibility pending  
+**Version:** 0.6  
+**Status:** Architecture reviewed; repository/content-source audit complete; first-pass project classifications recorded; consolidated owner review package prepared; owner approval, factual verification and account eligibility pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -11,7 +11,7 @@
 
 ## 1. Executive summary
 
-**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements. The [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded project discovery inventory and provisional classifications.
+**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements. The [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded project discovery inventory and provisional classifications. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) consolidates outstanding project, disclosure, attribution and profile decisions for a single owner review.
 
 JAYJAYTGG will evolve into an intelligent portfolio experience: a conventional, fully usable professional portfolio enhanced by shared AI reasoning, evidence-grounded project knowledge, contextual exploration, adaptive presentation and optional multimodal interaction.
 
