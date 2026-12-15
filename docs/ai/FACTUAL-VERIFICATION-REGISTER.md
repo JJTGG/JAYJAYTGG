@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.7  
+**Version:** 1.8  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -100,7 +100,7 @@ The following status summaries are drawn from the approved owner review package,
 | Item | Approved handling | Verification state |
 |---|---|---|
 | Agore-Android | Agoré component/companion unless separately reclassified | Relationship is provisional; inspect README and Android package before describing its exact role. |
-| Inalpha PR #257 | External open-source contribution, not owned product | Portfolio contribution record gives PR, merge date, commit and scoped contribution. Re-fetch PR and merge evidence before ingestion; preserve explicit out-of-scope claims. |
+| Inalpha PR #257 | External open-source contribution, not owned product | Portfolio contribution record and merged PR #257 API/patch inspected. The PR was merged 2026-11-06 and changed one contract document plus one integration test file. |
 | Beyond the Page | Collaboration; excluded from initial AI answers | Collaboration record permits text-only public presentation and preserves collaborator ownership. No media ingestion. |
 | Portfolio repository | Source for the portfolio, not a separate product | Do not create a duplicate product record. |
 | Profile repository | Identity/profile source, not a standalone product | Do not create a duplicate product record. |
@@ -195,7 +195,7 @@ A project is not ready for visitor-facing ingestion merely because its classific
 1. Resolve the remaining portfolio-record conflicts and stale labels identified in Section 3.1. Testing Ground and Craftmish README conflicts are resolved by current source evidence; their README files remain stale.
 2. Inspect the public runtime and latest workflow evidence for Testing Ground and Craftmish; source implementation now supports their bounded descriptions.
 3. Verify public URLs through a browser/runtime check from a supported environment; do not rely on README links alone.
-4. Re-fetch Inalpha PR #257 and verify its merge state and exact contribution scope.
+4. Inalpha PR #257 merge state and exact contribution scope verified; preserve the narrow documentation/test attribution and do not claim runtime or statistical implementation.
 5. Inspect the current repository/branch evidence for the remaining approved project candidates, prioritizing projects with implementation claims.
 6. Populate the structured knowledge manifest only from facts that pass the evidence and disclosure gates.
 
