@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 3.2  
-**Status:** Owner approval complete; source reconciliation includes ALVORA, BLACKBOX, Agoré/Agore-Android CI, EcoTrack.js, CV Studio, Trading Signal Dropper and BuildTrace Phase 0 branch CI/emulator/Simulator evidence; Testing Ground restricted-preview policy owner-confirmed with enforcement remediation outstanding; direct HTTP/runtime verification remains outstanding
+**Version:** 3.3  
+**Status:** Owner approval complete; source reconciliation includes ALVORA, BLACKBOX, Agoré/Agore-Android CI, EcoTrack.js, CV Studio, Trading Signal Dropper and BuildTrace Phase 0 branch CI/emulator/Simulator evidence; TGG HUB production deployment metadata now matches current main; Testing Ground restricted-preview policy owner-confirmed with enforcement remediation outstanding; direct HTTP/runtime verification remains outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
