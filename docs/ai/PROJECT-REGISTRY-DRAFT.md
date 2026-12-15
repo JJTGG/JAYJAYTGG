@@ -80,7 +80,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 | `JJTGG/prospect-scout` | README is title-only; repository contains a small MVP ZIP artifact. | MVP/prototype candidate, purpose unverified | Retain as unresolved limited record; do not infer prospecting capabilities from the name. |
 | `JJTGG/freshclone` | Public repository contains a license file; README is absent and no substantive project evidence was established. | Empty or uninitialized repository candidate | Keep in repository audit only for now. Do not create a product/project capability record unless meaningful work is confirmed. |
 | `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
-| `JJTGG/cv-generator` | Substantive README, product requirements and architecture docs describe CV Studio, a local-first browser CV workspace. | Substantive standalone product candidate | Promoted to the additional public project candidate list as **CV Studio**. Keep claims bounded by documented implementation and outstanding usability/print/launch verification. |
+| `JJTGG/cv-generator` | Substantive README, product requirements and architecture docs describe CV Studio, a local-first browser CV workspace. | Owner-confirmed standalone project | Confirmed by the owner as a standalone project. Keep capability claims bounded by documented implementation and outstanding usability/print/launch verification. |
 
 ### 4.2 Classification rules
 
