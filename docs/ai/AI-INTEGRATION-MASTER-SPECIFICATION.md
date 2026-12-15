@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 1.16  
-**Status:** Architecture and consolidated project/disclosure review owner-approved; current factual register 4.1, public records 2.2, project registry 2.8, corpus audit 3.7 and manifest design 1.2 aligned; documentation/curation baseline closed; uncertain facts are suppressed or assigned release gates; implementation plan prepared; Gemini account eligibility and separate implementation authorization remain pending
+**Version:** 1.17  
+**Status:** Architecture and consolidated project/disclosure review owner-approved; current factual register 4.1, public records 2.2, project registry 2.8, corpus audit 3.7 and manifest design 1.2 aligned; documentation/curation baseline closed; uncertain facts are suppressed or assigned release gates; Phase A knowledge foundation implemented on `JJTGG-patch-1` with typecheck, policy tests and application build passing; Phase B corpus population awaits explicit authorization; Gemini account eligibility remains unverified
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -523,11 +523,12 @@ No public AI feature should be enabled until:
 - Finalise request/response contracts, threat model and provider boundary. **Architecture contract and provider boundary are documented.**
 - Confirm Google AI Studio project eligibility without enabling paid billing. **Account-side check remains a precondition for live integration testing, not a reason to delay implementation planning or non-networked foundation work.**
 
-**Phase 0 documentation exit:** complete. The owner-approved project/disclosure package, expanded registry, factual verification register, candidate record set, manifest contract and consolidated implementation plan are documented. Individual uncertain facts are suppressed. Testing Ground is excluded from the initial visitor corpus pending access-control remediation. The candidate corpus is not production-ready until the machine-readable manifest, exact per-fact provenance, formal validation and retrieval-isolation tests exist.
+**Phase 0 documentation exit:** complete. The owner-approved project/disclosure package, expanded registry, factual verification register, candidate record set, manifest contract and consolidated implementation plan are documented. Individual uncertain facts are suppressed. Testing Ground is excluded from the initial visitor corpus pending access-control remediation. The typed manifest contract, strict runtime validation, disclosure-aware public-corpus compiler, deterministic retrieval, contact-data suppression and citation validation are implemented and tested. Candidate records remain documentation-only; exact per-fact provenance review and corpus seeding remain Phase B work.
 
-### Phase 1 — Portfolio Intelligence MVP
-- Implement the machine-readable manifest and schema validator from the approved design.
-- Seed only a small set of records whose fields have exact source provenance and approved allowlists.
+### Phase 1 — Portfolio Intelligence MVP (in progress; Phase A complete)
+- **Phase A complete:** typed record/source contract, strict runtime validator, disclosure-aware public-corpus compiler, deterministic name/alias/slug/category/tag retrieval, direct-contact-data suppression and citation-source validation are implemented in `lib/ai/knowledge.ts`.
+- **Phase A validation:** GitHub Actions run `49644104190` passed TypeScript typecheck, 9 knowledge-policy tests and the full application build. Later Phase A hardening changes are being revalidated before the phase is closed.
+- **Phase B pending authorization:** seed only a small set of records whose fields have exact source provenance and approved allowlists.
 - Add the server-side Gemini adapter.
 - Add a read-only intelligence endpoint.
 - Implement structured retrieval from curated project records.
@@ -637,8 +638,9 @@ These references were checked on 2026-12-15 and must be rechecked before impleme
 
 ## 18. Authorization boundaries
 
-This specification authorizes the documentation and planning work described here. It does not authorize:
-- Adding Gemini dependencies or application code.
+The owner has separately authorized Phase A knowledge-foundation code, tests and branch-scoped validation on `JJTGG-patch-1`. This does not authorize:
+- Phase B public-corpus population or enabling visitor-facing retrieval.
+- Adding Gemini dependencies or Gemini application integration.
 - Creating or using API credentials.
 - Enabling paid billing or paid model usage.
 - Creating a new database, vector store or other paid service.
@@ -652,5 +654,5 @@ Those actions require the appropriate implementation review and, where cost or p
 ---
 
 **Baseline:** Product direction and consolidated project/disclosure package approved by the owner on 2026-12-15.  
-**Document state:** Master specification v1.1; factual verification register, knowledge manifest design and documentation-only public knowledge record draft prepared. Google AI Studio project eligibility remains unverified.  
-**Implementation state:** No AI application code, Gemini dependency, credentials, database, infrastructure or deployment changes have been made. This phase changed documentation only.
+**Document state:** Master specification v1.17; factual verification register, project registry, candidate public records and knowledge-manifest design remain aligned. Google AI Studio project eligibility remains unverified.  
+**Implementation state:** Phase A knowledge contract, validator, compiler, deterministic retrieval, contact-data suppression and citation validation are implemented on `JJTGG-patch-1`. No Phase B corpus has been enabled; no Gemini dependency, credentials, API calls, database, infrastructure or deployment changes have been made.
