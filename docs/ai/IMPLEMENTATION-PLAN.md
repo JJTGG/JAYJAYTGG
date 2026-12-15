@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Consolidated Implementation Plan
 
-**Version:** 1.0  
-**Status:** Execution plan prepared; implementation not yet authorized  
+**Version:** 1.1  
+**Status:** Phase A implementation completed on `JJTGG-patch-1`; Phase B corpus population remains pending explicit authorization  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Target branch:** `JJTGG-patch-1`  
@@ -9,9 +9,9 @@
 
 ## 1. Decision and scope
 
-The documentation and curation phase is closed. The owner-approved product direction, project classifications, disclosure boundaries and knowledge architecture are documented. The next workstream is implementation of the first constrained Portfolio Intelligence MVP.
+The documentation and curation phase is closed. The owner-approved product direction, project classifications, disclosure boundaries and knowledge architecture are documented. Phase A's typed knowledge contract, runtime policy enforcement, public-corpus compiler, deterministic retrieval and citation validation are implemented on `JJTGG-patch-1`. The next workstream is Phase B: populate the verified public corpus.
 
-This plan does not itself authorize code changes, credentials, external API calls, database or hosting changes, paid services, or deployment. Those actions begin only after separate explicit implementation authorization.
+This plan does not authorize work beyond the phase explicitly approved by the owner. Phase A code, tests and branch-scoped validation workflow are authorized and implemented. Corpus population, Gemini integration, credentials, external API calls, database or hosting changes, paid services and deployment remain separately gated.
 
 **Target outcome:** a visitor-facing, read-only portfolio assistant that answers bounded questions about the public portfolio using approved, source-linked knowledge and a server-side Google Gemini integration.
 
@@ -32,14 +32,14 @@ This plan does not itself authorize code changes, credentials, external API call
 
 ### Phase A — Manifest and policy enforcement
 
-1. Define the machine-readable record and source schema from [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md).
-2. Add a runtime validator; reject unknown fields, invalid disclosure/verification values, duplicate IDs, malformed timestamps, missing provenance and unsupported schema versions.
-3. Build a public-corpus compiler that accepts only `public` and `limited` records and only their explicitly allowed fields.
-4. Keep internal/hold records and owner-only source metadata outside the public bundle and endpoint.
-5. Add deterministic retrieval by project name, aliases, slug, category and explicit tags. Do not add embeddings or a vector database.
-6. Validate every citation against the source IDs retrieved for the current request.
+1. Implement the typed record/source contract and equivalent strict runtime validator from [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md). **Complete.**
+2. Reject unknown fields, invalid disclosure/verification values, duplicate IDs, malformed dates, missing provenance, invalid source ranges and unsupported schema versions. **Complete.**
+3. Build a public-corpus compiler that accepts only `public` and `limited` records and only their explicitly allowed fields, suppressing stale/conflicted/unverified facts and private owner-only provenance. **Complete.**
+4. Keep internal/hold records and owner-only source metadata outside the public bundle and endpoint. **Complete.**
+5. Add bounded deterministic retrieval by project name, aliases, slug, category and explicit tags. Do not add embeddings or a vector database. **Complete.**
+6. Validate every citation against the source IDs retrieved for the current request. **Complete.**
 
-**Exit gate:** automated tests prove denied fields, excluded records, direct contact details and unapproved sources cannot enter model context; citation IDs cannot be invented.
+**Exit gate:** passed on `JJTGG-patch-1`: TypeScript typecheck, 9 knowledge-policy tests and full application build. Coverage includes allowlist enforcement, internal/hold exclusion, freshness suppression, direct-contact data rejection, private provenance stripping, deterministic retrieval and citation-source validation.
 
 ### Phase B — Minimal verified corpus
 
@@ -96,7 +96,7 @@ No production or access-control setting is to be changed as part of this evidenc
 
 The following approvals remain distinct:
 
-1. **Implementation authorization:** required before adding application code, dependencies, schemas, tests or endpoint routes.
+1. **Implementation authorization:** Phase A code, tests and branch-scoped CI are approved and complete. Phase B and later work require explicit authorization before implementation.
 2. **Credential authorization/setup:** required before creating or configuring Gemini credentials or environment variables.
 3. **Cost authorization:** required before any paid model, service, plan, hosting upgrade or recurring charge.
 4. **Production authorization:** required before enabling the endpoint for public unauthenticated visitors or deploying the feature to production.
@@ -116,4 +116,4 @@ The MVP is ready for a production decision only when:
 - Evaluation thresholds, accessibility, mobile behavior and non-AI fallback pass.
 - A separate production review and authorization are completed.
 
-**Current state:** documentation and curation baseline complete; no application implementation, credentials, paid services, database, hosting changes or deployments have been made.
+**Current state:** Phase A implementation and CI validation complete on `JJTGG-patch-1`. No public corpus has been seeded or enabled; no Gemini dependency, credentials, API calls, paid services, database, hosting changes or deployments have been made.
