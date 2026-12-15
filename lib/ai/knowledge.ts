@@ -65,7 +65,7 @@ export type KnowledgeRecord = {
   recordReviewedAt: string;
 };
 
-export type PublicKnowledgeRecord = Omit<KnowledgeRecord, "disclosure" | "sources"> & {
+export type PublicKnowledgeRecord = Omit<KnowledgeRecord, "disclosure" | "sources" | "recordReviewedAt"> & {
   disclosure: { level: "public" | "limited"; allowedFields: string[] };
   facts: Record<string, KnowledgeFact>;
   sources: Array<Pick<KnowledgeSource, "sourceId" | "kind" | "uri">>;
@@ -123,7 +123,9 @@ export function validateKnowledgeRecord(input: unknown): string[] {
       errors.push("disclosure.excludedFields must be an array of non-empty strings");
     }
     if (Array.isArray(disclosure.allowedFields) && Array.isArray(disclosure.excludedFields)) {
-      const overlap = disclosure.allowedFields.filter((field) => disclosure.excludedFields.includes(field));
+      const allowedFields = disclosure.allowedFields as string[];
+      const excludedFields = disclosure.excludedFields as string[];
+      const overlap = allowedFields.filter((field) => excludedFields.includes(field));
       if (overlap.length) errors.push("allowedFields and excludedFields overlap: " + overlap.join(", "));
     }
   }
