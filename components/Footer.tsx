@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const internalLinks = [
   { label: "Work", href: "/work" },
+  { label: "Activity", href: "/activity" },
   { label: "Open Source", href: "/open-source" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "About", href: "/about" },
@@ -29,11 +30,9 @@ export default function Footer() {
             >
               JAYJAYTGG
             </Link>
-
             <p className="mt-5 max-w-sm text-xl font-medium leading-8 tracking-tight sm:text-2xl">
               I build ideas into things that actually exist.
             </p>
-
             <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--muted)]">
               Independent products, practical tools, and systems at different
               stages of becoming real.
@@ -45,7 +44,6 @@ export default function Footer() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Explore
               </h2>
-
               <ul className="mt-5 space-y-3">
                 {internalLinks.map((link) => (
                   <li key={link.href}>
@@ -64,7 +62,6 @@ export default function Footer() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Elsewhere
               </h2>
-
               <ul className="mt-5 space-y-3">
                 {externalLinks.map((link) => (
                   <li key={link.href}>
