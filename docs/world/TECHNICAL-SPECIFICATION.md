@@ -36,19 +36,21 @@ The initial logical registry contains eight projects:
 
 | Project | World representation |
 |---|---|
-| Agoré | Social infrastructure and an established territory |
-| AI Arena | AI research and experimentation facility |
-| ClutchTopUp | Commerce and transaction infrastructure |
-| NEXVARIN | Core engineering, systems and deployment infrastructure |
-| BuildTrace | Build and project traceability infrastructure |
-| LINKSPAN | Integration, orchestration and connectivity infrastructure |
-| TGG HUB | Ecosystem coordination and central hub |
-| Trading Tools | Decision-support and analytical facility |
+| Agoré | `JJTGG/Agore` — social infrastructure and an established territory |
+| AI Arena | `JJTGG/ai-arena` — AI research and experimentation facility |
+| ClutchTopUp | `JJTGG/clutchtopup` — commerce and transaction infrastructure |
+| NEXVARIN | `JJTGG/NEXVARIN` — core engineering, systems and deployment infrastructure |
+| BuildTrace | `JJTGG/BuildTrace` — build and project traceability infrastructure |
+| LINKSPAN | `JJTGG/LINKSPAN` — integration, orchestration and connectivity infrastructure |
+| TGG HUB | Ecosystem coordination and central hub; no dedicated `TGG HUB` repository was found in the accessible `JJTGG` repositories, so it is a logical world location and must not ingest events until its source repository is explicitly identified |
+| Trading Tools | `JJTGG/trading-tools` — decision-support and analytical facility
 
 Registry rules:
 
-- These are logical project entries, not yet verified GitHub repository identifiers.
-- Trading Tools is an approved proposed entry, but its exact repository identity and existence must be verified before ingestion is enabled.
+- The seven code repositories listed above were verified against the authenticated `JJTGG` GitHub account on 2026-12-15; all are public and not archived at verification time. Default branches: `main` except `JJTGG/BuildTrace`, whose default branch is `master`.
+- `JJTGG/trading-tools` is confirmed to exist. Its README describes a trading decision-support workspace, and the repository reports active development.
+- TGG HUB remains an approved eighth world identity, but no dedicated repository named TGG HUB or TGG-DIGITAL-HUB was found in the accessible repositories. Represent it as the ecosystem's central hub without GitHub event ingestion until the owner identifies the correct source repository.
+- Repository visibility and status can change; verify again before enabling ingestion.
 - Each project requires an explicit repository allowlist entry and an approved mapping to a world location.
 - A registered project may be inactive, paused, unavailable or under redevelopment. Its state must reflect verified facts; registration does not imply active development.
 - Do not add further projects automatically. New entries require explicit approval and classification.
@@ -99,7 +101,7 @@ Approved technical direction:
 
 Three.js is not Unreal Engine 5. The visual target is high realism, but identical Unreal Engine rendering quality must not be promised. The chosen stack must be validated with a representative performance prototype before large-scale asset production.
 
-Asset sources, licenses, attribution obligations, custom modelling scope, texture pipeline, hosting and delivery strategy must be reviewed before assets are acquired or generated. No paid asset generation or service spend is authorized by this document.
+**Free-first constraint:** The initial build must use open-source software, free services/free tiers and assets with clearly compatible free licenses. No paid asset generation, paid model/texture packs, subscriptions, hosting upgrades or other paid service spend is authorized. Prefer procedural terrain and custom modelling with Blender; use public-domain/CC0 assets and textures where suitable (for example, Poly Haven and ambientCG), while checking the exact license and attribution requirements of every downloaded asset. Do not assume every asset on a marketplace is free or commercially reusable. Prefer self-hosted static assets and existing project infrastructure where practical. Any free-tier service must be evaluated for quotas, bandwidth, storage, build limits, rate limits, reliability, data export and migration before adoption. A free tier is not a guarantee of permanent zero cost.
 
 ## 7. Environmental simulation
 
@@ -271,7 +273,7 @@ Production deployment requires separate explicit authorization.
 
 The product direction is approved. The following implementation details must be resolved during Phase 0 rather than assumed:
 
-1. Exact GitHub repository identifiers and ownership for all eight logical projects, especially Trading Tools.
+1. TGG HUB's source repository, if it should contribute GitHub events; seven code repositories are verified, while TGG HUB currently remains a logical central-hub location only.
 2. Exact world dimensions, region names, terrain layout and initial landmarks.
 3. Representative device matrix and minimum graphics profile.
 4. Final rendering library versions and WebGPU fallback behaviour.
@@ -281,6 +283,7 @@ The product direction is approved. The following implementation details must be 
 8. Canonical world clock, active-session semantics and concurrent visitor rules.
 9. Exact event-to-world transformation rules and milestone thresholds.
 10. Performance budgets, accessibility test plan and release acceptance thresholds.
+11. Confirm that the selected hosting/database combination can remain within free-tier quotas for the expected preview and initial usage; define a hard stop before any paid upgrade.
 
 These are implementation specifications, not permission to incur costs or deploy to production.
 
@@ -293,4 +296,6 @@ Technical adjustments may be made when prototypes or testing expose genuine cons
 ---
 
 **Baseline:** Approved by the project owner on 2026-12-15.
+**Repository verification update:** Seven project repositories verified on 2026-12-15; TGG HUB remains a logical central hub without an identified event-source repository.
+**Cost policy:** Free-first; paid services and assets require separate explicit approval.
 **Implementation status:** Not started by this document.
