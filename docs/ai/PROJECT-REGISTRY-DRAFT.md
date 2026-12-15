@@ -1,14 +1,14 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.6  
-**Status:** Branch-aware discovery completed; CV Studio classification and ALVORA limited-disclosure boundary owner-approved; remaining owner review pending  
+**Version:** 0.7  
+**Status:** Branch-aware discovery completed; CV Studio classification and ALVORA/BLACKBOX limited-disclosure boundaries owner-approved; consolidated owner review package prepared; owner review pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
 
 ## 1. Purpose and governing policy
 
-This document is the discovery-stage inventory for the Portfolio Intelligence knowledge architecture.
+This document is the discovery-stage inventory for the Portfolio Intelligence knowledge architecture. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) gathers the remaining project, disclosure and profile decisions for one review.
 
 The owner approved complete project coverage: every project must have a registry record, regardless of whether it is featured, paused, unavailable, experimental, in development, private or internal.
 
