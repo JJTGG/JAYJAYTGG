@@ -2,7 +2,7 @@
 
 **Document:** AI Integration Master Specification  
 **Version:** 1.17  
-**Status:** Architecture and consolidated project/disclosure review owner-approved; current factual register 4.1, public records 2.2, project registry 2.8, corpus audit 3.7 and manifest design 1.2 aligned; documentation/curation baseline closed; uncertain facts are suppressed or assigned release gates; Phase A knowledge foundation implemented on `JJTGG-patch-1` with typecheck, policy tests and application build passing; Phase B corpus population awaits explicit authorization; Gemini account eligibility remains unverified
+**Status:** Architecture and consolidated project/disclosure review owner-approved; current factual register 4.1, public records 2.2, project registry 2.8, corpus audit 3.7 and manifest design 1.3 aligned; documentation/curation baseline closed; uncertain facts are suppressed or assigned release gates; Phase A knowledge foundation implemented on `JJTGG-patch-1` with typecheck, policy tests and application build passing; Phase B corpus population awaits explicit authorization; Gemini account eligibility remains unverified
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -519,7 +519,7 @@ No public AI feature should be enabled until:
 ### Phase 0 — Foundation and content audit
 - Audit the complete portfolio content model and public project records. **Technical source audit completed; see the companion Knowledge Corpus Audit.**
 - Identify stale, conflicting or unsupported claims. **First-pass source reconciliation completed; unresolved claims are explicitly suppressed or assigned project-specific release gates in the Factual Verification Register and Public Knowledge Records.**
-- Define the approved public knowledge corpus and source-review process. **Owner-approved classifications and disclosure boundaries are consolidated in the project registry and candidate public records. Candidate records remain disabled until per-fact provenance, schema validation and retrieval-isolation tests pass.**
+- Define the approved public knowledge corpus and source-review process. **Owner-approved classifications and disclosure boundaries are consolidated in the project registry and candidate public records. Candidate records remain disabled until Phase B per-fact provenance review and corpus seeding are completed.**
 - Finalise request/response contracts, threat model and provider boundary. **Architecture contract and provider boundary are documented.**
 - Confirm Google AI Studio project eligibility without enabling paid billing. **Account-side check remains a precondition for live integration testing, not a reason to delay implementation planning or non-networked foundation work.**
 
@@ -527,7 +527,7 @@ No public AI feature should be enabled until:
 
 ### Phase 1 — Portfolio Intelligence MVP (in progress; Phase A complete)
 - **Phase A complete:** typed record/source contract, strict runtime validator, disclosure-aware public-corpus compiler, deterministic name/alias/slug/category/tag retrieval, direct-contact-data suppression and citation-source validation are implemented in `lib/ai/knowledge.ts`.
-- **Phase A validation:** GitHub Actions run `49644104190` passed TypeScript typecheck, 9 knowledge-policy tests and the full application build. Later Phase A hardening changes are being revalidated before the phase is closed.
+- **Phase A validation:** GitHub Actions run `49644104190` passed TypeScript typecheck, 9 knowledge-policy tests and the full application build. Final Phase A validation is recorded after the latest branch head passes all required checks.
 - **Phase B pending authorization:** seed only a small set of records whose fields have exact source provenance and approved allowlists.
 - Add the server-side Gemini adapter.
 - Add a read-only intelligence endpoint.
