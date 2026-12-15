@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.6  
+**Version:** 1.7  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -36,6 +36,7 @@ No application source, public project content, credentials, infrastructure, or d
 | FV-06 | The About page explicitly displays `2019`; owner context places the programming start around 2018. | `app/about/page.tsx`, line containing the displayed year; owner-provided context. | Keep exact start year out of AI answers until the public timeline is reconciled. |
 | FV-07 | AUREN's repository README describes a fashion/lifestyle ecommerce storefront, while the approved portfolio boundary identifies it as a fictional storefront demonstration without a functioning commerce backend. | `JJTGG/auren-store/README.md` and portfolio record. | Use the fictional-demo framing and explicit no-cart/no-checkout/no-payment/no-order-management limitations. Do not imply a functioning store. |
 | FV-08 | The portfolio's Beyond the Page collaboration record permits text-only presentation and assigns creative/story ownership to the collaborator. | `lib/portfolio/collaborations.ts`. | Do not include in the initial AI corpus under the approved package. If reconsidered later, preserve text-only permission and attribution exactly. |
+| FV-09 | Inalpha PR #257 is a merged external contribution. It adds a proposed E1 search-accounting/evaluation-evidence contract document and a run-scoped exact candidate-source lookup integration test. | Portfolio contribution record; GitHub PR #257 API record and changed-file patch; merge commit `fe3a4e030ee7ea498615992462c4a6b0dc2d5849`. | **Merged and scope verified.** Public summary may state the exact documentation/test contribution and link to the PR. Do not claim implementation of runtime accounting, statistical integration, DSR/PBO, LLM behavior or execution/authorization changes. PR body says the integration test was not independently executed locally; do not claim independent test success. |
 
 ## 3. Curated portfolio catalogue — current source reconciliation
 
@@ -160,6 +161,8 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/ai-arena:app/arena/page.tsx` | `d638a9753395d8c859b4796879a4eeae9760cee3` | BYOK multi-provider arena implementation. |
 | `JJTGG/ai-arena:app/hosted/page.tsx` | `4ad105a6a6ddb681ff27b5995b2f68f136638c8c` | Hosted account/access flow. |
 | `JJTGG/ai-arena:app/guide/page.tsx` | `29bda329836f2a4cbc46d0d423674f50abecf22e` | BYOK setup guide and documented provider responsibilities. |
+| `JJTGG/JAYJAYTGG:lib/portfolio/contributions.ts` | `991363386d696d4bb6e20ac8af19fa04daf15da2` | Portfolio's scoped contribution summary and attribution. |
+| `mirror29/inalpha#257` | `fe3a4e030ee7ea498615992462c4a6b0dc2d5849` | Merged PR metadata, exact changed files, scope and explicit non-goals. |
 | `JJTGG/craftmish:src/app/page.tsx` | `fa6140f2c81a414cdc0a72dc28e4e8e5256a6d04` | Learning knowledge areas and navigation. |
 | `JJTGG/craftmish:src/app/practice/page.tsx` | `f0752aec901ea2b00fdd655a8256f378dc02fc5a` | Available practice activity and limitations. |
 | `JJTGG/craftmish:src/app/practice/css-card-layout/page.tsx` | `188624860130a34c1c9eb613b1236b5a718f1f3f` | Browser-based CSS lab implementation. |
