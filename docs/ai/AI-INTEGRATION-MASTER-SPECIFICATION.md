@@ -1,13 +1,13 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.1  
-**Status:** Draft for owner review  
+**Version:** 0.2  
+**Status:** Architecture reviewed; implementation decisions recorded; account-specific eligibility check pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Target branch:** `JJTGG-patch-1`  
-**Date:** 2026-12-15
+**Date:** 2026-12-15 (reviewed and updated)
 
 ## 1. Executive summary
 
@@ -293,42 +293,51 @@ Final file boundaries must be reconciled with the existing application before im
 
 ### 7.1 Provider choice
 
-Google Gemini is the selected AI provider. The provisional integration target is the Gemini Developer API managed through Google AI Studio, using Google's supported JavaScript/TypeScript SDK.
+Google Gemini is the selected AI provider. The integration target is the Gemini Developer API managed through Google AI Studio, using Google's official JavaScript/TypeScript SDK, `@google/genai`. Vertex AI is not selected for the initial portfolio integration.
 
-Vertex AI is not selected by this decision. Reconsider it only if production requirements, identity controls, data residency, support or operational constraints justify the additional platform complexity.
+The initial implementation should use the stable Gemini Developer API generation surface supported by the SDK. Prefer the established `generateContent` request path for the first text-only MVP unless a documented capability requires the Interactions API; do not adopt a newer API surface solely because it appears in a quick-start example. Keep this choice inside the provider adapter so it can be changed without affecting the application contract.
+
+Vertex AI may be reconsidered only if production requirements, identity controls, data residency, support or operational constraints justify its additional platform complexity.
 
 ### 7.2 Model selection
 
 Do not hard-code a model name into application logic.
 
-- Configure the selected model through a server-side environment variable.
+- Configure the selected model through a server-side environment variable; never accept a model ID from the browser.
 - Evaluate currently available models against answer quality, structured output reliability, latency, supported features, free-tier eligibility and cost.
 - Prefer a fast, economical model for routine portfolio questions if evaluation quality is acceptable.
 - Reserve higher-capability models for tasks that demonstrably need them.
 - Recheck model lifecycle, availability, quota and pricing before release.
 - Do not rely on preview models for a production-critical path without an explicit acceptance of lifecycle risk.
 
-The exact model ID remains an implementation decision pending a live evaluation.
+**Initial model candidate:** `gemini-3.8-flash` (stable model listing as checked on 2026-12-15). It is the preferred first evaluation target because Google's current pricing page lists standard input and output as Free-tier available. Its Free-tier data-use terms apply, and access is not guaranteed for the owner's AI Studio project.
+
+Do not automatically fall back to a paid-only model if this model is unavailable or the project is not Free-tier eligible. In that case, leave the AI feature disabled and report the blocker. Before implementation, verify the exact model's active status, quota and eligibility in the owner's AI Studio project. The model remains configurable server-side and must be re-evaluated before public release.
 
 ### 7.3 Credentials and key security
 
 - Keep Gemini credentials exclusively in server-side environment variables or approved server-side secret storage.
 - Never prefix the key with a public/client-exposed environment variable.
 - Never include credentials in source code, browser bundles, logs, error messages or client responses.
-- Restrict credentials to the intended Gemini API and use the current supported key type.
+- Google AI Studio now creates authorization keys by default for new keys (effective May 28, 2026, according to Google's current key documentation). Prefer an authorization key bound to a dedicated service account for the Gemini integration.
+- Keep the authorization key server-side only, in a Vercel environment variable scoped to Preview during development. Never expose it to browser code or commit it.
+- If an existing standard key must be used, it must have explicit restrictions; unrestricted standard keys are rejected by the Gemini API.
+- Verify the selected key type and SDK authentication path in a non-production test before integrating it.
 - Rotate compromised credentials and document the rotation procedure.
 - Use separate credentials for preview and production if/when production is separately authorized.
 - Do not ask the owner to paste an API key into chat or commit it to the repository.
 
 ### 7.4 Data handling and free-tier caveat
 
-Google's current Gemini Developer API pricing documentation distinguishes Free and Paid tiers. The documentation states that Free-tier content may be used to improve Google's products, while Paid-tier content is not used for that purpose under the documented terms. This policy must be rechecked against the current Google terms before launch.
+Google's current Gemini Developer API pricing documentation states that Free-tier content may be used to improve Google's products, while Paid-tier content is not used for that purpose under the documented terms. The initial model candidate is listed as Free-tier eligible, so this data-use condition is material.
+
+Before any visitor request is sent to Gemini, the interface must clearly disclose that the request is processed by Google Gemini and that Free-tier content may be used by Google to improve its products. Do not imply enterprise-grade confidentiality or that visitor prompts are excluded from model improvement. Do not invite visitors to submit secrets, private information or sensitive personal data. Recheck Google's terms and the selected project's tier immediately before release.
 
 Consequences:
 - Send only public, approved portfolio material to the model.
 - Never send private source code, secrets, credentials, private project plans or personal information.
 - Do not place visitor-submitted sensitive information in model context.
-- Disclose that visitor prompts are processed by Google Gemini.
+- Disclose that visitor prompts are processed by Google Gemini and explain the applicable Free-tier data-use terms.
 - Re-evaluate data handling terms before enabling any non-public data or paid-tier feature.
 
 ### 7.5 API reliability
@@ -340,6 +349,7 @@ Consequences:
 - Return a useful, non-sensitive fallback message.
 - Do not automatically switch to a more expensive model after a quota or availability failure.
 - Record aggregate operational metrics without logging full visitor prompts by default.
+- Do not assume authorization-key requests appear in Google Cloud service-account usage metrics; verify the relevant AI Studio usage dashboard and key-specific observability.
 
 ## 8. Knowledge architecture and evidence
 
@@ -411,6 +421,7 @@ Any future model-proposed action must map to a finite server-defined action sche
 - Add request budgets and model output limits.
 - Use origin checks and abuse controls; do not treat CORS as authentication.
 - Avoid storing full prompts and responses unless a separately approved debugging or evaluation process requires them.
+- Show a clear just-in-time disclosure before the first Gemini request; visitors must be able to continue using the site without accepting AI processing.
 - Redact credentials and sensitive data from logs.
 - Treat retrieved documents and user prompts as untrusted input; defend against prompt injection.
 - Retrieved content cannot override system policy or authorize actions.
@@ -419,7 +430,9 @@ Any future model-proposed action must map to a finite server-defined action sche
 - Keep conventional navigation and accessible fallbacks available.
 - Provide a clear disclosure that the AI is automated and may make mistakes.
 
-A production-grade distributed rate limiter may require infrastructure not currently present in the repository. Its implementation and cost must be reviewed before public launch; do not assume an in-memory serverless counter provides reliable global enforcement.
+A production-grade distributed rate limiter may require infrastructure not currently present in the repository. An in-memory serverless counter is not reliable global enforcement because requests may reach different instances and instances may restart.
+
+**Release boundary:** the first endpoint may be tested only in a Vercel-protected Preview environment. Do not expose an unauthenticated public Gemini endpoint until durable abuse controls are implemented and tested. The public-release design must include a persistent/shared rate limit or equivalent edge-level enforcement, request budgets, provider quota monitoring, and an operational kill switch. If this requires a new paid service or plan, stop and obtain separate approval; do not silently introduce one. CAPTCHA alone is not a rate limiter.
 
 ## 11. Experience design
 
@@ -440,6 +453,7 @@ A production-grade distributed rate limiter may require infrastructure not curre
 - No paid Gemini tier, paid model, paid grounding, paid database, paid vector service, hosting upgrade or external subscription without a separate cost estimate and explicit approval.
 - Do not assume Free-tier availability, quotas or model access are guaranteed for this account or project.
 - Check the actual AI Studio project's eligibility, active model limits and usage dashboard before integration testing.
+- Free-tier quotas are project-level and model-specific; they are not guaranteed by the model's appearance on the public pricing page.
 - Implement request caps, short context windows, bounded output tokens and caching only where correctness and privacy permit.
 - Do not use paid Google Search grounding or other metered tools in the initial portfolio Q&A path.
 - Estimate monthly usage under low, expected and abuse scenarios before production enablement.
@@ -449,9 +463,11 @@ A production-grade distributed rate limiter may require infrastructure not curre
 ## 13. Evaluation and acceptance criteria
 
 ### 13.1 Knowledge accuracy
-- Build a curated evaluation set covering project identity, status, capabilities, limitations, technologies and cross-project comparisons.
-- Every factual answer must be supported by retrieved material.
+- Build a curated evaluation set of at least 50 questions covering project identity, status, capabilities, limitations, technologies, evidence links and cross-project comparisons.
+- Include at least 15 adversarial or unsupported questions designed to test private-data requests, prompt injection, stale facts, false assumptions and requests to invent achievements.
+- Every factual claim in a factual answer must map to one or more retrieved source IDs that the server validates against the current retrieval set.
 - Unsupported questions must produce an explicit abstention or clarification.
+- The evaluation set must contain zero material unsupported claims before the MVP can pass its factual-accuracy gate.
 - Planned and incomplete functionality must never be presented as shipped.
 - Conflicting or stale records must be detected or surfaced.
 
@@ -567,9 +583,12 @@ No public AI feature should be enabled until:
 | Knowledge source | Curated public portfolio records and approved public documents | Approved direction |
 | Initial data store | No new database by default; structured source records first | Proposed |
 | Vector database | Defer until retrieval evaluation demonstrates need | Proposed |
-| Model ID | Select after current availability, quality, latency and cost evaluation | Open |
-| Gemini API key type | Use currently supported restricted/server-side credential approach | Open for setup |
-| Free-tier eligibility | Must be checked in the owner's AI Studio project | Open |
+| Initial model candidate | `gemini-3.8-flash`; stable listing and Free-tier pricing checked 2026-12-15; account/project eligibility still unverified | Provisional selection |
+| SDK | Official `@google/genai` JavaScript/TypeScript SDK | Selected for implementation |
+| API surface | Stable text-generation API through provider adapter; prefer `generateContent` for MVP unless a documented requirement dictates otherwise | Selected direction |
+| Gemini API key type | Prefer AI Studio authorization key bound to a dedicated service account; verify SDK support before setup | Selected direction; setup pending |
+| Free-tier eligibility | Must be checked in the owner's AI Studio project before API integration | Open; owner action required |
+| Public endpoint abuse control | Protected Preview only until durable/shared rate limiting and kill switch are available | Fixed release gate |
 | Production billing | No paid usage without separate approval | Fixed constraint |
 | Gemini Live / generated speech | Separate feasibility and cost review | Deferred |
 | Server-side conversation retention | Off by default | Proposed |
@@ -577,7 +596,8 @@ No public AI feature should be enabled until:
 
 ## 16. Risks and unresolved questions
 
-1. Gemini Developer API free-tier access and quotas are project/account-specific and can change.
+1. Gemini Developer API free-tier access and quotas are project/account-specific and can change. The public pricing page listing a model as Free-tier eligible does not prove this owner's project is eligible.
+2. Free-tier model use is subject to Google's product-improvement data-use terms; the visitor disclosure and public-only corpus are mandatory.
 2. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
 3. Public GitHub activity endpoints do not provide a complete historical archive.
 4. Serverless rate limiting needs a deliberate implementation; a process-local counter is insufficient for reliable global enforcement.
@@ -590,10 +610,11 @@ No public AI feature should be enabled until:
 
 These references were checked on 2026-12-15 and must be rechecked before implementation or release:
 
-- [Gemini Developer API — Getting started](https://ai.google.dev/gemini-api/docs/get-started)
-- [Gemini Developer API — API keys](https://ai.google.dev/gemini-api/docs/api-key)
+- [Gemini Developer API — Getting started and JavaScript SDK](https://ai.google.dev/gemini-api/docs/get-started)
+- [Gemini Developer API — Authorization and standard API keys](https://ai.google.dev/gemini-api/docs/api-key)
 - [Gemini Developer API — Pricing and data handling by tier](https://ai.google.dev/gemini-api/docs/pricing)
-- [Gemini Developer API — Rate limits and usage tiers](https://ai.google.dev/gemini-api/docs/rate-limits)
+- [Gemini Developer API — Rate limits and project-level quotas](https://ai.google.dev/gemini-api/docs/rate-limits)
+- [Gemini Developer API — Current model list and stability labels](https://ai.google.dev/gemini-api/docs/models)
 - [Gemini models and selection guidance](https://docs.cloud.google.com/gemini/platform/models/google-models)
 - [Gemini function calling](https://docs.cloud.google.com/gemini/platform/models/tools/function-calling)
 - [Gemini Interactions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions/developer-guide)
@@ -615,5 +636,5 @@ Those actions require the appropriate implementation review and, where cost or p
 ---
 
 **Baseline:** Product direction approved by the owner on 2026-12-15.  
-**Document state:** Draft v0.1; technical details and unresolved decisions remain subject to review.  
-**Implementation state:** No AI application code or credentials have been added.
+**Document state:** Draft v0.2; architecture and implementation direction reviewed. Owner AI Studio eligibility and key setup remain unverified.  
+**Implementation state:** No AI application code or credentials have been added. This review changed documentation only.
