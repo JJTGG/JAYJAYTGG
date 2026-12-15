@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 3.0  
-**Status:** Owner approval complete; source reconciliation now includes ALVORA, BLACKBOX and Agoré CI evidence plus EcoTrack.js, CV Studio and Trading Signal Dropper checks; ALVORA stage corrected to early prototype; Testing Ground restricted-preview enforcement gap logged; candidate public-record allowlists tightened against owner-approved disclosure boundaries; manifest design and source-reference example prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
+**Version:** 3.1  
+**Status:** Owner approval complete; source reconciliation includes ALVORA, BLACKBOX, Agoré and Agore-Android CI evidence, EcoTrack.js, CV Studio, Trading Signal Dropper, BuildTrace Phase 0 branch and additional project checks; Testing Ground restricted-preview policy owner-confirmed with enforcement remediation outstanding; candidate public-record allowlists tightened against approved disclosure boundaries; direct HTTP/runtime verification remains outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -239,11 +239,12 @@ The owner approved the consolidated classifications, disclosure boundaries, attr
 
 1. Keep the programming-start year out of AI answers until the About page's displayed 2019 is reconciled with the owner's earlier 2018 context.
 2. Preserve AI Arena's Public + Beta status per the owner's correction. Verify the live application and detailed BYOK/model behavior before describing specific capabilities.
-3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; complete HTTP-level and feature-behavior checks. Trading Tools and Testing Ground production deployment metadata now matches inspected main commits, but neither metadata nor a READY build proves runtime behavior. Testing Ground's approved restricted-preview policy is settled; its enforcement remains unverified.
-4. Complete remaining HTTP/runtime and freshness checks for all approved project candidates. Testing Ground and Craftmish source evidence has been checked; their README files are stale. Testing Ground's restricted-preview policy is owner-confirmed; its Vercel/app-level enforcement remains an unresolved remediation item before any access statement or preview link. Trading Tools market-data freshness and feature behavior remain unverified.
+3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; complete HTTP-level and feature-behavior checks. Trading Tools and Testing Ground deployment metadata matches inspected main commits, but neither metadata nor a READY build proves runtime behavior. Testing Ground's restricted-preview policy is owner-confirmed; enforcement remains a technical remediation item, not an owner-decision question.
+4. Complete remaining HTTP/runtime and freshness checks for approved project candidates. Testing Ground's restricted-preview policy is owner-confirmed; its Vercel/app-level enforcement must be corrected and tested before any access statement or preview link. Trading Tools market-data freshness and feature behavior remain unverified. Meayu's latest observed production deployment predates current main.
 5. Inalpha PR #257 merge state and exact contribution scope are now verified; preserve the narrow documentation/test attribution. Beyond the Page remains excluded from initial AI answers under the approved package.
 6. Keep partner/affiliate/referral details outside the initial MVP corpus.
 7. Build the profile summary only from approved public About-page facts and corroborated capabilities; no unsupported seniority or duration claims.
+8. Complete remaining branch/runtime evidence checks for Agore-Android (physical-device behavior), pasinux (boot/runtime), Hello World and TGG HUB (public deployment), and BuildTrace Phase 0 (branch-specific workflow/build evidence).
 
 ## 11. Audit conclusion
 
