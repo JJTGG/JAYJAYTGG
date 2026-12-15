@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 1.8  
+**Version:** 1.9  
 **Status:** Owner approval complete; source reconciliation identified material conflicts; factual verification register and manifest design prepared; implementation safeguards remain outstanding  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -114,7 +114,7 @@ Apply the owner's exclusion filter to repositories with no meaningful activity o
 
 ### 4.1 AI Arena status correction
 
-The earlier audit incorrectly marked AI Arena unavailable. The owner confirms it is publicly accessible and currently in beta. The repository's current `main` branch contains a BYOK comparison route, a Hosted access path and a setup guide. Its README is stale and describes an earlier BYOK-only/no-account phase. The deployment itself could not be independently opened through the available browser retrieval.
+The earlier audit incorrectly marked AI Arena unavailable. The owner confirms it is publicly accessible and currently in beta. The repository's current `main` branch contains a BYOK comparison route, a Hosted access path and a setup guide. Its README is stale and describes an earlier BYOK-only/no-account phase. Vercel confirms a verified production domain and a READY production deployment matching current main. Direct HTML retrieval failed, so user-facing HTTP behavior was not independently tested.
 
 **Action:** preserve Public + Beta. The source supports the existence of BYOK and Hosted paths, but live operation, exact model lineup, pricing, quotas, age/account gates and provider behavior remain unverified. Do not repeat stale README statements as current.
 
