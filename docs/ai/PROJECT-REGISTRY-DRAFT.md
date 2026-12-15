@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
 **Version:** 0.4  
-**Status:** Branch-aware repository discovery completed; CV Studio classification owner-confirmed; remaining owner classification and disclosure review pending  
+**Status:** Branch-aware repository discovery review pass completed; CV Studio classification owner-confirmed; remaining owner classification and disclosure review pending  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
@@ -53,6 +53,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | README describes automated data refresh, testing and bounded repair. Verify live deployment and current automation before claims. |
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | README describes scheduled ingestion, validation, snapshots, CI and reviewed repair PRs. Verify current workflow state. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
+| Havenwell Pharmacy Demo | `JJTGG/havenwell-pharmacy-demo` | Fictional community-pharmacy website concept | Substantive Next.js/React/TypeScript multi-page frontend with responsive navigation and educational-content structure. README explicitly says it is not an operating pharmacy and has no medicine ordering, prescription handling, patient accounts or clinical services. Preserve the fictional/demo disclaimer and do not provide medical-service claims. |
 | CV Studio | `JJTGG/cv-generator` | Browser-based CV creation and document workspace | Owner-confirmed standalone project. Substantive README, product requirements and architecture documentation describe local-first CV editing, multiple documents, templates, import/export and browser print/PDF. Product foundation is documented as implemented; usability, print and launch-quality verification remain open. No account, server-side CV API or remote CV database is described. |
 
 ### 3.1 Related repositories and project components
@@ -155,6 +156,6 @@ These are conservative defaults for review, not final owner approvals:
 
 ---
 
-**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA, BLACKBOX and Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
+**Discovery result:** existing eight-project catalogue confirmed; additional public candidates and related repositories identified through branch-aware review; ALVORA, BLACKBOX and Vortyx-T-0 retained based on non-default-branch documentation or verified implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal sources kept out of this public document; remaining owner classification and current-status verification remain pending.
 
 **Implementation state:** No portfolio application code, AI integration, credentials, database or deployment settings were changed.
