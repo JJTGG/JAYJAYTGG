@@ -1,21 +1,28 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
-const Module = require("node:module");
-const ts = require("typescript");
+const { execFileSync } = require("node:child_process");
 
 const sourcePath = path.resolve(__dirname, "../../lib/ai/knowledge.ts");
-const source = fs.readFileSync(sourcePath, "utf8");
-const compiled = ts.transpileModule(source, {
-  compilerOptions: { module: 1, target: 9 }
-}).outputText;
-const loaded = new Module(sourcePath, module);
-loaded.filename = sourcePath;
-loaded.paths = Module._nodeModulePaths(path.dirname(sourcePath));
-loaded._compile(compiled, sourcePath);
+const compilerPath = path.resolve(__dirname, "../../node_modules/typescript/bin/tsc");
+const outputDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "ai-knowledge-"));
+execFileSync(process.execPath, [
+  compilerPath,
+  sourcePath,
+  "--module", "commonjs",
+  "--target", "es2022",
+  "--skipLibCheck",
+  "--outDir", outputDirectory
+], { stdio: "pipe" });
 
-const { validateKnowledgeRecord, compilePublicCorpus, validateCitationIds } = loaded.exports;
+const {
+  validateKnowledgeRecord,
+  compilePublicCorpus,
+  validateCitationIds
+} = require(path.join(outputDirectory, "knowledge.js"));
+fs.rmSync(outputDirectory, { recursive: true, force: true });
 
 function record(overrides = {}) {
   return {
