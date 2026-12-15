@@ -159,7 +159,7 @@ The server owns the citation map.
 - URLs must be validated against the approved source record and expected host/path.
 - A model-generated URL, repository path, commit SHA or source ID that is not in the retrieval set is discarded.
 - If a fact has no source reference, it is not eligible for a factual answer.
-- Owner-confirmed facts may use a non-public owner-confirmation source ID internally, but that private source is never shown to visitors. The public answer may state the approved fact without exposing private provenance.
+- Owner-confirmed-only facts are suppressed from public compilation. A mixed-provenance fact is eligible only when a public non-owner source also supports it; owner-only source IDs and confirmation timestamps are stripped from the public projection.
 
 ## 7. Initial retrieval implementation direction
 
