@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
@@ -66,7 +66,7 @@ Each row is one candidate entity. The field allowlist is positive and exact. Evi
 | Record ID | Entity | Candidate allowed fields | Treatment |
 |---|---|---|---|
 | component:agore-android | Agore-Android | name, relationship, repositoryUrl | Component/companion under Agoré unless owner establishes an independent product. |
-| contribution:inalpha-pr-257 | Inalpha contribution | repositoryName, contributionSummary, pullRequestUrl, attribution | External contribution, not an owned product. Re-fetch and verify PR #257 merge state and exact scope before ingestion. |
+| contribution:inalpha-pr-257 | Inalpha contribution | repositoryName, contributionSummary, pullRequestUrl, attribution | PR #257 merged on 2026-11-06. Exact scope: proposed E1 search-accounting/evaluation-evidence contract documentation plus a run-scoped exact candidate-source lookup integration test. It did not implement runtime accounting, statistical integration, DSR/PBO, LLM behavior or execution/authorization changes. External contribution, not an owned product. |
 | collaboration:beyond-the-page | Beyond the Page | None in initial MVP | Excluded from initial AI answers. Preserve collaborator story ownership and text-only permission if separately reconsidered. |
 
 The portfolio repository and profile identity repositories are not standalone product records.
