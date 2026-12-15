@@ -1,7 +1,7 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.4  
+**Version:** 0.5  
 **Status:** Architecture reviewed; repository/content-source audit complete; owner content verification and account eligibility pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
@@ -11,7 +11,7 @@
 
 ## 1. Executive summary
 
-**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements.
+**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements. The [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded project discovery inventory and provisional classifications.
 
 JAYJAYTGG will evolve into an intelligent portfolio experience: a conventional, fully usable professional portfolio enhanced by shared AI reasoning, evidence-grounded project knowledge, contextual exploration, adaptive presentation and optional multimodal interaction.
 
@@ -517,7 +517,7 @@ No public AI feature should be enabled until:
 ### Phase 0 — Foundation and content audit
 - Audit the complete portfolio content model and public project records. **Technical source audit completed; see the companion Knowledge Corpus Audit.**
 - Identify stale, conflicting or unsupported claims. **Initial discrepancies have been recorded; owner verification remains pending.**
-- Define the approved public knowledge corpus and source-review process. **A complete project-coverage policy and disclosure-controlled per-record manifest are documented and approved; individual project facts still require owner verification.**
+- Define the approved public knowledge corpus and source-review process. **A complete project-coverage policy is approved; the discovery-stage project registry is drafted. Individual project classification, disclosure and current-status verification remain pending.**
 - Finalise request/response contracts, threat model and provider boundary.
 - Confirm Google AI Studio project eligibility without enabling paid billing.
 
@@ -648,5 +648,5 @@ Those actions require the appropriate implementation review and, where cost or p
 ---
 
 **Baseline:** Product direction approved by the owner on 2026-12-15.  
-**Document state:** Draft v0.4; architecture and complete project-coverage/disclosure policy reviewed. Owner AI Studio eligibility and key setup remain unverified.  
+**Document state:** Draft v0.5; architecture and complete project-coverage/disclosure policy reviewed; project registry discovery drafted. Owner AI Studio eligibility and key setup remain unverified.  
 **Implementation state:** No AI application code or credentials have been added. This review changed documentation only.
