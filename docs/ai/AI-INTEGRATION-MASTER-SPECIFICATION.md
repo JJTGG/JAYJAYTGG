@@ -2,7 +2,7 @@
 
 **Document:** AI Integration Master Specification  
 **Version:** 1.18  
-**Status:** Phase A knowledge foundation and Phase B corpus are implemented; Gemini provider adapter, Preview-only endpoint and assistant test page are implemented on `JJTGG-patch-1`; GitHub Actions run `49649844848` passed typecheck, 26 policy/corpus/assistant tests and full build; owner-side Gemini credentials, account eligibility and live Preview test remain pending
+**Status:** Phase A knowledge foundation and Phase B corpus are implemented; Gemini provider adapter, Preview-only endpoint and assistant test page are implemented on `JJTGG-patch-1`; GitHub Actions run `49650384027` passed typecheck, 26 policy/corpus/assistant tests and full build; owner-side Gemini credentials, account eligibility and live Preview test remain pending
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -526,7 +526,7 @@ No public AI feature should be enabled until:
 - **Phase A validation:** GitHub Actions run `49645420136` passed TypeScript typecheck, 9 knowledge-policy tests and the full application build.
 - **Phase B complete:** `lib/ai/public-records.ts` seeds 30 records (public profile, 27 project records, Contact page routing record and Inalpha contribution); Testing Ground is excluded. Field allowlists, source IDs/URIs, limitations and prohibited claims are compiled server-side.
 - **Phase C implementation:** `@google/genai` `3.9.0` is pinned; `lib/ai/providers/google-gemini.ts` provides the server-side Gemini adapter; `POST /api/intelligence` is same-origin, Preview-only and feature-flagged; `/assistant` and its homepage entry point appear only in enabled Preview; contact requests route deterministically to the Contact page without Gemini.
-- **Phase B/C code validation:** GitHub Actions run `49649844848` passed TypeScript typecheck, 26 knowledge/corpus/assistant policy tests and the full application build.
+- **Phase B/C code validation:** GitHub Actions run `49650384027` passed TypeScript typecheck, 26 knowledge/corpus/assistant policy tests and the full application build.
 - **Owner setup pending:** configure `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.8-flash` and `AI_VISITOR_ASSISTANT_ENABLED=true` in Vercel Preview only. The API key has not been received or used; no Gemini API request has been made.
 - **Live Preview test pending:** confirm AI Studio model availability, project quota and data-use tier before sending a request. Do not fall back to paid usage.
 
