@@ -501,6 +501,32 @@ export default function Home() {
         </div>
       </section>
 
+      {process.env.VERCEL_ENV === "preview" &&
+        process.env.AI_VISITOR_ASSISTANT_ENABLED === "true" && (
+          <section aria-label="Portfolio assistant" className="border-b border-[var(--line)]">
+            <div className="mx-auto flex w-full max-w-[var(--page-width)] flex-wrap items-center justify-between gap-6 px-[var(--page-gutter)] py-10 sm:py-12">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                  Portfolio intelligence / Preview
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.045em] sm:text-3xl">
+                  Have a question about the work?
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                  Ask the portfolio assistant for answers grounded in reviewed public records and source links.
+                </p>
+              </div>
+              <Link
+                href="/assistant"
+                className="inline-flex min-h-11 items-center gap-3 rounded-md border border-[var(--line)] px-4 py-3 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Ask the assistant
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </section>
+        )}
+
       <section aria-label="About and contact">
         <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-px border-b border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
           <ScrollReveal>
