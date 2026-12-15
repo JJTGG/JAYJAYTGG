@@ -33,6 +33,7 @@ execFileSync(process.execPath, [compilerPath, "--project", compilerConfigPath], 
 const {
   buildGroundedInput,
   containsSensitiveContactData,
+  isContactRequest,
   parseGroundedAnswer
 } = require(path.join(outputDirectory, "assistant.js"));
 
@@ -118,6 +119,13 @@ test("rejects raw links, HTML and direct contact data in model output", () => {
       citations: ["src:project:meayu:readme"]
     }), retrieved));
   }
+});
+
+test("routes contact requests to the public Contact page without Gemini", () => {
+  assert.equal(isContactRequest("How can I contact JAYJAYTGG?"), true);
+  assert.equal(isContactRequest("What email should I use?"), true);
+  assert.equal(isContactRequest("What is the phone number?"), true);
+  assert.equal(isContactRequest("What is Meayu?"), false);
 });
 
 test("detects contact details before sending visitor input to Gemini", () => {
