@@ -1,7 +1,7 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 2.0  
-**Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
+**Version:** 2.1  
+**Status:** Second evidence reconciliation completed; source-level corrections recorded; runtime access remains unverified; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -37,6 +37,8 @@ No application source, public project content, credentials, infrastructure, or d
 | FV-07 | AUREN's repository README describes a fashion/lifestyle ecommerce storefront, while the approved portfolio boundary identifies it as a fictional storefront demonstration without a functioning commerce backend. | `JJTGG/auren-store/README.md` and portfolio record. | Use the fictional-demo framing and explicit no-cart/no-checkout/no-payment/no-order-management limitations. Do not imply a functioning store. |
 | FV-08 | The portfolio's Beyond the Page collaboration record permits text-only presentation and assigns creative/story ownership to the collaborator. | `lib/portfolio/collaborations.ts`. | Do not include in the initial AI corpus under the approved package. If reconsidered later, preserve text-only permission and attribution exactly. |
 | FV-09 | Inalpha PR #257 is a merged external contribution. It adds a proposed E1 search-accounting/evaluation-evidence contract document and a run-scoped exact candidate-source lookup integration test. | Portfolio contribution record; GitHub PR #257 API record and changed-file patch; merge commit `fe3a4e030ee7ea498615992462c4a6b0dc2d5849`. | **Merged and scope verified.** Public summary may state the exact documentation/test contribution and link to the PR. Do not claim implementation of runtime accounting, statistical integration, DSR/PBO, LLM behavior or execution/authorization changes. PR body says the integration test was not independently executed locally; do not claim independent test success. |
+| FV-10 | EcoTrack.py is more implemented than its README's early proposed examples imply. The repository contains a working in-memory activity tracker, calculation functions and tests; it also contains a separate provenance-aware Decimal factor engine and initial factor-catalog persistence design. | `ecotrack/calculations.py`; `ecotrack/tracker.py`; `ecotrack/reports.py`; `ecotrack/factors.py`; `tests/test_calculations.py`; `tests/test_tracker.py`; `docs/architecture/factor-catalog-persistence.md`; README. | **Source-supported, not independently executed in this pass.** The simple tracker uses illustrative default factors and keeps activities in process memory only. The newer Decimal factor engine has no bundled production-approved factor dataset, and its API is not exposed. PostgreSQL runtime integration, approval workflow and durable activity persistence remain unverified/not implemented. Do not claim validated emissions accuracy, production datasets, durable user histories or a complete hosted service. |
+| FV-11 | LUDIVON contains a defined Astro content system and publication safeguards, but repository structure alone does not establish that public articles are currently published or that the publication has launched. | `src/content.config.ts`; `src/pages/index.astro`; `astro.config.mjs`; README. | **Source-supported architecture; publication state unverified.** Articles default to draft; only explicitly published content is rendered. Development/pre-launch indexing safeguards include global `noindex, nofollow` and no sitemap unless `PUBLIC_INDEXING_ENABLED=true` with `SITE_URL`. Do not claim launch, public indexing, published article count or audience without runtime/content verification. |
 
 ## 3. Curated portfolio catalogue — current source reconciliation
 
@@ -85,7 +87,7 @@ The following status summaries are drawn from the approved owner review package,
 | BLACKBOX | Incident-response and engineering-operations prototype; experimental development; Limited | README on main is title-only; branch `feature/blackbox-foundation` contains the previously inspected Python foundation. Owner-approved disclosure boundary. | Keep architecture, agent, authorization, execution and operational details internal. |
 | Vortyx-T-0 | Event-driven decision-runtime prototype; Limited | README on main is title-only; main-branch control-room and event/state interface evidence was previously inspected. | Describe only as a prototype; no claims about robustness, persistence or production behavior. |
 | EcoTrack.js | Environmental activity-tracking web demo; Limited | Current README explicitly says activity capture exists but carbon-emissions calculation, permanent persistence and database connection are not implemented. | Preserve these limitations. |
-| EcoTrack.py | Python carbon-footprint tool; Limited pending current-state verification | Current README describes a Python tool that estimates emissions from transport, energy and diet inputs; calculation implementation and accuracy were not inspected in this pass. | Inspect calculation source and assumptions; keep separate from EcoTrack.js until relationship is verified. |
+| EcoTrack.py | Python carbon-footprint toolkit; Limited | Source contains transport, energy and diet calculation functions, an in-memory tracker and summary functions, plus tests. It also contains a separate immutable Decimal factor registry and initial factor-catalog persistence design. | Source supports a bounded implemented-tool description. Default factors are explicitly illustrative starter values; no production-approved dataset is bundled. Activity history is in-memory. Do not claim verified emissions accuracy, persistent activity storage, a production API or database-backed user histories. Keep separate from EcoTrack.js. |
 | pasinux | Hobby x86 OS kernel / systems-learning project; Public, bounded | Current README describes a hosted simulator and freestanding x86 kernel with QEMU/VirtualBox execution. No independent boot/runtime test was performed in this pass. | Use hobby/kernel-learning framing; avoid production-OS claims or untested reliability statements. |
 | Perpetual | Self-updating dashboard and bounded self-repair experiment; Limited | Current README documents 15-minute data/test/repair pipeline cadence, 3-hour rotations and CI/build gates. Current workflow success and live deployment were not checked. | Describe the documented design as experimental; verify recent workflow runs before claiming active/reliable operation. |
 | Self-Updating System | Scheduled data pipeline and bounded self-repair experiment; Limited | Current README describes scheduled data fetch, validation, snapshots, changelog automation and optional reviewed repair PRs. Current workflow health was not checked. | Inspect workflows and recent successful runs before reliability or active-operation claims. |
@@ -177,7 +179,17 @@ A project is not ready for visitor-facing ingestion merely because its classific
 | `JJTGG/LUDIVON:README.md` | `e73b635e235b4dfa9520ff683f6ebd48481211bd` | Editorial purpose and publication technology; no launch proof. |
 | `JJTGG/PacketStorm:README.md` | `223bb997dd5d21f044aeef585459fc1695c0519f` | Simulator features; no runtime/performance verification. |
 | `JJTGG/EcoTrack.js:README.md` | `6682039ca0e1427bbdc490a34b1b0636c8696a29` | Activity capture with no emissions calculation or persistence. |
-| `JJTGG/EcoTrack.py:README.md` | `73dc56349fa2dff13becadc98de7626f71561cb0` | Claimed carbon-footprint estimation; calculation source not yet inspected. |
+| `JJTGG/EcoTrack.py:README.md` | `73dc56349fa2dff13becadc98de7626f71561cb0` | README contains stale proposed-API language alongside newer calculation-engine and API-foundation sections. |
+| `JJTGG/EcoTrack.py:ecotrack/calculations.py` | `8df5844e6fdc6afd19f0a0e63e8d77e09e868718` | Simple calculation path; default factors explicitly illustrative starter values. |
+| `JJTGG/EcoTrack.py:ecotrack/tracker.py` | `28f1bab7f308794321beb671b9a51ef54486acf1` | In-memory activity tracker; no durable persistence. |
+| `JJTGG/EcoTrack.py:ecotrack/reports.py` | `e9b9120655a6e9b8eee4e961bc14c49788e53de2` | Day/week/month/all aggregation logic. |
+| `JJTGG/EcoTrack.py:ecotrack/factors.py` | `ebb66662360abc3f5a7c4dfcfe7c92a02712b74f` | Immutable, provenance-aware Decimal factor records and exact-match registry; only approved, redistributable factors resolve. |
+| `JJTGG/EcoTrack.py:tests/test_calculations.py` | `2ff87d9d55564bddd42e79cf7b14af4224151c10` | Calculation test cases exist; test execution not performed in this audit. |
+| `JJTGG/EcoTrack.py:tests/test_tracker.py` | `84dbd994511a28435c4039947c0d5067805c8575` | Tracker/summary test cases exist; test execution not performed in this audit. |
+| `JJTGG/EcoTrack.py:docs/architecture/factor-catalog-persistence.md` | `12b6b7e1eb0b3184d43bc6eb2a6b4b9c53a67502` | Initial dataset/factor persistence schema; PostgreSQL runtime and approval workflow remain unverified/not implemented. |
+| `JJTGG/LUDIVON:src/content.config.ts` | `ae0f5f451c316d255ee02122a449fdda628e23e6` | Article schema and explicit draft/review/published/archived states. |
+| `JJTGG/LUDIVON:src/pages/index.astro` | `1567170acc6ad078fddd5bfd21e7e2b695df2e62` | Homepage only renders records with `status === published`; no published count inferred. |
+| `JJTGG/LUDIVON:astro.config.mjs` | `ee84d0686021e3071b2ce8e66dc0012b8755b981` | Sitemap integration requires explicit public-indexing flag and SITE_URL. |
 | `JJTGG/pasinux:README.md` | `aac700ec6d066a29b35ccfab70cae667cfe390cf` | Hobby kernel and hosted/freestanding implementation claims. |
 | `JJTGG/perpetual:README.md` | `a4a35fa083519b1fa36b26f56cb94ac9760638ec` | Scheduled dashboard/test/self-repair design; current workflow health not checked. |
 | `JJTGG/self-updating-system:README.md` | `acf7a47a213215dcb4286c692cb104dae0017c24` | Scheduled pipeline and reviewed self-repair PR design. |
@@ -221,10 +233,12 @@ Read-only Vercel project, domain and deployment records were inspected on 2026-1
 
 1. Resolve the remaining portfolio-record conflicts and stale labels identified in Section 3.1. Testing Ground and Craftmish README conflicts are resolved by current source evidence; their README files remain stale.
 2. Inspect the public runtime and latest workflow evidence for Testing Ground and Craftmish; source implementation now supports their bounded descriptions.
-3. Verify public URLs through a browser/runtime check from a supported environment; do not rely on README links alone.
-4. Inalpha PR #257 merge state and exact contribution scope verified; preserve the narrow documentation/test attribution and do not claim runtime or statistical implementation.
-5. Inspect the current repository/branch evidence for the remaining approved project candidates, prioritizing projects with implementation claims.
-6. Populate the structured knowledge manifest only from facts that pass the evidence and disclosure gates.
+3. Verify EcoTrack.py's current calculation tests in a controlled local environment and inspect the full factor-engine/API test surface; preserve the illustrative-factor and in-memory limitations.
+4. Verify LUDIVON's actual content collection contents and deployed runtime before making any publication or launch claim.
+5. Verify public URLs through a browser/runtime check from a supported environment; the web retrieval attempt in this pass could not access the project hosts and is not evidence that they are offline.
+6. Inalpha PR #257 merge state and exact contribution scope verified; preserve the narrow documentation/test attribution and do not claim runtime or statistical implementation.
+7. Inspect the current repository/branch evidence for the remaining approved project candidates, prioritizing projects with implementation claims.
+8. Populate the structured knowledge manifest only from facts that pass the evidence and disclosure gates.
 
 ---
 
