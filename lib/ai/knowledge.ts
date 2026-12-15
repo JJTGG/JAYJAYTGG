@@ -77,10 +77,11 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const isNonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value.trim().length > 0;
 
-const isDate = (value: unknown): value is string =>
-  typeof value === "string" &&
-  /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
-  !Number.isNaN(Date.parse(value));
+const isDate = (value: unknown): value is string => {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T00:00:00.000Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
 
 const hasOnlyKeys = (value: Record<string, unknown>, allowed: string[]) =>
   Object.keys(value).every((key) => allowed.includes(key));
@@ -98,6 +99,7 @@ export function validateKnowledgeRecord(input: unknown): string[] {
   const errors: string[] = [];
   if (!isObject(input)) return ["record must be an object"];
 
+  if (!hasOnlyKeys(input, ["schemaVersion", "recordId", "entityType", "slug", "name", "disclosure", "facts", "limitations", "prohibitedClaims", "sources", "recordReviewedAt"])) errors.push("record contains unknown keys");
   if (input.schemaVersion !== 1) errors.push("schemaVersion must equal 1");
   if (!isNonEmptyString(input.recordId)) errors.push("recordId is required");
   if (!["project", "profile", "contribution", "collaboration", "capability"].includes(String(input.entityType))) {
@@ -228,6 +230,7 @@ export function compilePublicCorpus(
   const maxRecords = options.maxRecords ?? 50;
   const maxFactsPerRecord = options.maxFactsPerRecord ?? 20;
   const ids = new Set<string>();
+  const globalSourceIds = new Set<string>();
 
   if (!isDate(asOf)) throw new Error("Corpus asOf must be YYYY-MM-DD");
   if (!Number.isInteger(maxRecords) || maxRecords < 1) throw new Error("maxRecords must be positive");
@@ -240,6 +243,10 @@ export function compilePublicCorpus(
     const record = raw as KnowledgeRecord;
     if (ids.has(record.recordId)) throw new Error("Duplicate recordId: " + record.recordId);
     ids.add(record.recordId);
+    for (const source of record.sources) {
+      if (globalSourceIds.has(source.sourceId)) throw new Error("Duplicate sourceId across corpus: " + source.sourceId);
+      globalSourceIds.add(source.sourceId);
+    }
     if (record.disclosure.level === "internal" || record.disclosure.level === "hold") continue;
     if (output.length >= maxRecords) throw new Error("Public corpus exceeds maxRecords");
 
@@ -252,7 +259,12 @@ export function compilePublicCorpus(
       if (fact.validFrom && fact.validFrom > asOf) continue;
       if (fact.validUntil && fact.validUntil < asOf) continue;
       if (fact.verification === "historical" && !fact.historicalAsOf) continue;
-      facts[field] = fact;
+      // Owner-confirmation provenance is private. Do not export those facts or source IDs.
+      const publicSourceIds = fact.sourceIds.filter((sourceId) =>
+        record.sources.some((source) => source.sourceId === sourceId && source.kind !== "owner-confirmation")
+      );
+      if (publicSourceIds.length === 0) continue;
+      facts[field] = { ...fact, sourceIds: publicSourceIds };
       if (Object.keys(facts).length > maxFactsPerRecord) {
         throw new Error("Record " + record.recordId + " exceeds maxFactsPerRecord");
       }
@@ -274,7 +286,7 @@ export function compilePublicCorpus(
       limitations: record.limitations,
       prohibitedClaims: record.prohibitedClaims,
       sources: record.sources
-        .filter((source) => sourceIds.has(source.sourceId))
+        .filter((source) => sourceIds.has(source.sourceId) && source.kind !== "owner-confirmation")
         .map(({ sourceId, kind, uri }) => ({ sourceId, kind, ...(uri ? { uri } : {}) }))
     });
   }
