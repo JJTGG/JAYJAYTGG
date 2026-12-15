@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.8  
-**Status:** Technical audit complete; complete-coverage policy approved; branch-aware repository review completed; CV Studio classification and ALVORA and BLACKBOX limited-disclosure boundaries owner-approved; remaining owner verification pending  
+**Version:** 0.9  
+**Status:** Technical audit complete; complete-coverage policy approved; branch-aware repository review completed; CV Studio classification and ALVORA/BLACKBOX limited-disclosure boundaries owner-approved; consolidated owner review package prepared; remaining owner verification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary.
+**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) gathers all outstanding owner decisions in one place.
 
 This audit identifies existing portfolio content sources that could support the first Gemini-powered Portfolio Intelligence capability. It distinguishes technically available content from content that is actually approved, current, and safe to provide to an AI model.
 
