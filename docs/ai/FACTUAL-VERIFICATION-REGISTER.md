@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -29,7 +29,7 @@ No application source, public project content, credentials, infrastructure, or d
 | ID | Finding | Evidence | AI treatment |
 |---|---|---|---|
 | FV-01 | AI Arena's portfolio record still declares `Beta`, `Public`, and `Beta · Public BYOK`. | `lib/portfolio/projects.ts`, slug `ai-arena`, current branch. | **Stale.** Owner-confirmed current status is unavailable. Do not describe BYOK as currently accessible. |
-| FV-02 | Agoré's portfolio record says Beta/Public, while its repository README calls it pre-release software under active development and says the privacy policy is still a draft. | Portfolio record and `JJTGG/Agore/README.md`. | Owner context says the site is live and development is paused. Treat the README's active-development wording as stale until reconciled. Do not imply the privacy policy is approved. |
+| FV-02 | Agoré's portfolio record says Beta/Public, while its repository README calls it pre-release software under active development. The privacy-policy document is version 0.2 and explicitly marked draft/not approved; the legal layout links to `/privacy`, but the expected `app/(legal)/privacy/page.tsx` route file was not found. | Portfolio record; `JJTGG/Agore/README.md`; `JJTGG/Agore/docs/privacy-policy.md`; `JJTGG/Agore/app/(legal)/layout.tsx`. | Owner context says the site is live and development is paused. Treat the README's active-development wording as stale until reconciled. Do not imply the privacy policy is approved or that the linked privacy route is implemented. |
 | FV-03 | Fake OS's portfolio record says Unavailable, but its repository README advertises a GitHub Pages live demo. | `lib/portfolio/projects.ts` and `JJTGG/fake-os/README.md`. | **Conflict.** Owner/portfolio status remains unavailable; the README URL is not proof of current deployment. Suppress live-availability claims until tested. |
 | FV-04 | Testing Ground's portfolio record describes an experiment registry, Inalpha integration, GitHub Actions and synthetic database tests, while its README describes early development and says the first experiment will be added after the core environment is established. | Portfolio record and `JJTGG/testing-ground/README.md`. | **Material scope conflict.** Do not repeat the more advanced capability list until source implementation and current branch state are inspected. |
 | FV-05 | Craftmish's portfolio record describes public learning content and a CSS practice activity, but its repository README is title-only. | Portfolio record and `JJTGG/craftmish/README.md`. | Portfolio text alone is insufficient implementation evidence. Verify deployed routes and source before exposing capability claims. |
@@ -39,7 +39,9 @@ No application source, public project content, credentials, infrastructure, or d
 
 ## 3. Curated portfolio catalogue — current source reconciliation
 
-The current `lib/portfolio/projects.ts` contains eight records. These are structured portfolio declarations, not proof of current deployment or current behavior.
+The About page source was fetched from `JJTGG-patch-1` at blob SHA `701235fca870bc24015fb5bdfeecfcac671bcb40`; the displayed `2019` value occurs in its rendered timeline content.
+
+The current `lib/portfolio/projects.ts` contains eight records. These are structured portfolio declarations, not proof of current deployment or current behavior. The file was fetched from `JJTGG-patch-1` at blob SHA `2c34d5dd8883a660257fbdba1f01207249b918c9`.
 
 | Project | Portfolio source record | Other evidence checked | Verification result | Current AI handling |
 |---|---|---|---|---|
@@ -135,7 +137,26 @@ A project is not ready for visitor-facing ingestion merely because its classific
 6. A valid visitor-facing disclosure level.
 7. A test that the retrieval layer cannot return unapproved fields.
 
-## 8. Next verification sequence
+## 8. Inspected source revisions
+
+| Repository / file | Blob SHA | Verification use |
+|---|---|---|
+| `JJTGG/JAYJAYTGG:lib/portfolio/projects.ts` | `2c34d5dd8883a660257fbdba1f01207249b918c9` | Eight structured portfolio records and stale status fields. |
+| `JJTGG/JAYJAYTGG:app/about/page.tsx` | `701235fca870bc24015fb5bdfeecfcac671bcb40` | About-page capabilities, profile content and displayed 2019 timeline value. |
+| `JJTGG/Agore:README.md` | `28ff56c53e6578f40e6db2df34612c5e38c230b9` | Pre-release/active-development wording and legal-page caveats. |
+| `JJTGG/Agore:docs/privacy-policy.md` | `eaca00476df309c391a9108b8616d1baaa081125` | Privacy policy v0.2 explicitly draft and not approved for publication. |
+| `JJTGG/Agore:app/(legal)/layout.tsx` | `0cc4ed9cd941e9065bfff02bb48bb2ef13701668` | Navigation links to legal routes; not proof that route pages exist. |
+| `JJTGG/trading-tools:README.md` | `8f58773f4702e582432e19b3b25f470593afed2c` | Product scope and explicit non-execution boundaries. |
+| `JJTGG/Meayu:README.md` | `98f924eaef641f5ba88cbd314459b80f8cd8da1f` | V0 Foundation status and incremental build framing. |
+| `JJTGG/craftmish:README.md` | `2a3471a57d5891f06f423da1b641c922558fd146` | README contains title only. |
+| `JJTGG/testing-ground:README.md` | `9be88e800ba2542f6bdf757b8738e706b18a5ae6` | Early-development status and first-experiment-pending statement. |
+| `JJTGG/auren-store:README.md` | `622943a95a10b2c566edf275ecd0bc679d56bbcb` | Storefront implementation claims; must retain fictional-demo limitation from approved portfolio record. |
+| `JJTGG/fake-os:README.md` | `72c7b30e717fbfa768ddf97d98068ba51c8fbe4d` | README advertises a GitHub Pages demo; deployment not independently verified. |
+| `JJTGG/cv-generator:README.md` | `eb4d0151967ac5952b5435ae1047abb44ee6cd3a` | CV Studio local-first product features and data/privacy boundaries. |
+| `JJTGG/JAYJAYTGG:lib/portfolio/contributions.ts` | `991363386d696d4bb6e20ac8af19fa04daf15da2` | Inalpha PR #257 summary and exact contribution boundary. |
+| `JJTGG/JAYJAYTGG:lib/portfolio/collaborations.ts` | `d530000eb52f1c6b8fb1ce8d52fdcd1dda9a4da8` | Beyond the Page attribution and text-only permissions. |
+
+## 9. Next verification sequence
 
 1. Resolve the eight portfolio-record conflicts and stale labels identified in Section 3.1.
 2. Inspect the source implementation for Testing Ground and Craftmish before deciding which descriptions survive.
