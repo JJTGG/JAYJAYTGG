@@ -11,6 +11,7 @@ const THEME_CHANGE_EVENT = "jayjaytgg:theme-change";
 
 const navigation = [
   { label: "Work", href: "/work" },
+  { label: "Activity", href: "/activity" },
   { label: "Open Source", href: "/open-source" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "About", href: "/about" },
@@ -21,7 +22,7 @@ const navigation = [
 function isActiveRoute(pathname: string, href: string) {
   if (pathname === href) return true;
 
-  return href !== "/" && pathname.startsWith(`${href}/`);
+  return href !== "/" && pathname.startsWith(href + "/");
 }
 
 function readCurrentTheme(): Theme {
@@ -45,7 +46,6 @@ export default function Header() {
     }
 
     syncTheme();
-
     window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
 
     return () => {
@@ -61,9 +61,7 @@ export default function Header() {
     if (!menuOpen) return;
 
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape") setMenuOpen(false);
     }
 
     window.addEventListener("keydown", closeOnEscape);
@@ -75,11 +73,7 @@ export default function Header() {
 
   function cycleTheme() {
     const nextTheme: Theme =
-      theme === "system"
-        ? "light"
-        : theme === "light"
-          ? "dark"
-          : "system";
+      theme === "system" ? "light" : theme === "light" ? "dark" : "system";
 
     document.documentElement.dataset.theme = nextTheme;
     setTheme(nextTheme);
@@ -105,7 +99,6 @@ export default function Header() {
             <span className="text-base font-bold tracking-[-0.04em]">
               JAYJAYTGG
             </span>
-
             <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] sm:block">
               Independent builder
             </span>
@@ -123,11 +116,11 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm transition-colors xl:px-3 ${
+                  className={"whitespace-nowrap rounded-md px-2 py-2 text-sm transition-colors xl:px-2.5 " + (
                     active
                       ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
                       : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                  }`}
+                  )}
                 >
                   {item.label}
                 </Link>
@@ -139,8 +132,8 @@ export default function Header() {
             <button
               type="button"
               onClick={cycleTheme}
-              title={`Current theme: ${theme}. Activate to change theme.`}
-              aria-label={`Theme: ${theme}. Activate to change theme.`}
+              title={"Current theme: " + theme + ". Activate to change theme."}
+              aria-label={"Theme: " + theme + ". Activate to change theme."}
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-3"
             >
               <svg
@@ -167,7 +160,6 @@ export default function Header() {
                   </>
                 )}
               </svg>
-
               <span className="hidden capitalize sm:inline">{theme}</span>
             </button>
 
@@ -203,11 +195,11 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors ${
+                  className={"flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors " + (
                     active
                       ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
                       : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                  }`}
+                  )}
                 >
                   {item.label}
                 </Link>
