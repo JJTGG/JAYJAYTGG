@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
@@ -41,7 +41,7 @@ Each row is one candidate entity. The field allowlist is positive and exact. Evi
 | project:auren | AUREN — fictional storefront demonstration | public | name, purpose, classification, websiteUrl, repositoryUrl | Portfolio and repository source support storefront-demo purpose; fictional limitation owner-approved. Vercel records a READY production deployment on 2026-10-19 matching current main and a verified domain. | Must state fictional/demo only; not an operating commerce business. No real checkout, payment, fulfilment or live-inventory claims. |
 | project:fake-os | Fake OS — browser desktop simulation | limited | name, purpose, classification, repositoryUrl | Repository supports browser desktop simulation. Deployment availability conflicted/unverified. | Not a real operating system. Do not claim currently live or unavailable until deployment is checked. |
 | project:tgg-hub | TGG HUB — independent product ecosystem / umbrella layer | limited | name, purpose, lifecycle, websiteUrl, repositoryUrl | Owner-approved identity/positioning; public README provides supporting overview but may be stale. | Do not imply unified account/authentication exists; exclude private ecosystem plans and internal product details. |
-| project:alvora | ALVORA — self-hosted developer-cloud platform | limited | name, purpose, lifecycle, availability | Owner-approved 2026-12-15; planning/architecture and unavailable status. | Not implemented or production-ready. Exclude architecture, resource models, deployment plans, technical specifications and implementation details. |
+| project:alvora | ALVORA — self-hosted developer-cloud platform | limited | name, purpose, lifecycle, availability | Branch-aware review found an early prototype implementation on `feat/mvp-foundation`; `main` remains minimal and no public deployment was verified. | Limited visitor wording: early-stage prototype, not production-ready, no public service availability verified. Exclude architecture, resource models, APIs, deployment plans, specifications and implementation details. |
 | project:buildtrace | BuildTrace — project-memory and continuity platform | limited | name, purpose, lifecycle, repositoryUrl | README says pre-implementation; Phase 0 validation is next milestone. | Not a usable or deployed application. Do not claim implemented capabilities. |
 | project:nexvarin | NEXVARIN — infrastructure engineering project | limited | name, purpose, lifecycle, repositoryUrl | Owner context and README support active engine development; production readiness not established. | Exclude engine architecture, security model, operational configuration and unfinished capability details. |
 | project:linkspan | LINKSPAN — integration and orchestration infrastructure | limited | name, purpose, lifecycle, repositoryUrl | Owner-selected public name and README support initial implementation/bootstrap stage. | Do not expose private architecture or claim completed capabilities. Name is not legally cleared or collision-free. |
