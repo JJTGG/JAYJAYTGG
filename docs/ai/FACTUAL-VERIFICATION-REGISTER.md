@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 3.4  
+**Version:** 3.5  
 **Status:** Current source, workflow and deployment evidence reconciled across the reviewed projects; Testing Ground restricted-preview enforcement and direct runtime verification remain outstanding; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
