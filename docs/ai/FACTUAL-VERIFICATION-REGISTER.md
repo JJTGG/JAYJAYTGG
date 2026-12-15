@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 2.3  
+**Version:** 2.4  
 **Status:** Second evidence reconciliation completed; source-level corrections recorded; runtime access remains unverified; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -28,7 +28,7 @@ No application source, public project content, credentials, infrastructure, or d
 
 | ID | Finding | Evidence | AI treatment |
 |---|---|---|---|
-| FV-01 | AI Arena is publicly accessible in beta, per owner correction. The current main-branch app source contains a BYOK arena and a separate Hosted access path; README is stale and still describes the older no-account BYOK-only phase. | Owner correction (2026-12-15); `JJTGG/ai-arena/app/page.tsx`; `app/arena/page.tsx`; `app/hosted/page.tsx`; `app/guide/page.tsx`; `README.md`. | **Availability owner-confirmed and Vercel metadata-corroborated; capabilities source-supported but not HTTP/functional-tested.** Preserve Public + Beta. The source documents BYOK and Hosted modes. Do not describe exact model lineup, pricing, quotas, eligibility or current operational health without fresh runtime verification. |
+| FV-01 | AI Arena is publicly accessible in beta, per owner correction. The current main-branch app source contains BYOK and Hosted entry paths; the README and the portfolio's structured project record still describe an older BYOK-only public offering and say Hosted Arena is a separate development track. | Owner correction (2026-12-15); `JJTGG/ai-arena/app/page.tsx`; `app/arena/page.tsx`; `app/hosted/page.tsx`; `app/guide/page.tsx`; `README.md`; `JJTGG/JAYJAYTGG:lib/portfolio/projects.ts`. | **Availability owner-confirmed and Vercel metadata-corroborated; capabilities source-supported but not HTTP/functional-tested.** Preserve Public + Beta. Treat the old `Beta · Public BYOK` status label and BYOK-only/Hosted-in-development statements as stale; do not silently edit public portfolio source in this documentation pass. Do not describe exact model lineup, pricing, quotas, eligibility or current operational health without fresh runtime verification. |
 | FV-02 | Agoré's portfolio record says Beta/Public, while its repository README calls it pre-release software under active development. The privacy-policy document is version 0.2 and explicitly marked draft/not approved; the legal layout links to `/privacy`, but the expected `app/(legal)/privacy/page.tsx` route file was not found. | Portfolio record; `JJTGG/Agore/README.md`; `JJTGG/Agore/docs/privacy-policy.md`; `JJTGG/Agore/app/(legal)/layout.tsx`. | Owner context says the site is live and development is paused. Treat the README's active-development wording as stale until reconciled. Do not imply the privacy policy is approved or that the linked privacy route is implemented. |
 | FV-03 | Fake OS's portfolio record says Unavailable, but its repository README advertises a GitHub Pages live demo. | `lib/portfolio/projects.ts` and `JJTGG/fake-os/README.md`. | **Conflict.** Owner/portfolio status remains unavailable; the README URL is not proof of current deployment. Suppress live-availability claims until tested. |
 | FV-04 | Testing Ground's README is stale: it says the first experiment is pending, but the current main-branch implementation contains an experiment registry, run reader, Inalpha experiment records, execution documentation, GitHub Actions workflows and preserved run results. | README; `core/registry.ts`; `app/experiments/page.tsx`; `experiments/inalpha/README.md`; `experiments/inalpha/execution.md`; result artifacts. | **Resolved at source level.** Portfolio capability description is supported. Describe controlled, revision-pinned experiments and recorded evidence, not a general-purpose benchmark engine or live production LLM/market evaluation. Preview remains access-restricted; runtime availability not tested. |
@@ -63,7 +63,7 @@ The current `lib/portfolio/projects.ts` contains eight records. These are struct
 
 These are not authorized public-site edits. They are reconciliation tasks for a later source-maintenance pass:
 
-1. Correct the AI Arena structured record to preserve Public + Beta. Verify the live beta and the exact BYOK/model capability surface before publishing detailed claims.
+1. Reconcile the AI Arena portfolio source record and README with the owner-confirmed Public + Beta status and current BYOK/Hosted entry paths. This is a future public-source maintenance task, not a change authorized in this documentation-only pass. Verify the exact live capability surface before publishing detailed claims.
 2. Reconcile Agoré's repository README with owner-confirmed paused development and the current state of the public site. Keep the privacy-policy draft caveat until a published, approved policy is verified.
 3. Reconcile Fake OS's README demo claim with actual deployment availability.
 4. Inspect Testing Ground implementation and branch state; then align either the portfolio capability claims or README with the verified state.
