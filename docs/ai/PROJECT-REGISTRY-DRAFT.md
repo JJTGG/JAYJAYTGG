@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 1.3  
+**Version:** 1.4  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -24,10 +24,10 @@ These eight records already exist in `lib/portfolio/projects.ts`. Their existing
 |---|---|---|---|
 | Agoré | Beta | Public | Existing record says 18+ social platform; privacy-policy and current capability verification remain open. |
 | AI Arena | Beta | Public | Owner confirms the public beta is accessible. Current repository source contains BYOK and Hosted paths; README is stale and describes the older BYOK-only phase. Do not assert detailed live capabilities without runtime verification. |
-| Trading Tools | Beta | Public | Existing decision-support tools description; verify current functionality and external data limitations. |
+| Trading Tools | Active development | Public | README describes a trading decision-support workspace. READY production deployment matches latest inspected main commit. Current features and market-data freshness remain unverified; public AI disclosure remains limited to name and high-level purpose. |
 | Meayu | In development | Public | Public marketing/product foundation exists. Private architecture and planning material are not public AI sources. |
 | Craftmish | In development | Public | Main-branch source supports learning content, roadmaps, skills and a browser-based CSS practice lab; README is stale, runtime not independently checked. |
-| Testing Ground | In development | Preview | Access-restricted preview. Main-branch source supports an experiment registry and controlled Inalpha runs with preserved evidence; do not imply a general-purpose benchmark engine or production LLM/market evaluation. |
+| Testing Ground | In development | Access classification unresolved | Source supports an experiment registry with one active Inalpha experiment and a manually dispatched sealed-holdout audit workflow. READY production deployment matches main; custom domain is exempt from Vercel SSO, password protection is off, and inspected routes show no auth gate. This conflicts with the owner-approved restricted-preview label; do not state public access or restriction until resolved. |
 | AUREN | Experiment | Public | Fictional storefront demo; not a functioning commerce backend. |
 | Fake OS | Experiment | Unavailable | Browser desktop simulation; deployment is unverified. Do not describe it as a real operating system. |
 
