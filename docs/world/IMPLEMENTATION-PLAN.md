@@ -12,7 +12,9 @@
 - Do not deploy to production.
 - Do not edit /character or character components/assets.
 - Do not introduce characters, inhabitants or character simulation.
-- Do not generate paid assets, purchase services or incur credits without a separate cost estimate and explicit approval.
+- Use free/open-source software, free-tier services and assets with compatible free licenses for the initial build. No paid assets, subscriptions, hosting upgrades or generation credits without a separate cost estimate and explicit approval.
+- Prefer procedural/custom assets and public-domain/CC0 libraries; verify each asset's actual license and attribution requirements.
+- Monitor free-tier quotas and stop before any action that would incur charges.
 - Do not add unverified repositories to GitHub ingestion.
 - Do not present browser-local state as shared persistence.
 - Keep each phase reviewable and independently testable.
@@ -25,7 +27,7 @@
 2. Identify all legacy character/resource-simulation code that belongs exclusively to the old world prototype.
 3. Record reusable application infrastructure and identify CSS/layout coupling.
 4. Confirm current preview-branch state and production isolation.
-5. Inspect repository identities for the eight approved logical projects. Record exact owner/repository names and default visibility; do not infer identifiers from display names.
+5. Verify the seven code repositories already identified: `JJTGG/Agore`, `JJTGG/ai-arena`, `JJTGG/clutchtopup`, `JJTGG/NEXVARIN`, `JJTGG/BuildTrace`, `JJTGG/LINKSPAN` and `JJTGG/trading-tools`. All seven were confirmed public and not archived on 2026-12-15. `JJTGG/BuildTrace` uses `master`; the others use `main`. TGG HUB has no dedicated repository confirmed in the accessible account; keep it as a logical central hub without event ingestion until its source is identified.
 
 Deliverables:
 - Current-state audit.
@@ -97,8 +99,8 @@ Exit gate: Environmental effects are consistent, performant and do not imply uno
 
 ### Workstream 5 — GitHub registry and ingestion
 
-1. Verify the exact repositories for Agoré, AI Arena, ClutchTopUp, NEXVARIN, BuildTrace, LINKSPAN, TGG HUB and Trading Tools.
-2. Keep Trading Tools disabled until its repository identity is confirmed.
+1. Use the verified repositories for Agoré, AI Arena, ClutchTopUp, NEXVARIN, BuildTrace, LINKSPAN and Trading Tools.
+2. Keep TGG HUB as the central ecosystem location without a GitHub event source until its exact repository is identified.
 3. Define the allowlist and project-to-location registry.
 4. Define supported GitHub event types, normalization schema and source attribution.
 5. Choose polling or webhook ingestion based on deployment constraints, rate limits and cost.
@@ -186,4 +188,6 @@ Any such action requires separate explicit approval.
 ---
 
 **Baseline:** Approved by the project owner on 2026-12-15.
+**Repository verification update:** Seven project repositories verified on 2026-12-15; TGG HUB source repository remains unidentified.
+**Cost policy:** Free/open-source assets and free-tier services only unless separately approved.
 **Implementation status:** Not started. Workstream 0 is the next execution step.
