@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.6  
-**Status:** Technical audit complete; complete-coverage policy approved; branch-aware repository review pass completed; CV Studio classification owner-confirmed; remaining owner verification pending  
+**Version:** 0.7  
+**Status:** Technical audit complete; complete-coverage policy approved; branch-aware repository review completed; CV Studio classification and ALVORA limited-disclosure boundary owner-approved; remaining owner verification pending  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -97,12 +97,12 @@ The Project Registry Draft records a branch-aware review of previously unresolve
 - **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
 - **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) is a trading-signal experiment candidate based on package metadata and repository structure. Trading performance, profitability, live operation and reliability are not established.
 - **Vortyx-T-0** is a decision-runtime prototype candidate: its `main` branch contains an event-submission/control-room interface, state retrieval and runtime decisions represented as `SPEAK`, `WAIT` and `SILENCE`. Its README is title-only, so the broader architecture and actual decision logic still require review.
-- **ALVORA** has meaningful architecture, bootstrap, resource-model and roadmap documentation on `docs/initial-architecture` and `feat/mvp-foundation`, although `main` is only a title-level README. It is a separate self-hosted developer-cloud project in the documentation/architecture-preparation phase, not an implemented or production-ready platform.
+- **ALVORA** has meaningful architecture, bootstrap, resource-model and roadmap documentation on `docs/initial-architecture` and `feat/mvp-foundation`, although `main` is only a title-level README. The owner approved `limited` public disclosure of its identity, high-level purpose (self-hosted developer-cloud platform), planning/architecture stage and unavailable status. Detailed architecture, resource models, deployment plans, specifications and implementation details remain internal. It is not an implemented or production-ready platform.
 - **BLACKBOX** has a meaningful Python incident-response foundation on `feature/blackbox-foundation`, including persistence, role-based authorization, bounded agents, evidence validation, audit history, task execution and an HTTP interface. Its README explicitly states that it is not a production deployment; the default branch does not represent the available implementation.
 - **Havenwell Pharmacy Demo** is a substantive fictional community-pharmacy website concept. Its README explicitly rules out a real pharmacy, medicine ordering, prescription handling, patient accounts and clinical services; any public summary must preserve those limitations.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
 
-These classifications are provisional and do not grant public-answer permission. Per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review. Super Coin Viewer, Prospect Scout and FunWorld are excluded from the project inventory at the owner's direction. Other repositories with no meaningful activity or development during the two-year review window ending 2026-12-15 may also be excluded. Do not infer inactivity from `main` alone: inspect relevant branches, tags and commit history before making that determination.
+These classifications are provisional and do not grant public-answer permission unless explicitly approved. ALVORA is the exception for the limited fields stated above; its detailed technical material remains internal. For all other records, per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review. Super Coin Viewer, Prospect Scout and FunWorld are excluded from the project inventory at the owner's direction. Other repositories with no meaningful activity or development during the two-year review window ending 2026-12-15 may also be excluded. Do not infer inactivity from `main` alone: inspect relevant branches, tags and commit history before making that determination.
 
 ## 4. Branch-aware discovery and exclusion policy
 
@@ -240,7 +240,7 @@ The following items need owner confirmation before Phase 1:
 1. Confirm the public programming-start year used on the About page (2018 or 2019, or omit the year).
 2. Confirm AI Arena's current public availability and whether it should remain a featured portfolio project while unavailable.
 3. Review the current public status and limitations for Agoré, Trading Tools, Meayu, Craftmish, Testing Ground, AUREN and Fake OS.
-4. Review the public-safe description, status, evidence and disclosure level for BuildTrace, NEXVARIN, LINKSPAN, ClutchTopUp and TGG HUB; all must be represented in the knowledge registry, but public disclosure remains field-controlled.
+4. Review the public-safe description, status, evidence and disclosure level for BuildTrace, NEXVARIN, LINKSPAN, ClutchTopUp and TGG HUB; all must be represented in the knowledge registry, but public disclosure remains field-controlled. ALVORA's limited disclosure boundary is approved and no longer pending.
 5. Confirm whether the Inalpha contribution and Beyond the Page collaboration should be available to AI answers.
 6. Confirm whether partner-relationship questions should be supported at all; default recommendation is to keep partner details outside the initial MVP corpus.
 7. Approve the exact professional profile summary and capability claims that Gemini may use.
@@ -251,7 +251,7 @@ The portfolio already has a useful structured content foundation. A separate vec
 
 The immediate blocker is not retrieval technology. It is **content approval and freshness**. The AI must not turn stale or incomplete portfolio records into confident, current-sounding answers.
 
-**Audit result:** technical sources identified; complete project-coverage policy approved; branch-aware public repository discovery completed; ALVORA, BLACKBOX and Vortyx-T-0 retained based on verified non-default-branch documentation or implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal details kept out of this public repository; remaining owner classification and freshness verification remain pending; no portfolio application code or public content changed.
+**Audit result:** technical sources identified; complete project-coverage policy approved; branch-aware public repository discovery completed; ALVORA's limited disclosure boundary approved by owner; BLACKBOX and Vortyx-T-0 retained based on verified non-default-branch documentation or implementation evidence; Havenwell Pharmacy Demo added as a fictional website concept with explicit service limitations; Super Coin Viewer, Prospect Scout and FunWorld excluded at owner direction; CV Studio confirmed by owner as a standalone project; private/internal details kept out of this public repository; remaining owner classification and freshness verification remain pending; no portfolio application code or public content changed.
 
 ---
 
