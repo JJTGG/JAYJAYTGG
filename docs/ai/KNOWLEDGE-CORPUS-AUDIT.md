@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.8  
+**Version:** 2.9  
 **Status:** Owner approval complete; source reconciliation now includes ALVORA, BLACKBOX and Agoré CI evidence plus EcoTrack.js, CV Studio and Trading Signal Dropper checks; ALVORA stage corrected to early prototype; Testing Ground restricted-preview enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -70,7 +70,7 @@ The current `projectRecords` array contains eight records. These are portfolio c
 | Trading Tools | Active development | Public | READY production deployment matches latest inspected main commit. Individual features and market-data freshness remain unverified. Public AI disclosure remains name and high-level purpose only. |
 | Meayu | In development | Public | Hold for current implementation status and disclosure scope; do not ingest private architecture/planning material |
 | Craftmish | In development | Public | Source supports learning content, roadmaps, skills and a browser-based CSS practice lab; runtime availability still requires verification |
-| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source contains one active Inalpha experiment and a manually dispatched sealed-holdout audit workflow. READY production deployment matches main; available evidence does not establish enforcement of the approved restricted-preview policy. Do not claim the deployment is protected or share a preview link until access-control remediation and direct tests are complete. |
+| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source review supports a controlled experimentation environment with preserved experiment evidence. READY production deployment matches main; available evidence does not establish enforcement of the approved restricted-preview policy. Do not claim the deployment is protected or share a preview link until remediation and direct tests are complete. |
 | AUREN | Experiment | Public | Candidate after confirming the illustrative catalogue and non-commerce limitations remain accurate |
 | Fake OS | Experiment | Unavailable | Do not describe as currently live; repository-only historical/experimental description may be considered after owner review |
 
@@ -98,7 +98,7 @@ The Project Registry Draft records a branch-aware review of previously unresolve
 - **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) has a substantive TypeScript implementation and test directories on `main`, despite a title-only README. No CI workflow/run or independent test execution was found. Trading performance, profitability, predictive accuracy, live operation and reliability are not established; keep public disclosure to its approved limited identity and high-level purpose.
 - **Vortyx-T-0** is a decision-runtime prototype candidate: its `main` branch contains an event-submission/control-room interface, state retrieval and runtime decisions represented as `SPEAK`, `WAIT` and `SILENCE`. Its README is title-only, so the broader architecture and actual decision logic still require review.
 - **ALVORA** has branch-aware evidence of an early prototype beyond the previous planning-only stage. Its prototype-branch CI passed on 2026-11-29. Correct the lifecycle to early prototype; no public deployment or production readiness was established. Keep public disclosure limited to identity, high-level purpose, early-stage lifecycle and availability. Architecture and implementation details remain internal.
-- **BLACKBOX** has a substantive experimental implementation outside the default branch. The owner approved `limited` public disclosure of its high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal.
+- **BLACKBOX** has a substantive experimental implementation outside the default branch. The owner approved `limited` public disclosure of its high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Detailed implementation and operational information remain internal.
 - **Havenwell Pharmacy Demo** is a substantive fictional community-pharmacy website concept. Its README explicitly rules out a real pharmacy, medicine ordering, prescription handling, patient accounts and clinical services; any public summary must preserve those limitations.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
 
