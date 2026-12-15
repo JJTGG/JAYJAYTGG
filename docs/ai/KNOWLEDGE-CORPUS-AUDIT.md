@@ -1,8 +1,8 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 0.9  
-**Status:** Technical audit complete; complete-coverage policy approved; branch-aware repository review completed; CV Studio classification and ALVORA/BLACKBOX limited-disclosure boundaries owner-approved; consolidated owner review package prepared; remaining owner verification pending  
+**Version:** 1.0  
+**Status:** Consolidated classifications and disclosure boundaries owner-approved on 2026-12-15; technical verification, freshness checks and implementation safeguards remain outstanding  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
 **Audit date:** 2026-12-15  
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) gathers all outstanding owner decisions in one place.
+**Project registry:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) records the expanded public-repository discovery inventory, provisional classifications, disclosure defaults and private/internal source boundary. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records the owner's approval of the proposed classifications, disclosure boundaries, exclusions and content decisions on 2026-12-15.
 
 This audit identifies existing portfolio content sources that could support the first Gemini-powered Portfolio Intelligence capability. It distinguishes technically available content from content that is actually approved, current, and safe to provide to an AI model.
 
@@ -102,7 +102,7 @@ The Project Registry Draft records a branch-aware review of previously unresolve
 - **Havenwell Pharmacy Demo** is a substantive fictional community-pharmacy website concept. Its README explicitly rules out a real pharmacy, medicine ordering, prescription handling, patient accounts and clinical services; any public summary must preserve those limitations.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
 
-These classifications are provisional and do not grant public-answer permission unless explicitly approved. ALVORA and BLACKBOX are exceptions for the limited fields stated above; their detailed technical material remains internal. For all other records, per-record disclosure level, public field allowlist, lifecycle, availability and verification freshness still require owner review. Super Coin Viewer, Prospect Scout and FunWorld are excluded from the project inventory at the owner's direction. Other repositories with no meaningful activity or development during the two-year review window ending 2026-12-15 may also be excluded. Do not infer inactivity from `main` alone: inspect relevant branches, tags and commit history before making that determination.
+These classifications are provisional and do not grant public-answer permission unless explicitly approved. ALVORA and BLACKBOX are exceptions for the limited fields stated above; their detailed technical material remains internal. For the other records, the proposed disclosure level, public field allowlist, lifecycle and availability boundaries are owner-approved; evidence-based technical verification and freshness checks are still required. Super Coin Viewer, Prospect Scout and FunWorld are excluded from the project inventory at the owner's direction. Other repositories with no meaningful activity or development during the two-year review window ending 2026-12-15 may also be excluded. Do not infer inactivity from `main` alone: inspect relevant branches, tags and commit history before making that determination.
 
 ## 4. Branch-aware discovery and exclusion policy
 
