@@ -101,8 +101,8 @@ const isContactField = (field: string): boolean =>
 
 const containsDirectContactData = (value: unknown): boolean => {
   if (typeof value === "string") {
-    const email = /\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/i;
-    const phone = /(?:^|[^\\d])(?:\\+?\\d[\\s().-]*){9,15}\\d?(?:$|[^\\d])/;
+    const email = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+    const phone = /(?:^|[^\d])(?:\+?\d[\s().-]*){9,15}\d?(?:$|[^\d])/;
     return email.test(value) || phone.test(value);
   }
   if (Array.isArray(value)) return value.some(containsDirectContactData);
@@ -351,14 +351,14 @@ const RETRIEVAL_STOP_WORDS = new Set([
 
 const normalizeSearchText = (value: string): string =>
   value.normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .replace(/[\u0300-\u036f]/g, "")
     .trim();
 
 const getSearchTokens = (value: string): string[] =>
   normalizeSearchText(value)
-    .split(/\\s+/)
+    .split(/\s+/)
     .filter((token) => token.length > 1 && !RETRIEVAL_STOP_WORDS.has(token));
 
 const flattenSearchValue = (value: unknown): string => {
@@ -400,7 +400,6 @@ export function retrievePublicKnowledge(
       ...(record.categories ?? []),
       ...(record.tags ?? [])
     ].map(normalizeSearchText).filter(Boolean);
-    const metadataText = metadata.join(" ");
     const metadataTokens = new Set(metadata.flatMap(getSearchTokens));
 
     let score = 0;
