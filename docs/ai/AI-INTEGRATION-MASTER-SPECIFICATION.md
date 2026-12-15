@@ -1,7 +1,7 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 0.3  
+**Version:** 0.4  
 **Status:** Architecture reviewed; repository/content-source audit complete; owner content verification and account eligibility pending  
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
@@ -11,7 +11,7 @@
 
 ## 1. Executive summary
 
-**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the existing content sources, stale/conflicting claims, initial corpus boundaries and owner review requirements.
+**Companion audit:** [AI Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) records the content sources, complete project-coverage policy, disclosure boundaries, stale/conflicting claims and owner review requirements.
 
 JAYJAYTGG will evolve into an intelligent portfolio experience: a conventional, fully usable professional portfolio enhanced by shared AI reasoning, evidence-grounded project knowledge, contextual exploration, adaptive presentation and optional multimodal interaction.
 
@@ -365,7 +365,15 @@ Consequences:
 
 Model-generated text is never a source of truth.
 
-### 8.2 Knowledge record requirements
+### 8.2 Complete project coverage and disclosure tiers
+
+Every project must have a record in the AI knowledge architecture. This includes projects absent from the featured portfolio catalogue and projects that are active, paused, unavailable, experimental, in development, private or internal. Catalogue omission, project lifecycle or deployment availability must never silently remove a project from the registry.
+
+Registry inclusion is not public-disclosure permission. Every record must have an explicit disclosure classification and field-level allowlist. The visitor-facing model may retrieve only fields approved for public use. Internal-only records may exist to preserve registry completeness but must remain inaccessible to public answer generation. Private source material, prior conversations and personal memories are not visitor-facing knowledge sources.
+
+For public answers, distinguish project lifecycle, deployment availability, portfolio publication status, disclosure permission and evidence freshness. If a project is unavailable or its current status is unverified, retain the project and state that limitation rather than excluding it or presenting stale status as current.
+
+### 8.3 Knowledge record requirements
 
 Each knowledge item should carry, where applicable:
 - Stable identifier.
@@ -379,13 +387,13 @@ Each knowledge item should carry, where applicable:
 - Publication permission.
 - Optional validity or review date.
 
-### 8.3 Retrieval strategy
+### 8.4 Retrieval strategy
 
 Start with structured records and deterministic retrieval over the small curated portfolio corpus. Add embeddings or a vector database only if evaluation demonstrates that simple retrieval is insufficient.
 
 Do not introduce a database or vector service merely because it is common in RAG examples. Any persistence service must pass a cost, reliability, privacy, export and migration review.
 
-### 8.4 Answer grounding
+### 8.5 Answer grounding
 
 - Retrieve before generating.
 - Pass only relevant excerpts, not the entire repository or every project record.
@@ -509,7 +517,7 @@ No public AI feature should be enabled until:
 ### Phase 0 — Foundation and content audit
 - Audit the complete portfolio content model and public project records. **Technical source audit completed; see the companion Knowledge Corpus Audit.**
 - Identify stale, conflicting or unsupported claims. **Initial discrepancies have been recorded; owner verification remains pending.**
-- Define the approved public knowledge corpus and source-review process. **A proposed narrow corpus and per-record verification manifest are documented; final owner approval remains pending.**
+- Define the approved public knowledge corpus and source-review process. **A complete project-coverage policy and disclosure-controlled per-record manifest are documented and approved; individual project facts still require owner verification.**
 - Finalise request/response contracts, threat model and provider boundary.
 - Confirm Google AI Studio project eligibility without enabling paid billing.
 
@@ -582,9 +590,9 @@ No public AI feature should be enabled until:
 | Shared architecture | Experience Intelligence Engine with provider isolation | Approved direction |
 | Existing voice foundation | Extend current CommandPalette and deterministic command engine | Approved direction |
 | First AI capability | Evidence-grounded Portfolio Intelligence | Recommended sequence |
-| Knowledge source | Existing typed portfolio records plus explicitly owner-approved public pages and documents; per-record manifest required | Approved direction |
-| Knowledge freshness | Owner verification timestamp and explicit current/historical status required before retrieval | Proposed control |
-| AI corpus manifest | Allowlisted fields and records; reference existing portfolio data rather than duplicate it | Proposed implementation |
+| Knowledge source | Complete project registry plus explicitly approved public fields from typed records, public pages and documents; per-record disclosure and verification manifest required | Approved direction |
+| Knowledge freshness | Owner verification timestamp and explicit current/historical status required; stale records remain in registry but cannot support current-status claims | Approved control |
+| AI corpus manifest | Every project represented; field-level disclosure allowlists; internal-only records inaccessible to visitor model | Approved policy; implementation pending |
 | Initial data store | No new database by default; structured source records first | Proposed |
 | Vector database | Defer until retrieval evaluation demonstrates need | Proposed |
 | Initial model candidate | `gemini-3.8-flash`; stable listing and Free-tier pricing checked 2026-12-15; account/project eligibility still unverified | Provisional selection |
@@ -605,7 +613,7 @@ No public AI feature should be enabled until:
 3. Free-tier data handling terms may be unsuitable for non-public content; initial knowledge scope is public-only.
 3. Public GitHub activity endpoints do not provide a complete historical archive.
 4. Serverless rate limiting needs a deliberate implementation; a process-local counter is insufficient for reliable global enforcement.
-5. Existing project records contain known freshness and consistency risks. The companion audit records an AI Arena availability conflict, an About-page start-year discrepancy, and portfolio catalogue omissions; owner review is required before ingestion.
+5. Existing project records contain known freshness and consistency risks. The companion audit records an AI Arena availability conflict, an About-page start-year discrepancy, and projects missing from the portfolio catalogue; all projects remain represented in the knowledge registry, while public disclosure and current-status claims require owner review.
 6. Browser speech recognition support and processing behaviour vary by browser and device.
 7. Gemini model names, availability, supported capabilities, pricing and lifecycle change over time.
 8. A future multimodal/real-time voice feature may have materially different latency, cost and privacy characteristics from the existing browser speech controls.
@@ -640,5 +648,5 @@ Those actions require the appropriate implementation review and, where cost or p
 ---
 
 **Baseline:** Product direction approved by the owner on 2026-12-15.  
-**Document state:** Draft v0.2; architecture and implementation direction reviewed. Owner AI Studio eligibility and key setup remain unverified.  
+**Document state:** Draft v0.4; architecture and complete project-coverage/disclosure policy reviewed. Owner AI Studio eligibility and key setup remain unverified.  
 **Implementation state:** No AI application code or credentials have been added. This review changed documentation only.
