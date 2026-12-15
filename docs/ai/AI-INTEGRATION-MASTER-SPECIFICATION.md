@@ -316,7 +316,7 @@ Do not hard-code a model name into application logic.
 
 **Initial model candidate:** `gemini-3.8-flash` (stable model listing as checked on 2026-12-15). It is the preferred first evaluation target because Google's current pricing page lists standard input and output as Free-tier available. Its Free-tier data-use terms apply, and access is not guaranteed for the owner's AI Studio project.
 
-Do not automatically fall back to a paid-only model if this model is unavailable or the project is not Free-tier eligible. In that case, leave the AI feature disabled and report the blocker. Before implementation, verify the exact model's active status, quota and eligibility in the owner's AI Studio project. The model remains configurable server-side and must be re-evaluated before public release.
+Do not automatically fall back to a paid-only model if this model is unavailable or the project is not Free-tier eligible. In that case, leave the AI feature disabled and report the blocker. Before the first live API request, the owner must verify the exact model's active status, quota and eligibility in the AI Studio project. The model remains configurable server-side and must be re-evaluated before public release.
 
 ### 7.3 Credentials and key security
 
@@ -347,8 +347,8 @@ Consequences:
 ### 7.5 API reliability
 
 - Apply bounded timeouts.
-- Retry only transient failures, with capped exponential backoff and jitter.
-- Do not retry invalid requests, policy denials or quota failures indefinitely.
+- The Preview MVP does not automatically retry provider calls; visitors may retry explicitly after a safe error.
+- Do not retry invalid requests, policy denials or quota failures.
 - Treat 429, 403, 5xx, timeout and malformed model output as distinct operational cases.
 - Return a useful, non-sensitive fallback message.
 - Do not automatically switch to a more expensive model after a quota or availability failure.
@@ -446,7 +446,8 @@ The Preview endpoint currently uses a process-local limit of 6 requests per 10 m
 
 - Keep the existing portfolio identity, information architecture and direct navigation.
 - Avoid a large persistent chatbot window dominating the homepage.
-- Provide a discoverable intelligence entry point and contextual access on relevant project pages.
+- A Preview-only homepage entry point and `/assistant` test page are implemented behind the Preview environment guard and feature flag.
+- Contextual project-page entry points, full accessibility/mobile review and broader visitor-experience work remain Phase D.
 - Make the current project or page context visible when it influences an answer.
 - Allow visitors to clear or reset conversational context.
 - Keep answers readable, concise by default and expandable for technical depth.
@@ -642,7 +643,9 @@ The owner has explicitly authorized Phase B public-corpus population and Gemini 
 - Ingesting private repositories or private documents.
 - Storing visitor conversations or personal data server-side.
 
-The current key is not configured, no Gemini API request has been made, and no Production resource has been changed.
+The owner has not configured a Gemini key in Vercel, no Gemini API request has been made, and no Production resource has been changed.
+
+Phase D evaluation and broader visitor-experience work are not included in the current implementation approval.
 
 ---
 
