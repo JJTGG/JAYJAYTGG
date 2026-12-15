@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.6  
+**Version:** 2.7  
 **Status:** Owner approval complete; source reconciliation now includes ALVORA, BLACKBOX and Agoré CI evidence plus EcoTrack.js, CV Studio and Trading Signal Dropper checks; ALVORA stage corrected to early prototype; Testing Ground restricted-preview enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -67,10 +67,10 @@ The current `projectRecords` array contains eight records. These are portfolio c
 |---|---|---|---|
 | Agoré | Beta | Public | Hold for owner verification of current status, privacy-policy state and current capabilities |
 | AI Arena | Beta | Public | Owner confirms the public beta is accessible; exact beta designation and detailed BYOK/model behavior require live verification |
-| Trading Tools | Active development | Public | READY production deployment matches latest inspected main commit; custom domain is not covered by Vercel SSO and password protection is off. Individual features and market-data freshness remain unverified. Public AI disclosure remains name and high-level purpose only. |
+| Trading Tools | Active development | Public | READY production deployment matches latest inspected main commit. Individual features and market-data freshness remain unverified. Public AI disclosure remains name and high-level purpose only. |
 | Meayu | In development | Public | Hold for current implementation status and disclosure scope; do not ingest private architecture/planning material |
 | Craftmish | In development | Public | Source supports learning content, roadmaps, skills and a browser-based CSS practice lab; runtime availability still requires verification |
-| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source contains one active Inalpha experiment and a manually dispatched sealed-holdout audit workflow. READY production deployment matches main; password protection is off, SSO excludes the custom domain, and inspected routes show no auth gate. Do not claim the deployment is protected or share a preview link until access-control remediation and direct tests are complete. |
+| Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source contains one active Inalpha experiment and a manually dispatched sealed-holdout audit workflow. READY production deployment matches main; available evidence does not establish enforcement of the approved restricted-preview policy. Do not claim the deployment is protected or share a preview link until access-control remediation and direct tests are complete. |
 | AUREN | Experiment | Public | Candidate after confirming the illustrative catalogue and non-commerce limitations remain accurate |
 | Fake OS | Experiment | Unavailable | Do not describe as currently live; repository-only historical/experimental description may be considered after owner review |
 
@@ -239,7 +239,7 @@ The owner approved the consolidated classifications, disclosure boundaries, attr
 
 1. Keep the programming-start year out of AI answers until the About page's displayed 2019 is reconciled with the owner's earlier 2018 context.
 2. Preserve AI Arena's Public + Beta status per the owner's correction. Verify the live application and detailed BYOK/model behavior before describing specific capabilities.
-3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; complete HTTP-level and feature-behavior checks. Trading Tools and Testing Ground production deployment metadata now matches inspected main commits, but neither metadata nor a READY build proves runtime behavior. Testing Ground's access classification also conflicts with its approved restricted-preview label.
+3. Reconcile the remaining portfolio source conflicts for Agoré, AUREN and Fake OS; complete HTTP-level and feature-behavior checks. Trading Tools and Testing Ground production deployment metadata now matches inspected main commits, but neither metadata nor a READY build proves runtime behavior. Testing Ground's approved restricted-preview policy is settled; its enforcement remains unverified.
 4. Complete remaining HTTP/runtime and freshness checks for all approved project candidates. Testing Ground and Craftmish source evidence has been checked; their README files are stale. Testing Ground's restricted-preview policy is owner-confirmed; its Vercel/app-level enforcement remains an unresolved remediation item before any access statement or preview link. Trading Tools market-data freshness and feature behavior remain unverified.
 5. Inalpha PR #257 merge state and exact contribution scope are now verified; preserve the narrow documentation/test attribution. Beyond the Page remains excluded from initial AI answers under the approved package.
 6. Keep partner/affiliate/referral details outside the initial MVP corpus.
