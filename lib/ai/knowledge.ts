@@ -414,8 +414,8 @@ export function retrievePublicKnowledge(
 
     const factEntries = Object.entries(record.facts);
     const matchingFacts = factEntries.filter(([field, fact]) => {
-      const factText = normalizeSearchText(field + " " + flattenSearchValue(fact.value));
-      return queryTokens.some((token) => factText.includes(token));
+      const factTokens = new Set(getSearchTokens(field + " " + flattenSearchValue(fact.value)));
+      return queryTokens.some((token) => factTokens.has(token));
     });
     const selectedFacts = (matchingFacts.length > 0 ? matchingFacts : factEntries)
       .slice(0, maxFactsPerRecord);
