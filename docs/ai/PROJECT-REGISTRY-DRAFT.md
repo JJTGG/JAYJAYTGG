@@ -1,6 +1,6 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 2.2  
+**Version:** 2.3  
 **Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts and deployment metadata recorded; candidate public knowledge records and field allowlists drafted  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -25,7 +25,7 @@ These eight records already exist in `lib/portfolio/projects.ts`. Their existing
 | Agoré | Beta | Public | Existing record says 18+ social platform; privacy-policy and current capability verification remain open. |
 | AI Arena | Beta | Public | Owner confirms the public beta is accessible. Current repository source contains BYOK and Hosted paths; README is stale and describes the older BYOK-only phase. Do not assert detailed live capabilities without runtime verification. |
 | Trading Tools | Beta | Public | Active development continues. README describes a trading decision-support workspace. READY production deployment matches latest inspected main commit. Current features and market-data freshness remain unverified; public AI disclosure remains limited to name and high-level purpose. |
-| Meayu | In development | Public | Public marketing/product foundation exists. Private architecture and planning material are not public AI sources. |
+| Meayu | In development | Public | Public marketing/product foundation exists. Current main README describes V0 Foundation. Latest observed READY production deployment predates current main; do not present current source capabilities as deployed. Private architecture and planning material are not public AI sources. |
 | Craftmish | In development | Public | Main-branch source supports learning content, roadmaps, skills and a browser-based CSS practice lab; README is stale, runtime not independently checked. |
 | Testing Ground | In development | Restricted preview (owner-confirmed policy; enforcement unresolved) | Source review supports a controlled experimentation environment with preserved experiment evidence. READY production deployment matches main, but available evidence does not establish enforcement of the approved restricted-preview policy. Do not publish access claims or preview links until protection is corrected and tested. |
 | AUREN | Experiment | Public | Fictional storefront demo; not a functioning commerce backend. |
@@ -37,9 +37,9 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 
 | Project / candidate | Repository evidence | Provisional classification | Public-answer state |
 |---|---|---|---|
-| TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` | Independent product ecosystem / umbrella layer | Candidate. Existing README is a foundational overview and may be stale; owner verification required. |
+| TGG HUB | `TGG-HUB-Ecosystem/tgg-hub` | Independent product ecosystem / umbrella layer | Owner-approved identity and positioning. README supports the ecosystem-layer role, but its project-status section still labels Trading Tools, AI Arena and ClutchTopUp “Coming Soon”; do not repeat those stale labels. |
 | ALVORA | `JJTGG/ALVORA` | Self-hosted developer-cloud infrastructure platform | Branch-aware evidence establishes an early prototype stage beyond the previous planning-only description; no public deployment or production readiness verified. Limited visitor disclosure remains identity, high-level purpose, early stage and availability only; implementation and architecture details remain internal. |
-| BuildTrace | `JJTGG/BuildTrace` | Open-source project-memory and continuity platform | Pre-implementation per README; not a usable application. Public summary candidate after owner review. |
+| BuildTrace | `JJTGG/BuildTrace` | Open-source project-memory and continuity platform | Product remains pre-implementation. Branch-aware `validation/phase-0-workspace-spike` contains a web/API/mobile workspace validation prototype and Phase 0 notes; this is not a usable product. Public summary remains limited to purpose and lifecycle. |
 | NEXVARIN | `JJTGG/NEXVARIN` | Infrastructure engineering project | Active development per README; production readiness explicitly not established. |
 | LINKSPAN | `JJTGG/LINKSPAN` | Integration and orchestration infrastructure | Initial implementation-bootstrap phase per README. Product direction and provisional architecture must not be overstated as completed functionality. |
 | ClutchTopUp | `JJTGG/clutchtopup` | Commercial top-up platform rebuild | README is insufficient. Use only a minimal owner-approved identity/status record until a public-safe description is approved. |
@@ -49,7 +49,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 | Vortyx-T-0 | `JJTGG/Vortyx-T-0` | Event-driven decision-runtime prototype | `main` contains a Next.js control-room interface that submits events, retrieves state and displays runtime decisions (`SPEAK`, `WAIT`, `SILENCE`). README is title-only; broader architecture, actual decision logic, persistence guarantees and deployment state need verification. |
 | EcoTrack.js | `JJTGG/EcoTrack.js` | Environmental activity-tracking web demo | Latest main-commit GitHub Pages static build and deployment workflow passed; README still states emissions calculation and durable persistence are not implemented. Direct runtime behavior is unverified. |
 | EcoTrack.py | `JJTGG/EcoTrack.py` | Python carbon-footprint toolkit | Source contains transport/energy/diet calculations, an in-memory activity tracker and summaries, plus a separate provenance-aware Decimal factor registry and initial factor-catalog persistence design. Default simple-path factors are illustrative, no production-approved factor dataset is bundled, and durable activity persistence is not implemented. Keep separate from EcoTrack.js. |
-| pasinux | `JJTGG/pasinux` | Hobby x86 operating-system kernel | README describes a hosted simulator and freestanding kernel with boot, scheduling, networking and filesystem work. Verify current state before making present-tense claims. |
+| pasinux | `JJTGG/pasinux` | Hobby x86 operating-system kernel | README describes hosted and freestanding kernel implementations, including boot, scheduling, networking and filesystem work. No independent boot/runtime test or successful CI run was verified in this pass; keep claims at hobby/learning level. |
 | Perpetual | `JJTGG/perpetual` | Self-updating data dashboard and bounded self-repair experiment | Source defines periodic refresh/rotation and bounded repair. The 20 most recent scheduled Pulse runs on main (2026-12-05 to 2026-12-15) passed. This does not establish uninterrupted uptime or reliable autonomous repair. Limited disclosure only. |
 | Self-Updating System | `JJTGG/self-updating-system` | Scheduled data pipeline and bounded self-repair experiment | Three latest inspected scheduled runs failed because `DATA_SOURCE_URL` was missing; tests were skipped. Current self-repair workflow creates an empty investigation PR, not a generated repair. Experimental and not verified as operating. |
 | Alder Grove Schools | `JJTGG/alder-grove-schools` | Fictional school website demonstration | README explicitly says it is fictional and not an operating school. Preserve this disclaimer in every public answer. |
@@ -60,7 +60,7 @@ These repositories were discovered under the JJTGG account or TGG HUB organizati
 
 | Repository | Provisional relationship | Handling |
 |---|---|---|
-| `JJTGG/Agore-Android` | Android client or companion implementation associated with Agoré | Keep as a component/evidence source under Agoré unless owner identifies it as a separate product. |
+| `JJTGG/Agore-Android` | Android WebView companion for Agoré, with OAuth callback and notification integration | A GitHub Actions debug APK build passed; no physical-device or store-release verification. Keep as a component/evidence source under Agoré, not a separate product. |
 | `JJTGG/inalpha` | Repository associated with an external open-source contribution | Do not describe as an owned project. Keep the contribution record scoped to the merged PR. |
 | `JJTGG/JAYJAYTGG` | This portfolio repository | Treat as the source of the portfolio itself, not automatically as a separate portfolio project. |
 | `JJTGG/JJTGG` | Profile/repository identity | Not classified as a standalone product. |
@@ -78,7 +78,7 @@ A repository is evidence and a container, not itself proof of a standalone produ
 | `JJTGG/ALVORA` | Branch-aware source review confirms an early prototype beyond the previous planning-only description; prototype-branch CI passed. | Self-hosted developer-cloud infrastructure platform; early prototype stage | `limited` disclosure: identity, high-level purpose, early-stage lifecycle and no verified public service availability. Keep architecture and implementation details internal. Not production-ready. |
 | `JJTGG/trading-signal-dropper` | README is title-only; package metadata describes an autonomous, rule-based trading-signal system; source, scripts and tests directories exist. | Trading-signal experiment/prototype candidate | Retain as an experiment candidate. Do not claim trading performance, profitability, reliability or live operation; do not present outputs as financial advice. Implementation and current state require review. |
 | `JJTGG/freshclone` | Default branch contains a license file; two extractor-named branches exist, but the inspected branch paths did not expose a README or conventional project manifest. | Unresolved branch-only repository candidate | Do not call it empty based on `main`; however, branch names alone do not establish meaningful implementation. Keep out of project records pending deeper source evidence. |
-| `JJTGG/Hello-World` | Substantive README and lesson/exercise structure describe a beginner learning site and reusable practice-repository template for Git, GitHub and software development. | Educational project / learning resource | Retain as an educational project, not a commercial product. Public summary may describe the documented lessons and exercises. |
+| `JJTGG/Hello-World` | Seven beginner guides and matching exercises; static learning site tracks completion in browser localStorage without accounts or server-side progress. | Educational project / learning resource | Retain as an educational project, not a commercial product or account-based learning platform. Public runtime/deployment not independently checked. |
 | `JJTGG/cv-generator` | Substantive README, product requirements and architecture docs describe CV Studio, a local-first browser CV workspace. | Owner-confirmed standalone project | Confirmed by the owner as a standalone project. Keep capability claims bounded by documented implementation and outstanding usability/print/launch verification. |
 
 ### 4.2 Classification rules
