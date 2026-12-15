@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { isContactRequest } from "../lib/ai/contact-intent";
 
 type AssistantSource = {
