@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Public Knowledge Records Draft
 
-**Version:** 0.2  
+**Version:** 0.3  
 **Status:** Documentation-only candidate records; not an application manifest and not enabled for retrieval  
 **Date:** 2026-12-15  
 **Repository:** JJTGG/JAYJAYTGG  
@@ -91,7 +91,7 @@ The portfolio repository and profile identity repositories are not standalone pr
 2. Resolve Agoré and Fake OS source/deployment conflicts.
 3. Verify current Trading Tools behavior and external-data limitations.
 4. Verify LUDIVON publication state and EcoTrack.py calculation source.
-5. Re-fetch Inalpha PR #257 and validate exact merged contribution scope.
+5. Validate source IDs, review dates and expiry policy for every candidate fact.
 6. Attach exact source IDs, line ranges/commit SHAs, review dates and expiry policy to each fact.
 7. Validate records against the versioned manifest schema and test that no denied field can enter visitor context.
 
