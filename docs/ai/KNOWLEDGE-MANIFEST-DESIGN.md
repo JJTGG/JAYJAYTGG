@@ -218,7 +218,25 @@ This is an illustrative representation of the already approved ALVORA disclosure
   "prohibitedClaims": [
     "Do not describe detailed architecture or implementation."
   ],
-  "sources": [],
+  "sources": [
+    {
+      "sourceId": "owner-approved:alvora-purpose",
+      "kind": "owner-confirmation",
+      "observedAt": "2026-12-15"
+    },
+    {
+      "sourceId": "source:alvora-current-stage",
+      "kind": "repository-commit",
+      "repository": "JJTGG/ALVORA",
+      "commitSha": "5da589199cf3aa9163ad56bc90618de95257e733",
+      "observedAt": "2026-12-15"
+    },
+    {
+      "sourceId": "owner-approved:alvora-availability",
+      "kind": "owner-confirmation",
+      "observedAt": "2026-12-15"
+    }
+  ],
   "recordReviewedAt": "2026-12-15"
 }
 ```
