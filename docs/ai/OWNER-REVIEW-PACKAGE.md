@@ -1,13 +1,15 @@
 # JAYJAYTGG AI — Consolidated Owner Review Package
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** Owner-approved in full on 2026-12-15. Factual verification and freshness checks remain mandatory before visitor-facing use.  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
-**Companion documents:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md)
+**Companion documents:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md)
 
 ## 1. What this review decides
+
+**Post-approval progress:** The first factual source-reconciliation pass is documented in the [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md). The field-level retrieval architecture is documented in the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md). These documents do not alter or reopen the approved policy; they record evidence gaps and define controls for the next implementation phase.
 
 **Approval record:** The owner approved the entire package as written on 2026-12-15. This approves the proposed project classifications, disclosure boundaries, public-field limits, exclusions, attribution rules and profile/content decisions. It does not waive factual verification, freshness checks or the restrictions on implementation and deployment.
 
