@@ -43,9 +43,9 @@ const {
 fs.rmSync(outputDirectory, { recursive: true, force: true });
 
 test("compiles the curated public corpus with unique record and source IDs", () => {
-  assert.equal(publicKnowledgeRecords.length, 31);
-  assert.equal(publicKnowledgeCorpus.length, 31);
-  assert.equal(new Set(publicKnowledgeRecords.map((record) => record.recordId)).size, 31);
+  assert.equal(publicKnowledgeRecords.length, 30);
+  assert.equal(publicKnowledgeCorpus.length, 30);
+  assert.equal(new Set(publicKnowledgeRecords.map((record) => record.recordId)).size, 30);
 
   const sourceIds = publicKnowledgeRecords.flatMap((record) =>
     record.sources.map((source) => source.sourceId)
@@ -78,6 +78,7 @@ test("exports only public or limited allowlisted facts with public provenance", 
 test("does not include excluded collaboration or private project records", () => {
   const ids = publicKnowledgeCorpus.map((record) => record.recordId);
   assert.ok(!ids.includes("collaboration:beyond-the-page"));
+  assert.ok(!ids.includes("project:testing-ground"));
   assert.ok(!ids.some((id) => id.includes("private")));
 });
 
@@ -93,8 +94,7 @@ test("includes a Contact page route without exposing direct contact details", ()
 test("keeps sensitive or unresolved project claims out of public facts", () => {
   const byId = Object.fromEntries(publicKnowledgeCorpus.map((record) => [record.recordId, record]));
 
-  assert.equal(byId["project:testing-ground"].facts.websiteUrl, undefined);
-  assert.equal(byId["project:testing-ground"].facts.availability, undefined);
+  assert.equal(byId["project:testing-ground"], undefined);
   assert.equal(byId["project:craftmish"].facts.purpose, undefined);
   assert.equal(byId["project:alvora"].facts.purpose, undefined);
   assert.equal(byId["project:clutchtopup"].facts.purpose, undefined);
