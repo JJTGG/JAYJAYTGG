@@ -1,0 +1,51 @@
+name: AI Knowledge Validation
+
+on:
+  push:
+    branches:
+      - JJTGG-patch-1
+    paths:
+      - "lib/ai/**"
+      - "tests/ai/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - ".github/workflows/ai-knowledge-validation.yml"
+  pull_request:
+    branches:
+      - JJTGG-patch-1
+    paths:
+      - "lib/ai/**"
+      - "tests/ai/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - ".github/workflows/ai-knowledge-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test knowledge policy
+        run: npm run test:ai-knowledge
+
+      - name: Build application
+        run: npm run build
