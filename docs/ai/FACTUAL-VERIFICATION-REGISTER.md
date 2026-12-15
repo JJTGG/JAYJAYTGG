@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Factual Verification Register
 
-**Version:** 1.9  
+**Version:** 2.0  
 **Status:** First evidence reconciliation completed; several material source conflicts remain; not yet an ingestion manifest  
 **Review date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -28,7 +28,7 @@ No application source, public project content, credentials, infrastructure, or d
 
 | ID | Finding | Evidence | AI treatment |
 |---|---|---|---|
-| FV-01 | AI Arena is publicly accessible in beta, per owner correction. The current main-branch app source contains a BYOK arena and a separate Hosted access path; README is stale and still describes the older no-account BYOK-only phase. | Owner correction (2026-12-15); `JJTGG/ai-arena/app/page.tsx`; `app/arena/page.tsx`; `app/hosted/page.tsx`; `app/guide/page.tsx`; `README.md`. | **Availability owner-confirmed; capabilities source-supported but not live-tested.** Preserve Public + Beta. The source documents BYOK and Hosted modes. Do not describe exact model lineup, pricing, quotas, eligibility or current operational health without fresh runtime verification. |
+| FV-01 | AI Arena is publicly accessible in beta, per owner correction. The current main-branch app source contains a BYOK arena and a separate Hosted access path; README is stale and still describes the older no-account BYOK-only phase. | Owner correction (2026-12-15); `JJTGG/ai-arena/app/page.tsx`; `app/arena/page.tsx`; `app/hosted/page.tsx`; `app/guide/page.tsx`; `README.md`. | **Availability owner-confirmed and Vercel metadata-corroborated; capabilities source-supported but not HTTP/functional-tested.** Preserve Public + Beta. The source documents BYOK and Hosted modes. Do not describe exact model lineup, pricing, quotas, eligibility or current operational health without fresh runtime verification. |
 | FV-02 | Agoré's portfolio record says Beta/Public, while its repository README calls it pre-release software under active development. The privacy-policy document is version 0.2 and explicitly marked draft/not approved; the legal layout links to `/privacy`, but the expected `app/(legal)/privacy/page.tsx` route file was not found. | Portfolio record; `JJTGG/Agore/README.md`; `JJTGG/Agore/docs/privacy-policy.md`; `JJTGG/Agore/app/(legal)/layout.tsx`. | Owner context says the site is live and development is paused. Treat the README's active-development wording as stale until reconciled. Do not imply the privacy policy is approved or that the linked privacy route is implemented. |
 | FV-03 | Fake OS's portfolio record says Unavailable, but its repository README advertises a GitHub Pages live demo. | `lib/portfolio/projects.ts` and `JJTGG/fake-os/README.md`. | **Conflict.** Owner/portfolio status remains unavailable; the README URL is not proof of current deployment. Suppress live-availability claims until tested. |
 | FV-04 | Testing Ground's README is stale: it says the first experiment is pending, but the current main-branch implementation contains an experiment registry, run reader, Inalpha experiment records, execution documentation, GitHub Actions workflows and preserved run results. | README; `core/registry.ts`; `app/experiments/page.tsx`; `experiments/inalpha/README.md`; `experiments/inalpha/execution.md`; result artifacts. | **Resolved at source level.** Portfolio capability description is supported. Describe controlled, revision-pinned experiments and recorded evidence, not a general-purpose benchmark engine or live production LLM/market evaluation. Preview remains access-restricted; runtime availability not tested. |
@@ -40,7 +40,7 @@ No application source, public project content, credentials, infrastructure, or d
 
 ## 3. Curated portfolio catalogue — current source reconciliation
 
-**AI Arena source correction:** the prior AI Arena row in this register incorrectly treated it as unavailable. The owner confirms public beta availability. The current `JJTGG/ai-arena` `main` branch also contains the newer BYOK and Hosted application paths; its README is stale and still describes an earlier BYOK-only phase. The actual deployment could not be independently opened through the available browser retrieval, so public availability remains owner-confirmed rather than independently live-verified.
+**AI Arena source correction:** the prior AI Arena row in this register incorrectly treated it as unavailable. The owner confirms public beta availability. The current `JJTGG/ai-arena` `main` branch also contains the newer BYOK and Hosted application paths; its README is stale and still describes an earlier BYOK-only phase. Vercel confirms a verified production domain and a READY production deployment whose deployed commit matches current main. Direct HTML retrieval still failed, so user-facing HTTP behavior has not been independently tested.
 
 The About page source was fetched from `JJTGG-patch-1` at blob SHA `701235fca870bc24015fb5bdfeecfcac671bcb40`; the displayed `2019` value occurs in its rendered timeline content.
 
