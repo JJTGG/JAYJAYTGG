@@ -30,9 +30,9 @@
 5. Verify and register all eight project repositories across their respective owners: `JJTGG/Agore`, `JJTGG/ai-arena`, `JJTGG/clutchtopup`, `JJTGG/NEXVARIN`, `JJTGG/BuildTrace`, `JJTGG/LINKSPAN`, `JJTGG/trading-tools` and `TGG-HUB-Ecosystem/tgg-hub`. All eight were confirmed public and not archived on 2026-12-15. `JJTGG/BuildTrace` uses `master`; the other seven use `main`.
 
 Deliverables:
-- Current-state audit.
-- Legacy removal boundary.
-- Verified repository registry or a list of unresolved identities.
+- Current-state audit (`REPOSITORY-AUDIT.md` — initial audit recorded; full directory/reference scan remains open).
+- Legacy removal boundary (provisional; confirm the complete `app/world/` directory and repository-wide references before deletion).
+- Verified repository registry (`TECHNICAL-SPECIFICATION.md` — eight sources across two owners).
 
 Exit gate: No implementation changes until the replacement architecture and deletion boundary are understood.
 
@@ -190,4 +190,4 @@ Any such action requires separate explicit approval.
 **Baseline:** Approved by the project owner on 2026-12-15.
 **Repository verification update:** Eight project repositories verified on 2026-12-15 across the `JJTGG` account and the separate `TGG-HUB-Ecosystem` organisation.
 **Cost policy:** Free/open-source assets and free-tier services only unless separately approved.
-**Implementation status:** Not started. Workstream 0 is the next execution step.
+**Implementation status:** Workstream 0 is in progress. Initial remote source audit and eight-repository verification are recorded. Full route-directory/reference scan, local branch/build validation and final safe replacement boundary remain outstanding. No application code has been changed.
