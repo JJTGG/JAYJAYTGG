@@ -356,7 +356,9 @@ const RETRIEVAL_STOP_WORDS = new Set([
   "a", "an", "the", "is", "are", "was", "were", "what", "which", "who",
   "where", "when", "why", "how", "show", "tell", "me", "about", "project",
   "projects", "of", "for", "in", "on", "with", "using", "does", "do", "did",
-  "can", "you", "i", "and", "or", "to", "this", "that", "it"
+  "can", "you", "i", "and", "or", "to", "this", "that", "it",
+  "have", "has", "had", "built", "build", "made", "make", "created",
+  "create", "work", "portfolio", "overview", "list", "all", "my", "your"
 ]);
 
 const normalizeSearchText = (value: string): string =>
@@ -397,7 +399,17 @@ export function retrievePublicKnowledge(
 
   const normalizedQuery = normalizeSearchText(query);
   const queryTokens = getSearchTokens(query);
-  if (!normalizedQuery || queryTokens.length === 0) return [];
+  if (!normalizedQuery) return [];
+
+  if (queryTokens.length === 0) {
+    return records
+      .filter((record) => record && ["public", "limited"].includes(record.disclosure?.level))
+      .slice(0, maxRecords)
+      .map((record) => ({
+        ...record,
+        facts: Object.fromEntries(Object.entries(record.facts).slice(0, maxFactsPerRecord))
+      }));
+  }
 
   const ranked = records.flatMap((record) => {
     if (!record || !["public", "limited"].includes(record.disclosure?.level)) return [];
