@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Consolidated Owner Review Package
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Status:** Owner-approved in full on 2026-12-15. Factual verification and freshness checks remain mandatory before visitor-facing use.  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -8,6 +8,8 @@
 **Companion documents:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md)
 
 ## 1. What this review decides
+
+**Owner correction (2026-12-15):** AI Arena is publicly accessible and currently in beta. This supersedes the earlier unavailable-status assumption in the verification documents. The Public + Beta classification is retained; detailed feature claims remain subject to source and runtime verification.
 
 **Post-approval progress:** The first factual source-reconciliation pass is documented in the [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md). The field-level retrieval architecture is documented in the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md). These documents do not alter or reopen the approved policy; they record evidence gaps and define controls for the next implementation phase.
 
