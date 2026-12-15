@@ -221,6 +221,10 @@ export function validateKnowledgeRecord(input: unknown): string[] {
       if (rawSource.lineEnd !== undefined && (!Number.isInteger(rawSource.lineEnd) || Number(rawSource.lineEnd) < 1)) {
         errors.push("source lineEnd must be a positive integer");
       }
+      if (rawSource.lineStart !== undefined && rawSource.lineEnd !== undefined &&
+          Number(rawSource.lineEnd) < Number(rawSource.lineStart)) {
+        errors.push("source lineEnd must not precede lineStart");
+      }
     }
     if (isObject(input.facts)) {
       for (const [field, fact] of Object.entries(input.facts)) {
@@ -287,7 +291,6 @@ export function compilePublicCorpus(
       globalSourceIds.add(source.sourceId);
     }
     if (record.disclosure.level === "internal" || record.disclosure.level === "hold") continue;
-    if (output.length >= maxRecords) throw new Error("Public corpus exceeds maxRecords");
 
     const facts: Record<string, KnowledgeFact> = {};
     for (const field of record.disclosure.allowedFields) {
@@ -303,13 +306,15 @@ export function compilePublicCorpus(
         record.sources.some((source) => source.sourceId === sourceId && source.kind !== "owner-confirmation")
       );
       if (publicSourceIds.length === 0) continue;
-      facts[field] = { ...fact, sourceIds: publicSourceIds };
+      const { ownerConfirmedAt: _privateConfirmationDate, ...publicFact } = fact;
+      facts[field] = { ...publicFact, sourceIds: publicSourceIds };
       if (Object.keys(facts).length > maxFactsPerRecord) {
         throw new Error("Record " + record.recordId + " exceeds maxFactsPerRecord");
       }
     }
 
     if (Object.keys(facts).length === 0) continue;
+    if (output.length >= maxRecords) throw new Error("Public corpus exceeds maxRecords");
     const sourceIds = new Set(Object.values(facts).flatMap((fact) => fact.sourceIds));
     output.push({
       schemaVersion: 1,
