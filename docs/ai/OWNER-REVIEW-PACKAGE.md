@@ -1,11 +1,11 @@
 # JAYJAYTGG AI — Consolidated Owner Review Package
 
-**Version:** 1.4  
+**Version:** 1.5  
 **Status:** Owner-approved in full on 2026-12-15. Factual verification and freshness checks remain mandatory before visitor-facing use.  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
-**Companion documents:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md)
+**Companion documents:** [Project Registry Draft](./PROJECT-REGISTRY-DRAFT.md) · [Knowledge Corpus Audit](./KNOWLEDGE-CORPUS-AUDIT.md) · [AI Integration Master Specification](./AI-INTEGRATION-MASTER-SPECIFICATION.md) · [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) · [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) · [Public Knowledge Records Draft](./PUBLIC-KNOWLEDGE-RECORDS-DRAFT.md)
 
 ## 1. What this review decides
 
