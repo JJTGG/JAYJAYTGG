@@ -1,14 +1,14 @@
 # JAYJAYTGG AI Project Registry — Discovery Draft
 
-**Version:** 0.8  
-**Status:** Consolidated project classifications and disclosure boundaries owner-approved on 2026-12-15; factual verification and freshness checks remain pending before visitor-facing use  
+**Version:** 0.9  
+**Status:** Consolidated project classifications and disclosure boundaries owner-approved; source conflicts recorded in factual verification register; field-level knowledge manifest design prepared  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`
 
 ## 1. Purpose and governing policy
 
-This document is the discovery-stage inventory for the Portfolio Intelligence knowledge architecture. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) gathers the remaining project, disclosure and profile decisions for one review.
+This document is the discovery-stage inventory for the Portfolio Intelligence knowledge architecture. The [Consolidated Owner Review Package](./OWNER-REVIEW-PACKAGE.md) records full owner approval. The [Factual Verification Register](./FACTUAL-VERIFICATION-REGISTER.md) tracks source conflicts and evidence gates; the [Knowledge Manifest Design](./KNOWLEDGE-MANIFEST-DESIGN.md) defines field-level retrieval controls.
 
 The owner approved complete project coverage: every project must have a registry record, regardless of whether it is featured, paused, unavailable, experimental, in development, private or internal.
 
