@@ -1,8 +1,8 @@
 # JAYJAYTGG — AI Integration Master Specification
 
 **Document:** AI Integration Master Specification  
-**Version:** 1.12  
-**Status:** Architecture and consolidated project/disclosure review owner-approved; factual verification register 3.7, candidate public records 1.9, project registry 2.4, corpus audit 3.2 and manifest design 1.2 reconciled; Testing Ground restricted-preview intent reconfirmed with enforcement remediation outstanding; BuildTrace Phase 0 workspace CI and simulator smoke checks verified; direct runtime checks, Testing Ground enforcement, Gemini account eligibility and implementation authorization remain pending
+**Version:** 1.13  
+**Status:** Architecture and consolidated project/disclosure review owner-approved; factual verification register 3.7, candidate public records 1.9, project registry 2.5, corpus audit 3.2 and manifest design 1.2 reconciled; Testing Ground restricted-preview intent reconfirmed with enforcement remediation outstanding; BuildTrace Phase 0 workspace CI and simulator smoke checks verified; direct runtime checks, Testing Ground enforcement, Gemini account eligibility and implementation authorization remain pending
 **Product direction:** Approved  
 **Primary AI provider:** Google Gemini  
 **Repository:** `JJTGG/JAYJAYTGG`  
