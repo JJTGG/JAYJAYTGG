@@ -132,10 +132,15 @@ export function validateKnowledgeRecord(input: unknown): string[] {
   if (!isNonEmptyString(input.slug)) errors.push("slug is required");
   if (!isNonEmptyString(input.name)) errors.push("name is required");
   if (!isDate(input.recordReviewedAt)) errors.push("recordReviewedAt must be YYYY-MM-DD");
-  for (const key of ["aliases", "categories", "tags"]) {
+  if (containsDirectContactData(input.name) || containsDirectContactData(input.slug)) {
+    errors.push("record identity contains direct-contact data");
+  }
+  for (const key of ["aliases", "categories", "tags", "limitations", "prohibitedClaims"]) {
     const value = input[key];
     if (value !== undefined && (!Array.isArray(value) || !value.every(isNonEmptyString))) {
       errors.push(key + " must be an array of non-empty strings");
+    } else if (Array.isArray(value) && value.some(containsDirectContactData)) {
+      errors.push(key + " contains direct-contact data");
     }
   }
 
