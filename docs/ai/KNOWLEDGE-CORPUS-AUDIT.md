@@ -1,7 +1,7 @@
 # JAYJAYTGG AI Knowledge Corpus Audit
 
 **Document:** AI Knowledge Corpus Audit  
-**Version:** 2.7  
+**Version:** 2.8  
 **Status:** Owner approval complete; source reconciliation now includes ALVORA, BLACKBOX and Agoré CI evidence plus EcoTrack.js, CV Studio and Trading Signal Dropper checks; ALVORA stage corrected to early prototype; Testing Ground restricted-preview enforcement gap logged; candidate public records and manifest design prepared; direct HTTP/runtime verification and access-control remediation remain outstanding
 **Repository:** `JJTGG/JAYJAYTGG`  
 **Branch:** `JJTGG-patch-1`  
@@ -97,8 +97,8 @@ The Project Registry Draft records a branch-aware review of previously unresolve
 - **Hello World** (`JJTGG/Hello-World`) is an educational learning resource and practice-repository template, not a commercial product.
 - **Trading Signal Dropper** (`JJTGG/trading-signal-dropper`) has a substantive TypeScript implementation and test directories on `main`, despite a title-only README. No CI workflow/run or independent test execution was found. Trading performance, profitability, predictive accuracy, live operation and reliability are not established; keep public disclosure to its approved limited identity and high-level purpose.
 - **Vortyx-T-0** is a decision-runtime prototype candidate: its `main` branch contains an event-submission/control-room interface, state retrieval and runtime decisions represented as `SPEAK`, `WAIT` and `SILENCE`. Its README is title-only, so the broader architecture and actual decision logic still require review.
-- **ALVORA** has a minimal `main` branch and branch-aware evidence of an early prototype beyond the previous planning-only stage. Its prototype-branch CI passed on 2026-11-29. Correct the lifecycle to early prototype; no public deployment or production readiness was established. Keep public disclosure limited to identity, high-level purpose, early-stage lifecycle and availability. Architecture and implementation details remain internal.
-- **BLACKBOX** has a meaningful Python incident-response foundation on `feature/blackbox-foundation`. The owner approved `limited` public disclosure of its high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal.
+- **ALVORA** has branch-aware evidence of an early prototype beyond the previous planning-only stage. Its prototype-branch CI passed on 2026-11-29. Correct the lifecycle to early prototype; no public deployment or production readiness was established. Keep public disclosure limited to identity, high-level purpose, early-stage lifecycle and availability. Architecture and implementation details remain internal.
+- **BLACKBOX** has a substantive experimental implementation outside the default branch. The owner approved `limited` public disclosure of its high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal.
 - **Havenwell Pharmacy Demo** is a substantive fictional community-pharmacy website concept. Its README explicitly rules out a real pharmacy, medicine ordering, prescription handling, patient accounts and clinical services; any public summary must preserve those limitations.
 - **freshclone** has no README or substantive project evidence in the inspected repository; retain it in repository discovery notes without inventing a project record.
 
