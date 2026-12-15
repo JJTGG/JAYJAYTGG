@@ -25,6 +25,10 @@ export function containsSensitiveContactData(value: string): boolean {
   return EMAIL_PATTERN.test(value) || PHONE_PATTERN.test(value);
 }
 
+export function isContactRequest(value: string): boolean {
+  return /\b(contact|email|phone|telephone|whatsapp|reach|hire|collaborat|written enquiry|message)\b/i.test(value);
+}
+
 export function buildGroundedInput(
   message: string,
   records: PublicKnowledgeRecord[]
