@@ -8,7 +8,7 @@ const ts = require("typescript");
 const sourcePath = path.resolve(__dirname, "../../lib/ai/knowledge.ts");
 const source = fs.readFileSync(sourcePath, "utf8");
 const compiled = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
+  compilerOptions: { module: 1, target: 9 }
 }).outputText;
 const loaded = new Module(sourcePath, module);
 loaded.filename = sourcePath;
