@@ -1,6 +1,6 @@
 # JAYJAYTGG AI — Consolidated Owner Review Package
 
-**Version:** 1.5  
+**Version:** 1.6  
 **Status:** Owner-approved in full on 2026-12-15. Factual verification and freshness checks remain mandatory before visitor-facing use.  
 **Date:** 2026-12-15  
 **Repository:** `JJTGG/JAYJAYTGG`  
@@ -31,6 +31,17 @@ The goal is one review, not a sequence of project-by-project approvals.
 | BLACKBOX | Limited disclosure approved: high-level purpose (incident-response and engineering-operations platform), prototype classification, experimental-development stage and not-production-ready status. Internal architecture, agent implementation, authorization design, execution mechanisms and operational details remain internal. |
 | Explicit exclusions | Super Coin Viewer, Prospect Scout and FunWorld excluded. Other repositories without meaningful activity/development in the two-year window ending 2026-12-15 may also be excluded after branch-aware review. |
 | Fhave portfolio boundary | No description of the user's contributions to Fhave's portfolio may be included in visitor-facing knowledge. The corresponding reference was removed from the public planning documents. |
+
+### Post-approval factual corrections (2026-12-15)
+
+These notes preserve the original approval record above. They correct factual lifecycle/access enforcement findings discovered during subsequent source and deployment verification; they do not widen disclosure permissions or reopen the approved policy.
+
+| Project | Factual correction | Disclosure effect |
+|---|---|---|
+| ALVORA | Branch-aware verification found an early prototype beyond the previously documented planning/architecture-only stage. No public deployment or production readiness has been verified. | The approved limited boundary is unchanged: identity, high-level purpose, early-stage lifecycle and availability only. Detailed architecture and implementation remain internal. |
+| Testing Ground | The owner reconfirmed that the intended access policy is **restricted preview**. Available deployment/application evidence does not establish that the policy is enforced; remediation and direct access tests remain outstanding. | The restricted-preview policy is settled. Do not describe the deployment as protected or share preview links until enforcement has been verified. No access-control configuration details are published here. |
+| LUDIVON | The current main-branch content inventory contains 15 article records, all draft; the author record is also draft. No published article was verified. | Keep visitor-facing disclosure to project identity and intended editorial scope. Do not claim published articles, active publication or audience. |
+| Perpetual | The 20 most recent scheduled Pulse runs on main, spanning 2026-12-05 to 2026-12-15, completed successfully. | Experimental classification remains unchanged. Do not infer uninterrupted uptime, production reliability or guaranteed autonomous repair. |
 
 ## 2. Proposed decision vocabulary
 
