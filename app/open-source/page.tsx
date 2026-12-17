@@ -203,7 +203,7 @@ export default function OpenSourcePage() {
                 <div className="mt-3 flex flex-col gap-3 border-t border-[var(--line)] pt-5">
                   <Link
                     href={`/open-source/${contribution.slug}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[color:var(--on-accent)] transition-colors hover:bg-[var(--accent-strong)]"
                   >
                     Read contribution record
                     <span aria-hidden="true">↗</span>
@@ -212,7 +212,7 @@ export default function OpenSourcePage() {
                     href={contribution.pullRequestUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[color:var(--on-accent)] transition-colors hover:bg-[var(--accent-strong)]"
                   >
                     View merged pull request
                     <span aria-hidden="true">↗</span>

@@ -6,11 +6,11 @@ on:
     branches:
       - JJTGG-patch-1
     paths:
-      - "app/api/intelligence/**"
-      - "app/assistant/**"
-      - "components/VisitorAssistant.tsx"
-      - "lib/ai/**"
-      - "tests/ai/**"
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "tests/**"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
@@ -22,11 +22,11 @@ on:
     branches:
       - JJTGG-patch-1
     paths:
-      - "app/api/intelligence/**"
-      - "app/assistant/**"
-      - "components/VisitorAssistant.tsx"
-      - "lib/ai/**"
-      - "tests/ai/**"
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "tests/**"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
@@ -64,6 +64,9 @@ jobs:
 
       - name: Test knowledge policy
         run: npm run test:ai-knowledge
+
+      - name: Test publication safeguards
+        run: node --test tests/portfolio/*.test.cjs
 
       - name: Build application
         run: npm run build

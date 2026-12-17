@@ -232,7 +232,7 @@ export const projectRecords: ProjectRecord[] = [
     shortDescription:
       "A developing knowledge and learning system for people who build.",
 
-    category: "Learning & Knowledge",
+    category: "Products & Platforms",
     lifecycle: "In development",
     availability: "Public",
     publicationLevel: "Catalogue",
@@ -288,7 +288,7 @@ export const projectRecords: ProjectRecord[] = [
     shortDescription:
       "An access-restricted environment for controlled technical experiments and testing workflows.",
 
-    category: "Research & Engineering",
+    category: "Systems & Infrastructure",
     lifecycle: "In development",
     availability: "Preview",
     publicationLevel: "Catalogue",
@@ -345,7 +345,7 @@ export const projectRecords: ProjectRecord[] = [
     shortDescription:
       "A fictional storefront experiment exploring product presentation and ecommerce interfaces.",
 
-    category: "Experiments",
+    category: "Experiments & Explorations",
     lifecycle: "Experiment",
     availability: "Public",
     publicationLevel: "Catalogue",
@@ -398,7 +398,7 @@ export const projectRecords: ProjectRecord[] = [
     shortDescription:
       "A browser-based desktop simulation exploring window management and mock utilities.",
 
-    category: "Experiments",
+    category: "Experiments & Explorations",
     lifecycle: "Experiment",
     availability: "Unavailable",
     publicationLevel: "Catalogue",

@@ -451,31 +451,6 @@ const seeds: RecordSeed[] = [
     ]
   },
   {
-    recordId: "project:clutchtopup",
-    entityType: "project",
-    slug: "clutchtopup",
-    name: "ClutchTopUp",
-    disclosure: "limited",
-    source: {
-      sourceId: "src:project:clutchtopup:readme",
-      kind: "repository-file",
-      uri: "https://github.com/JJTGG/clutchtopup/blob/main/README.md",
-      repository: "JJTGG/clutchtopup",
-      path: "README.md",
-      ref: "main",
-      observedAt: REVIEWED_AT
-    },
-    facts: {
-      name: "ClutchTopUp"
-    },
-    limitations: [
-      "The inspected README is title-only; no service, lifecycle or availability claims are exported."
-    ],
-    prohibitedClaims: [
-      "Do not describe ClutchTopUp as an operating service or disclose internal supplier, wallet, payment, pricing or rebuild details."
-    ]
-  },
-  {
     recordId: "project:ludivon",
     entityType: "project",
     slug: "ludivon",
@@ -782,41 +757,6 @@ const seeds: RecordSeed[] = [
     ],
     prohibitedClaims: [
       "Do not claim medicine ordering, prescription handling, patient accounts, clinical services or medical advice."
-    ]
-  },
-  {
-    recordId: "project:cv-studio",
-    entityType: "project",
-    slug: "cv-studio",
-    name: "CV Studio",
-    disclosure: "public",
-    categories: ["CV creation", "browser-based document workspace"],
-    tags: ["CV", "resume", "templates", "local-first", "JSON export", "PDF"],
-    source: {
-      sourceId: "src:project:cv-studio:readme",
-      kind: "repository-file",
-      uri: "https://github.com/JJTGG/cv-generator/blob/main/README.md",
-      repository: "JJTGG/cv-generator",
-      path: "README.md",
-      ref: "main",
-      observedAt: REVIEWED_AT
-    },
-    facts: {
-      purpose: "A browser-based CV workspace for creating, organizing and exporting professional CVs.",
-      verifiedCapabilities: [
-        "Create and edit CV documents in a browser workspace.",
-        "Start from templates and manage multiple local CV documents.",
-        "Import and export JSON backups.",
-        "Print or save a PDF through the browser."
-      ],
-      repositoryUrl: "https://github.com/JJTGG/cv-generator"
-    },
-    limitations: [
-      "CVs remain in the browser unless exported; the README does not describe account-based or server-side CV storage.",
-      "Usability, accessibility and print-output quality have not been independently evaluated here."
-    ],
-    prohibitedClaims: [
-      "Do not claim accounts, server-side CV storage, remote CV APIs or guaranteed PDF/print quality."
     ]
   },
   {

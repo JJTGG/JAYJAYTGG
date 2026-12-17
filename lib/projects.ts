@@ -1,7 +1,7 @@
+import type { PublicProject as ProjectRecord } from "./portfolio/public";
 import { publicProjectRecords } from "./portfolio";
 import type {
-  ProjectCategory,
-  ProjectRecord
+  ProjectCategory
 } from "./portfolio/types";
 
 export type PortfolioSection =
@@ -28,11 +28,10 @@ function getLegacyCategory(
   category: ProjectCategory
 ): Project["category"] {
   switch (category) {
-    case "Experiments":
+    case "Experiments & Explorations":
       return "experiment";
 
-    case "Learning & Knowledge":
-    case "Research & Engineering":
+    case "Systems & Infrastructure":
       return "system";
 
     case "Products & Platforms":
@@ -48,7 +47,7 @@ function getPortfolioSection(
     return "featured";
   }
 
-  if (project.category === "Experiments") {
+  if (project.category === "Experiments & Explorations") {
     return "experiments";
   }
 

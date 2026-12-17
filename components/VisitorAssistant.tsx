@@ -253,7 +253,7 @@ export default function VisitorAssistant() {
               question.trim().length === 0 ||
               (!acceptedDisclosure && !isContactRequest(question))
             }
-            className="min-h-11 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-11 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? "Thinking…" : "Send question"}
           </button>

@@ -24,9 +24,8 @@ export type PublicationLevel =
 export type ProjectCategory =
   | "Products & Platforms"
   | "Tools & Utilities"
-  | "Learning & Knowledge"
-  | "Research & Engineering"
-  | "Experiments";
+  | "Systems & Infrastructure"
+  | "Experiments & Explorations";
 
 export type EvidenceKind =
   | "live-product"

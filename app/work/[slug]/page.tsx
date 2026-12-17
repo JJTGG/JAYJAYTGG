@@ -160,7 +160,7 @@ export default async function ProjectDetailPage({
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-strong)]"
+                      className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]"
                     >
                       Open live project
                       <span className="motion-arrow" aria-hidden="true">
@@ -186,9 +186,7 @@ export default async function ProjectDetailPage({
 
                 {!project.live && (
                   <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)]">
-                    No live deployment is listed for this project. Check the
-                    available showcase and source repository to explore the
-                    work.
+                    {"I’m sharing the project record without a direct launch link."}
                   </p>
                 )}
               </div>
@@ -252,7 +250,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      {/* Live website or interactive demonstration */}
+      {project.live && (
       <section aria-labelledby="showcase-heading">
         <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-16 sm:py-20 lg:py-24">
           <ScrollReveal>
@@ -282,6 +280,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+      )}
       {/* Navigate the wider body of work */}
       <section className="border-t border-[var(--line)]">
         <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-10 sm:py-12">

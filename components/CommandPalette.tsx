@@ -566,7 +566,7 @@ export default function CommandPalette() {
 
                 <button
                   type="submit"
-                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] transition-opacity hover:opacity-90"
                 >
                   Run command
                   <span aria-hidden="true">↗</span>

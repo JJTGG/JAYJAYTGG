@@ -1,13 +1,5 @@
 import type { PartnerRelationshipRecord } from "./types";
 
-type PublicPartnerRecord = PartnerRelationshipRecord & {
-  /**
-   * Public affiliate or referral tracking destination.
-   * When present, this should be the primary destination used by the Partners page.
-   */
-  referralUrl?: string;
-};
-
 export const partners = [
   {
     slug: "exness",
@@ -19,10 +11,9 @@ export const partners = [
       "An established partner relationship with a multi-asset brokerage.",
 
     websiteUrl: "https://www.exness.com/",
-    referralUrl: "https://one.toexness.com/a/stunu39f4h",
 
     disclosure:
-      "This listing discloses a partner relationship. The link may provide a commercial benefit to the publisher. This is not financial advice or a recommendation to trade."
+      "This listing discloses a partner relationship. I may receive benefits through the programme. This is not financial advice or a recommendation to trade."
   },
   {
     slug: "tradingview",
@@ -34,10 +25,9 @@ export const partners = [
       "An established relationship under the TradingView Partner Program. TradingView provides charting and market-community tools for traders and investors.",
 
     websiteUrl: "https://www.tradingview.com/",
-    referralUrl: "https://www.tradingview.com/?aff_id=155955",
 
     disclosure:
-      "This listing discloses a programme relationship. The link may provide a commercial benefit to the publisher. It does not guarantee any market outcome."
+      "This listing discloses a programme relationship. I may receive benefits through the programme. It does not guarantee any market outcome."
   },
   {
     slug: "lbank",
@@ -63,10 +53,9 @@ export const partners = [
       "An established affiliate relationship with a web hosting provider.",
 
     websiteUrl: "https://chemicloud.com/",
-    referralUrl: "https://chemicloud.com/#65035d108ab2e",
 
     disclosure:
-      "This listing discloses an affiliate relationship. Purchases through the affiliate link may generate a commission for the publisher. Hosting plans, prices, availability, and terms should be checked directly with the provider."
+      "This listing discloses an affiliate relationship. I may earn a commission on qualifying affiliate purchases. Hosting plans, prices, availability, and terms should be checked directly with the provider."
   },
   {
     slug: "domainking",
@@ -78,10 +67,9 @@ export const partners = [
       "An established affiliate relationship.",
 
     websiteUrl: "https://www.domainking.ng/",
-    referralUrl: "https://www.domainking.ng/web-hosting/?aff=5613",
 
     disclosure:
-      "This listing discloses an affiliate relationship. Eligible purchases through the affiliate link may generate a commission for the publisher."
+      "This listing discloses an affiliate relationship. I may earn a commission on qualifying affiliate purchases."
   },
   {
     slug: "monetag",
@@ -93,7 +81,6 @@ export const partners = [
       "An established referral-programme relationship with a publisher monetisation and advertising platform.",
 
     websiteUrl: "https://monetag.com/",
-    referralUrl: "https://monetag.com/?ref_id=nXwq",
 
     disclosure:
       "This is a referral-programme relationship, not an affiliate designation. Eligible referrals may generate a referral benefit for the publisher. It is separate from any publisher monetisation activity or earnings."
@@ -108,9 +95,8 @@ export const partners = [
       "An established referral-programme relationship.",
 
     websiteUrl: "https://sl8.online/",
-    referralUrl: "https://sl8.online/invite/MYNIcz",
 
     disclosure:
       "This is a referral-programme relationship. Eligible referrals may generate a referral benefit for the publisher. It does not imply ambassador status or promise a specific visitor reward."
   }
-] satisfies PublicPartnerRecord[];
+] satisfies PartnerRelationshipRecord[];

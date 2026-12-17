@@ -7,6 +7,7 @@ const baseUrl = "https://jayjaytgg.vercel.app";
 const staticRoutes = [
   "",
   "/work",
+  "/world",
   "/activity",
   "/open-source",
   "/collaborations",

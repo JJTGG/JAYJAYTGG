@@ -36,6 +36,7 @@ export default function ProjectPreview({
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [reloadKey, setReloadKey] = useState(0);
 
+  const [requestedUrl, setRequestedUrl] = useState<string>();
   const previewUrl = normalizeHttpsUrl(liveUrl);
   const repositoryUrl = normalizeHttpsUrl(sourceUrl);
 
@@ -87,13 +88,13 @@ export default function ProjectPreview({
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm">
-              <button
+              {requestedUrl === previewUrl && <button
                 type="button"
                 onClick={() => setReloadKey((key) => key + 1)}
                 className="font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
               >
                 Reload preview
-              </button>
+              </button>}
 
               <a
                 href={previewUrl}
@@ -111,13 +112,14 @@ export default function ProjectPreview({
       <div className="overflow-x-auto bg-[var(--surface)] p-3 sm:p-5">
         {previewUrl ? (
           <div
-            className="mx-auto overflow-hidden rounded-lg border border-[var(--line)] bg-white shadow-sm"
+            className="mx-auto overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-sm"
             style={{
               width: previewWidth,
               maxWidth: viewport === "desktop" ? "100%" : "none"
             }}
           >
-            <iframe
+            {requestedUrl === previewUrl ? (
+              <iframe
               key={`${previewUrl}-${reloadKey}`}
               title={`${projectName} live website`}
               src={previewUrl}
@@ -126,6 +128,12 @@ export default function ProjectPreview({
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               className="block h-[560px] w-full border-0 sm:h-[680px]"
             />
+            ) : (
+              <button type="button" onClick={() => setRequestedUrl(previewUrl)}
+                className="min-h-12 px-5 underline text-[var(--accent)]">
+                Load preview from {new URL(previewUrl).hostname}
+              </button>
+            )}
           </div>
         ) : (
           <div className="flex min-h-64 flex-col items-center justify-center gap-3 px-5 text-center">

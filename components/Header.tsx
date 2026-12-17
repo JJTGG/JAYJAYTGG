@@ -1,212 +1,79 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-type Theme = "light" | "dark" | "system";
-
-const THEME_STORAGE_KEY = "jayjaytgg-theme";
-const THEME_CHANGE_EVENT = "jayjaytgg:theme-change";
+import { useEffect, useRef, useState } from "react";
 
 const navigation = [
-  { label: "Work", href: "/work" },
-  { label: "Activity", href: "/activity" },
-  { label: "Open Source", href: "/open-source" },
-  { label: "Collaborations", href: "/collaborations" },
-  { label: "About", href: "/about" },
-  { label: "TGG HUB", href: "/tgg-hub" },
-  { label: "Contact", href: "/contact" }
-];
-
-function isActiveRoute(pathname: string, href: string) {
-  if (pathname === href) return true;
-
-  return href !== "/" && pathname.startsWith(href + "/");
-}
-
-function readCurrentTheme(): Theme {
-  const current = document.documentElement.dataset.theme;
-
-  if (current === "light" || current === "dark") {
-    return current;
-  }
-
-  return "system";
-}
+  ["/", "Home"], ["/work", "Work"], ["/open-source", "Open Source"],
+  ["/collaborations", "Collaborations"], ["/about", "About"], ["/contact", "Contact"]
+] as const;
+const changeEvent = "jayjaytgg:theme-change";
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("system");
-  const pathname = usePathname();
+  const path = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const [theme, setTheme] = useState<string>();
 
   useEffect(() => {
-    function syncTheme() {
-      setTheme(readCurrentTheme());
-    }
-
-    syncTheme();
-    window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
-
-    return () => {
-      window.removeEventListener(THEME_CHANGE_EVENT, syncTheme);
-    };
+    function sync() { setTheme(document.documentElement.dataset.theme || "system"); }
+    sync();
+    window.addEventListener(changeEvent, sync);
+    return () => window.removeEventListener(changeEvent, sync);
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+    if (menu.current) menu.current.open = false;
+  }, [path]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
-    }
-
-    window.addEventListener("keydown", closeOnEscape);
-
-    return () => {
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [menuOpen]);
-
-  function cycleTheme() {
-    const nextTheme: Theme =
-      theme === "system" ? "light" : theme === "light" ? "dark" : "system";
-
-    document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
-
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-    } catch {
-      // Keep the selected theme for the current page session.
-    }
-
-    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
-  }
+  const links = navigation.map(([href, label]) => {
+    const exact = path === href;
+    const parent = href !== "/" && path.startsWith(href + "/");
+    return (
+      <Link key={href} href={href} aria-current={exact ? "page" : undefined}
+        aria-label={parent ? label + ", current section" : undefined}
+        className={"inline-flex min-h-11 items-center hover:underline " +
+          (exact || parent ? "font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-8" : "")}
+        onClick={event => {
+          if (exact && menu.current?.open && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            menu.current.open = false;
+            menu.current.querySelector("summary")?.focus();
+          }
+        }}>
+        {label}
+      </Link>
+    );
+  });
 
   return (
-    <header className="border-b border-[var(--line)] bg-[var(--background)]">
-      <div className="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-gutter)]">
-        <div className="flex min-h-[76px] items-center justify-between gap-3 sm:gap-4">
-          <Link
-            href="/"
-            className="group flex min-w-0 shrink-0 flex-col leading-tight"
-            aria-label="JAYJAYTGG home"
-          >
-            <span className="text-base font-bold tracking-[-0.04em]">
-              JAYJAYTGG
-            </span>
-            <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] sm:block">
-              Independent builder
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Primary navigation"
-            className="hidden min-w-0 items-center gap-0.5 lg:flex"
-          >
-            {navigation.map((item) => {
-              const active = isActiveRoute(pathname, item.href);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={"whitespace-nowrap rounded-md px-2 py-2 text-sm transition-colors xl:px-2.5 " + (
-                    active
-                      ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
-                      : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={cycleTheme}
-              title={"Current theme: " + theme + ". Activate to change theme."}
-              aria-label={"Theme: " + theme + ". Activate to change theme."}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-3"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                {theme === "light" ? (
-                  <>
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-                  </>
-                ) : theme === "dark" ? (
-                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-                ) : (
-                  <>
-                    <rect x="3" y="4" width="18" height="13" rx="2" />
-                    <path d="M8 21h8m-4-4v4" />
-                  </>
-                )}
-              </svg>
-              <span className="hidden capitalize sm:inline">{theme}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen((current) => !current)}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--line)] px-3 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] lg:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              aria-label={
-                menuOpen
-                  ? "Close primary navigation"
-                  : "Open primary navigation"
-              }
-            >
-              {menuOpen ? "Close" : "Menu"}
-            </button>
-          </div>
-        </div>
-
-        {menuOpen && (
-          <nav
-            id="mobile-navigation"
-            aria-label="Mobile primary navigation"
-            className="border-t border-[var(--line)] py-3 lg:hidden"
-          >
-            {navigation.map((item) => {
-              const active = isActiveRoute(pathname, item.href);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={"flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors " + (
-                    active
-                      ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
-                      : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+    <header className="border-b border-[var(--line)]">
+      <div className="mx-auto flex min-h-18 max-w-[var(--page-width)] flex-wrap items-center justify-between gap-3 px-[var(--page-gutter)] py-3">
+        <Link href="/" aria-label="JAYJAYTGG home" className="border-l-4 border-[var(--accent)] pl-2 font-bold tracking-tight">JAYJAYTGG</Link>
+        <nav aria-label="Primary" className="hidden gap-5 text-sm lg:flex">{links}</nav>
+        {theme && (
+          <select aria-label="Theme" value={theme}
+            className="min-h-11 rounded border border-[var(--muted)] bg-[var(--surface)] px-2 text-sm"
+            onChange={event => {
+              const choice = event.target.value;
+              document.documentElement.dataset.theme = choice;
+              try { localStorage.setItem("jayjaytgg-theme", choice); } catch { /* Session only. */ }
+              window.dispatchEvent(new Event(changeEvent));
+            }}>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
         )}
+        <details ref={menu} className="w-full lg:hidden" onKeyDown={event => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.preventDefault();
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }}>
+          <summary className="min-h-11 cursor-pointer py-2 font-medium">Navigation</summary>
+          <nav aria-label="Mobile primary" className="grid grid-cols-2 gap-x-3">{links}</nav>
+        </details>
       </div>
     </header>
   );

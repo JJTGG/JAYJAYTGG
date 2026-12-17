@@ -33,7 +33,6 @@ const selectedProjects = projects
   .filter((project) => project.portfolioSection === "featured")
   .slice(0, 3);
 
-const leadProject = selectedProjects[0];
 const featuredContribution = contributions[0];
 const featuredCollaboration = collaborations[0];
 
@@ -45,125 +44,25 @@ export default function Home() {
   return (
     <main>
       <section className="border-b border-[var(--line)]">
-        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-12 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] md:items-center md:gap-10 lg:gap-14 lg:py-24">
-          <ScrollReveal>
-            <div className="min-w-0">
-              <p className="mb-7 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                Independent builder
-              </p>
-
-              <h1 className="max-w-3xl text-[clamp(3.2rem,7.5vw,6.8rem)] font-semibold leading-[0.92] tracking-[-0.075em]">
-                I build ideas
-                <span className="block">into things that</span>
-                <span className="block text-[var(--accent)]">
-                  actually exist.
-                </span>
-              </h1>
-
-              <p className="mt-8 max-w-xl text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                Products, tools, experiments, and systems. I build to find out
-                what an idea can become, what makes it work, and what happens
-                when it meets reality.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/work"
-                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-strong)]"
-                >
-                  Explore the work
-                  <span className="motion-arrow" aria-hidden="true">
-                    ↘
-                  </span>
-                </Link>
-
-                <Link
-                  href="/about"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-[var(--line)] px-4 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  About my approach
-                  <span className="motion-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              </div>
+        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-5 px-[var(--page-gutter)] py-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-10 md:py-12">
+          <div className="min-w-0">
+            <p className="mb-5 font-mono text-sm text-[var(--muted)]">Independent software development</p>
+            <h1 className="text-[clamp(2.5rem,6vw,5.5rem)] font-bold tracking-tight">
+              I build software.
+              <span className="block text-[var(--accent)]">I explore ideas.</span>
+            </h1>
+            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
+              I’m JAYJAYTGG. My work spans products, technical systems, developer tools and experiments.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/work" className="inline-flex min-h-12 items-center rounded bg-[var(--accent)] px-5 font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]">Explore my work</Link>
+              <Link href="/open-source" className="inline-flex min-h-12 items-center font-medium text-[var(--accent)] hover:underline">Open source</Link>
             </div>
-          </ScrollReveal>
-
-          {leadProject && (
-            <ScrollReveal delayMs={100}>
-              <aside
-                aria-label={leadProject.name + " live project preview"}
-                className="min-w-0 border-y border-[var(--line)] bg-[var(--surface)]"
-              >
-                <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] px-4 py-4 sm:px-5">
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Featured interface
-                    </p>
-                    <p className="mt-1 truncate text-sm font-semibold">
-                      {leadProject.name}
-                    </p>
-                  </div>
-
-                  <span className="shrink-0 font-mono text-xs text-[var(--accent)]">
-                    01 / 03
-                  </span>
-                </div>
-
-                {leadProject.live ? (
-                  <div className="relative overflow-hidden bg-white">
-                    <iframe
-                      title={leadProject.name + " live website"}
-                      src={leadProject.live}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                      className="block h-[360px] w-full border-0 sm:h-[430px] md:h-[440px] lg:h-[500px]"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex min-h-[360px] items-center justify-center px-6 py-10 text-center">
-                    <p className="max-w-sm text-sm leading-7 text-[var(--muted)]">
-                      A live interface is not currently available for this
-                      project.
-                    </p>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] px-4 py-4 sm:px-5">
-                  <span className="text-xs text-[var(--muted)]">
-                    {leadProject.status}
-                  </span>
-
-                  <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                    <Link
-                      href={"/work/" + leadProject.slug}
-                      className="font-medium text-[var(--accent)] hover:underline"
-                    >
-                      Project record ↗
-                    </Link>
-
-                    {leadProject.live && (
-                      <a
-                        href={leadProject.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[var(--muted)] hover:text-[var(--foreground)]"
-                      >
-                        Open live site ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <p className="px-4 pb-4 text-xs leading-5 text-[var(--muted)] sm:px-5">
-                  Some sites prevent embedded previews. Use the live-site link
-                  above when the interface does not load here.
-                </p>
-              </aside>
-            </ScrollReveal>
-          )}
+          </div>
+          <div className="home-landmark" aria-hidden="true" />
+        </div>
+        <div className="mx-auto max-w-[var(--page-width)] px-[var(--page-gutter)] pb-5 text-sm">
+          <Link className="text-[var(--accent)] underline" href="/world">My world is still taking shape.</Link>
         </div>
       </section>
 

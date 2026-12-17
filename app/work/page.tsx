@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ScrollReveal from "../components/ScrollReveal";
 import { publicProjectRecords } from "../../lib/portfolio";
-import type { ProjectRecord } from "../../lib/portfolio/types";
+import type { PublicProject as ProjectRecord } from "../../lib/portfolio/public";
 
 const pageTitle = "Work";
 const pageDescription =
@@ -33,36 +33,14 @@ type WorkGroup = {
   records: ProjectRecord[];
 };
 
-const groups: WorkGroup[] = [
-  {
-    title: "Products & Platforms",
-    description:
-      "User-facing products and platforms built to address practical needs.",
-    records: publicProjectRecords.filter(
-      (project) => project.category === "Products & Platforms"
-    )
-  },
-  {
-    title: "Systems & Tools",
-    description:
-      "Technical systems, utilities, learning tools, and engineering work.",
-    records: publicProjectRecords.filter((project) =>
-      [
-        "Tools & Utilities",
-        "Learning & Knowledge",
-        "Research & Engineering"
-      ].includes(project.category)
-    )
-  },
-  {
-    title: "Explorations",
-    description:
-      "Experiments, prototypes, and unfinished work presented with their current limitations.",
-    records: publicProjectRecords.filter(
-      (project) => project.category === "Experiments"
-    )
-  }
-].filter((group) => group.records.length > 0);
+const groups: WorkGroup[] = ([
+  ["Products & Platforms", "Products I build for people to communicate, create and learn."],
+  ["Systems & Infrastructure", "How I test infrastructure and engineering ideas."],
+  ["Tools & Utilities", "Tools I use to support practical decisions."],
+  ["Experiments & Explorations", "Prototypes and ideas I am exploring."]
+] as const).map(([title, description]) => ({
+  title, description, records: publicProjectRecords.filter(project => project.category === title)
+})).filter(group => group.records.length > 0);
 
 function ProjectEntry({
   project,

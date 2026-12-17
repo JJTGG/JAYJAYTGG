@@ -114,11 +114,9 @@ const projectAliases: Record<string, string[]> = {
   agore: ["agore"],
   "ai-arena": ["ai arena", "ai-arena"],
   "trading-tools": ["trading tools", "trading-tools"],
-  clutchtopup: ["clutch top up", "clutch top-up", "clutchtopup"],
   meayu: ["meayu"],
   craftmish: ["craftmish"],
   "testing-ground": ["testing ground", "testing-ground"],
-  "cv-generator": ["cv generator", "cv-generator"],
   auren: ["auren"],
   "fake-os": ["fake os", "fake-os"]
 };

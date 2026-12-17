@@ -43,9 +43,9 @@ const {
 fs.rmSync(outputDirectory, { recursive: true, force: true });
 
 test("compiles the curated public corpus with unique record and source IDs", () => {
-  assert.equal(publicKnowledgeRecords.length, 30);
-  assert.equal(publicKnowledgeCorpus.length, 30);
-  assert.equal(new Set(publicKnowledgeRecords.map((record) => record.recordId)).size, 30);
+  assert.equal(publicKnowledgeRecords.length, 28);
+  assert.equal(publicKnowledgeCorpus.length, 28);
+  assert.equal(new Set(publicKnowledgeRecords.map((record) => record.recordId)).size, 28);
 
   const sourceIds = publicKnowledgeRecords.flatMap((record) =>
     record.sources.map((source) => source.sourceId)
@@ -98,7 +98,7 @@ test("keeps sensitive or unresolved project claims out of public facts", () => {
   assert.match(byId["project:craftmish"].facts.purpose.value, /learning and knowledge platform/i);
   assert.equal(byId["project:craftmish"].facts.verifiedCapabilities.value.length, 3);
   assert.equal(byId["project:alvora"].facts.purpose, undefined);
-  assert.equal(byId["project:clutchtopup"].facts.purpose, undefined);
+  assert.equal(byId["project:clutchtopup"], undefined);
   assert.equal(byId["project:trading-signal-dropper"].facts.purpose, undefined);
   assert.match(byId["project:buildtrace"].facts.lifecycle.value, /Pre-implementation/);
   assert.match(byId["project:auren"].facts.classification.value, /Fictional/);
@@ -109,7 +109,8 @@ test("preserves explicit limitations for fictional and local-first demonstration
 
   assert.ok(byId["project:alder-grove-schools"].limitations.some((value) => /fictional/i.test(value)));
   assert.ok(byId["project:havenwell-pharmacy-demo"].limitations.some((value) => /not a live pharmacy/i.test(value)));
-  assert.ok(byId["project:cv-studio"].limitations.some((value) => /browser/i.test(value)));
+  assert.equal(byId["project:cv-studio"], undefined);
+  assert.doesNotMatch(JSON.stringify(publicKnowledgeCorpus), /clutchtopup|cv-generator|cv-studio/i);
   assert.ok(byId["project:hello-world"].limitations.some((value) => /localStorage/i.test(value)));
 });
 
@@ -125,7 +126,7 @@ test("supports broad portfolio questions without exposing non-public records", (
 });
 
 test("keeps citations restricted to sources retrieved for the current answer", () => {
-  const retrieved = retrievePublicKnowledge(publicKnowledgeCorpus, "Tell me about CV Studio");
+  const retrieved = retrievePublicKnowledge(publicKnowledgeCorpus, "Tell me about Agoré");
   const allowed = getRetrievedSourceIds(retrieved);
 
   assert.ok(allowed.length > 0);

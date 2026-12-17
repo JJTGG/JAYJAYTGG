@@ -73,7 +73,7 @@ export default function PartnersPage() {
 
           <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {partners.map((partner, index) => {
-              const destination = partner.referralUrl ?? partner.websiteUrl;
+              const destination = partner.websiteUrl;
 
               return (
                 <ScrollReveal key={partner.slug} delayMs={index * 35}>
@@ -116,11 +116,8 @@ export default function PartnersPage() {
           </div>
 
           <p className="mt-7 max-w-3xl text-xs leading-6 text-[var(--muted)]">
-            Some destinations use referral or affiliate tracking and may
-            provide a commission or other benefit to the publisher if a
-            qualifying action occurs. Such benefits are not guaranteed and
-            depend on each programme&apos;s terms. Listings are not investment,
-            trading, hosting, or product recommendations.
+            I may benefit from qualifying referrals or purchases. This directory
+            links directly to each organisation’s website without referral codes.
           </p>
         </div>
       </section>

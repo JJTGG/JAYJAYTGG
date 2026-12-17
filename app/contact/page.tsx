@@ -93,11 +93,16 @@ export default function ContactPage() {
 
               <a
                 href={`mailto:${contactEmail}?subject=${encodeURIComponent("Enquiry from your portfolio")}`}
-                className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
+                className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] transition-colors hover:bg-[var(--accent-strong)]"
               >
                 Send an email
                 <span aria-hidden="true">↗</span>
               </a>
+              <div className="mt-5 flex flex-wrap gap-x-5 text-sm">
+                <a className="inline-flex min-h-11 items-center underline" href="https://wa.me/2348154841438">Message me directly on WhatsApp</a>
+                <a className="inline-flex min-h-11 items-center underline" href="https://github.com/JJTGG">GitHub</a>
+                <a className="inline-flex min-h-11 items-center underline" href="https://t.me/JAYVORTEX_WEB3">Telegram</a>
+              </div>
             </aside>
           </ScrollReveal>
         </div>

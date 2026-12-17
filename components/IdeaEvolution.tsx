@@ -170,7 +170,7 @@ function StageGraphic({ mode }: { mode: StageMode }) {
               <span
                 className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs font-medium ${
                   index === 1
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[color:var(--on-accent)]"
                     : "border-[var(--line)] text-[var(--muted)]"
                 }`}
               >
@@ -232,7 +232,7 @@ function StageGraphic({ mode }: { mode: StageMode }) {
     case "product":
       return (
         <div className="flex items-center gap-3 rounded-md border border-[var(--accent)] bg-[var(--surface)] p-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] text-lg font-semibold text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] text-lg font-semibold text-[color:var(--on-accent)]">
             ✓
           </span>
           <div>
