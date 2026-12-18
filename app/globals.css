@@ -1,94 +1,179 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-code);
+}
+
+/* --------------------------------------------------
+   DESIGN TOKENS — LIGHT THEME
+   -------------------------------------------------- */
+
 :root {
   color-scheme: light;
 
-  /* Core palette — light theme */
-  --background: #F5F4EF;
+  /* Core surfaces */
+  --background: #F4F7FC;
   --surface: #FFFFFF;
-  --foreground: #171918;
-  --muted: #555A61;
-  --line: #D9D8D1;
+  --surface-subtle: #EAF0F7;
+
+  /* Text */
+  --foreground: #152235;
+  --muted: #52647A;
+
+  /* Borders */
+  --line: #CBD5E1;
 
   /* Brand accent */
-  --accent: #1746D1;
-  --accent-strong: #1038AB;
-  --focus-ring: #1746D1;
+  --on-accent: #FFFFFF;
+  --accent: #245FCE;
+  --accent-strong: #1D4788;
+  --accent-soft: #E7EDF6;
 
-  /* Selection */
-  --selection-background: #DDE6FF;
-  --selection-foreground: #171918;
+  /* Accessibility */
+  --focus-ring: #245FCE;
+  --selection-background: #DCE6F5;
+  --selection-foreground: #152235;
 
   /* Typography */
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono",
-    monospace;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Layout foundations */
+  --font-heading: var(--font-space-grotesk), ui-sans-serif,
+    system-ui, sans-serif;
+
+  --font-code: var(--font-ibm-plex-mono), "SFMono-Regular",
+    Consolas, "Liberation Mono", monospace;
+
+  /* Content and layout */
   --page-width: 1240px;
-  --page-gutter: clamp(1.25rem, 5vw, 3.5rem);
-  --section-space: clamp(4.5rem, 10vw, 8rem);
+  --page-gutter: 20px;
+  --reading-width: 68ch;
+  --section-space: clamp(4rem, 8vw, 7rem);
 
-  /* Motion timing */
-  --motion-fast: 140ms;
+  /* Geometry */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Surface elevation */
+  --shadow-subtle: 0 4px 16px rgb(23 24 21 / 5%);
+
+  /* Motion */
+  --motion-fast: 120ms;
   --motion-normal: 180ms;
-  --motion-medium: 420ms;
-  --motion-slow: 680ms;
+  --motion-slow: 320ms;
 
   /* Motion curves */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Explicit dark theme */
+/* --------------------------------------------------
+   DESIGN TOKENS — DARK THEME
+   -------------------------------------------------- */
+
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #101216;
-  --surface: #171A20;
-  --foreground: #F2F4F7;
-  --muted: #A4A9B4;
-  --line: #2C3039;
+  --background: #0B1220;
+  --surface: #111C2E;
+  --surface-subtle: #18263B;
 
-  --accent: #8DA8FF;
-  --accent-strong: #B2C4FF;
-  --focus-ring: #8DA8FF;
+  --foreground: #F4F7FC;
+  --muted: #B4C0D0;
 
-  --selection-background: #263B73;
-  --selection-foreground: #F2F4F7;
+  --line: #344B66;
+
+  --on-accent: #0B1220;
+  --accent: #4D8DFF;
+  --accent-strong: #8AB4FF;
+  --accent-soft: #293748;
+
+  --focus-ring: #8AB4FF;
+  --selection-background: #2B3E55;
+  --selection-foreground: #F4F7FC;
+
+  --shadow-subtle: 0 4px 20px rgb(0 0 0 / 16%);
 }
 
-/* Follow device preference unless a theme is explicitly chosen */
+/* --------------------------------------------------
+   SYSTEM THEME
+   Applies when no manual light or dark override exists.
+   -------------------------------------------------- */
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
     color-scheme: dark;
 
-    --background: #101216;
-    --surface: #171A20;
-    --foreground: #F2F4F7;
-    --muted: #A4A9B4;
-    --line: #2C3039;
+    --background: #0B1220;
+    --surface: #111C2E;
+    --surface-subtle: #18263B;
 
-    --accent: #8DA8FF;
-    --accent-strong: #B2C4FF;
-    --focus-ring: #8DA8FF;
+    --foreground: #F4F7FC;
+    --muted: #B4C0D0;
 
-    --selection-background: #263B73;
-    --selection-foreground: #F2F4F7;
+    --line: #344B66;
+
+    --on-accent: #0B1220;
+  --accent: #4D8DFF;
+    --accent-strong: #8AB4FF;
+    --accent-soft: #293748;
+
+    --focus-ring: #8AB4FF;
+    --selection-background: #2B3E55;
+    --selection-foreground: #F4F7FC;
+
+    --shadow-subtle: 0 4px 20px rgb(0 0 0 / 16%);
   }
 }
 
-/* Base document */
-* {
+/* --------------------------------------------------
+   RESPONSIVE LAYOUT TOKENS
+   -------------------------------------------------- */
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+/* --------------------------------------------------
+   DOCUMENT FOUNDATION
+   -------------------------------------------------- */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  min-width: 320px;
+  overflow-wrap: anywhere;
+  min-height: 100%;
   background: var(--background);
+  color-scheme: light;
   scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+  }
 }
 
 body {
@@ -96,12 +181,61 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--motion-normal) var(--ease-standard),
+    color var(--motion-normal) var(--ease-standard);
+}
+
+/* --------------------------------------------------
+   TYPOGRAPHY
+   -------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  color: var(--foreground);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+small {
+  font-size: 0.875em;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-code);
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 ::selection {
@@ -109,9 +243,11 @@ body {
   color: var(--selection-foreground);
 }
 
+/* --------------------------------------------------
+   ELEMENT NORMALISATION
+   -------------------------------------------------- */
+
 a {
-  color: inherit;
-  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -127,6 +263,13 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
 img,
 svg,
 video,
@@ -135,43 +278,62 @@ canvas {
   max-width: 100%;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
+img {
+  height: auto;
 }
+
+fieldset {
+  min-width: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* --------------------------------------------------
+   ACCESSIBILITY FOUNDATION
+   -------------------------------------------------- */
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
+::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border-radius: var(--radius-sm);
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 /* --------------------------------------------------
-   MOTION FOUNDATION
-   Reusable behaviors; applied selectively by components.
+   REUSABLE MOTION FOUNDATION
+
+   Motion is deliberately restrained.
+   Components should use it only when it clarifies
+   a state change or improves interaction feedback.
    -------------------------------------------------- */
 
-/* Signature pulse */
-@keyframes signature-pulse {
-  0%,
-  100% {
-    opacity: 0.7;
-    transform: scale(0.92);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-
-.motion-pulse {
-  transform-origin: center;
-  animation: signature-pulse 2.8s ease-in-out infinite;
-}
-
-/* Gentle appearance */
 @keyframes motion-fade-in {
   from {
     opacity: 0;
@@ -186,11 +348,10 @@ h4 {
   animation: motion-fade-in var(--motion-slow) var(--ease-standard) both;
 }
 
-/* Appearance with a small upward settle */
 @keyframes motion-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 8px, 0);
   }
 
   to {
@@ -203,9 +364,9 @@ h4 {
   animation: motion-fade-up var(--motion-slow) var(--ease-out) both;
 }
 
-/* Scroll-reveal transition.
-   Elements stay visible by default, including when JavaScript is unavailable.
-   A component may apply .is-pending after setting up observation. */
+/* Content remains visible unless a component deliberately
+   activates the pending state after preparing an observer. */
+
 .motion-reveal {
   opacity: 1;
   transform: none;
@@ -216,7 +377,7 @@ h4 {
 
 .motion-reveal.is-pending {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 8px, 0);
 }
 
 .motion-reveal.is-visible {
@@ -224,67 +385,56 @@ h4 {
   transform: translate3d(0, 0, 0);
 }
 
-/* Optional stagger for a group of related elements */
+/* Small stagger intervals; avoid long cascading animations. */
+
 .motion-stagger > * {
   animation: motion-fade-up var(--motion-slow) var(--ease-out) both;
 }
 
 .motion-stagger > *:nth-child(1) {
-  animation-delay: 40ms;
+  animation-delay: 25ms;
 }
 
 .motion-stagger > *:nth-child(2) {
-  animation-delay: 100ms;
+  animation-delay: 50ms;
 }
 
 .motion-stagger > *:nth-child(3) {
-  animation-delay: 160ms;
+  animation-delay: 75ms;
 }
 
 .motion-stagger > *:nth-child(4) {
-  animation-delay: 220ms;
+  animation-delay: 100ms;
 }
 
 .motion-stagger > *:nth-child(5) {
-  animation-delay: 280ms;
+  animation-delay: 125ms;
 }
 
 .motion-stagger > *:nth-child(n + 6) {
-  animation-delay: 320ms;
+  animation-delay: 150ms;
 }
 
-/* Kinetic typography primitives */
+/* Compatibility classes retained without kinetic movement. */
+
 .kinetic-word {
   display: inline-block;
 }
 
 .kinetic-letter {
   display: inline-block;
-  transform-origin: 50% 85%;
-  transition:
-    transform var(--motion-medium) var(--ease-out),
-    letter-spacing var(--motion-medium) var(--ease-standard);
+  transform: none;
+  transition: none;
 }
 
-.kinetic-word:hover .kinetic-letter:nth-child(3n + 1) {
-  transform: translateY(-0.07em) rotate(-3deg);
-}
+/* Interactive surfaces */
 
-.kinetic-word:hover .kinetic-letter:nth-child(3n + 2) {
-  transform: translateY(0.035em) rotate(2deg);
-}
-
-.kinetic-word:hover .kinetic-letter:nth-child(3n) {
-  transform: translateY(-0.045em) rotate(1deg);
-}
-
-/* Interactive surfaces: movement, visual feedback and tactile press */
 .motion-lift {
   transition:
-    transform var(--motion-medium) var(--ease-out),
+    transform var(--motion-normal) var(--ease-out),
     border-color var(--motion-normal) var(--ease-standard),
     background-color var(--motion-normal) var(--ease-standard),
-    box-shadow var(--motion-medium) var(--ease-standard);
+    box-shadow var(--motion-normal) var(--ease-standard);
 }
 
 .motion-arrow {
@@ -292,52 +442,36 @@ h4 {
   transition: transform var(--motion-normal) var(--ease-out);
 }
 
-/* Hover movement is limited to devices with a precise pointer */
+/* Hover movement only on devices with a precise pointer. */
+
 @media (hover: hover) and (pointer: fine) {
   .motion-lift:hover {
-    transform: translateY(-3px) scale(1.008);
-    box-shadow: 0 10px 26px
-      color-mix(in srgb, var(--foreground) 8%, transparent);
+    transform: translateY(-2px);
   }
 
   a:hover .motion-arrow,
   button:hover .motion-arrow {
-    transform: translate(3px, -2px);
+    transform: translate(2px, -1px);
   }
 }
 
-/* Pressing feels different from hovering */
+/* Press states remain subtle. */
+
 .motion-lift:active {
-  transform: translateY(0) scale(0.985);
-  box-shadow: 0 2px 6px
-    color-mix(in srgb, var(--foreground) 5%, transparent);
+  transform: translateY(0);
   transition-duration: var(--motion-fast);
 }
 
-/* A focused control gives its containing surface feedback */
-.motion-lift:focus-within {
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--focus-ring) 14%, transparent);
+/* Remove the former decorative pulse behaviour. */
+
+.motion-pulse {
+  animation: none;
 }
 
-/* Global interaction transitions */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+/* --------------------------------------------------
+   REDUCED MOTION
+   -------------------------------------------------- */
 
-  a,
-  button {
-    transition:
-      color var(--motion-normal) ease,
-      background-color var(--motion-normal) ease,
-      border-color var(--motion-normal) ease,
-      opacity var(--motion-normal) ease,
-      transform var(--motion-normal) ease;
-  }
-}
-
-/* Accessibility: remove decorative motion when requested */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -346,33 +480,281 @@ h4 {
   *,
   *::before,
   *::after {
-    animation: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
 
-  .motion-reveal.is-pending {
-    opacity: 1;
-    transform: none;
-  }
-
+  .motion-reveal.is-pending,
   .motion-reveal.is-visible {
     opacity: 1;
-    transform: none;
-  }
-
-  .kinetic-word:hover .kinetic-letter {
     transform: none;
   }
 
   .motion-lift:hover,
   .motion-lift:active {
     transform: none;
-    box-shadow: none;
   }
 
-  .motion-lift:focus-within {
-    box-shadow: none;
+  .kinetic-letter {
+    transform: none;
+  }
+}
+.home-landmark {
+  order: -1;
+  height: clamp(7rem, 28vw, 11rem);
+  background: center / contain no-repeat url("/art/home-light.png");
+}
+:root[data-theme="dark"] .home-landmark {
+  background-image: url("/art/home-dark.png");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-landmark {
+    background-image: url("/art/home-dark.png");
+  }
+}
+@media (min-width: 48rem) {
+  .home-landmark { order: 0; height: auto; aspect-ratio: 720 / 700; }
+}
+@media (forced-colors: active) {
+  .home-landmark { display: none; }
+}
+
+.folio {
+  max-width: var(--page-width);
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.folio h1 { font-size: clamp(2.35rem, 5vw, 4rem); }
+.folio .chapter { padding-block: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.folio .chapter:first-child { border-top: none; }
+.chapter h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.chapter p, .habitat p {
+  max-width: 63ch;
+  margin-block: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.08rem;
+}
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.6rem; margin-block: 1rem; }
+.links a, .chapter a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: .28em;
+}
+.links a:hover, .chapter a:hover { text-decoration: underline; }
+.entry { border-top: 1px solid var(--line); padding-block: 1.6rem; }
+.entry h3 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-top: .4rem; }
+.entry h3 a { color: var(--foreground); gap: .7rem; }
+.entry h3 span, .notation { color: var(--accent); }
+.notation { font: .85rem/1.6 var(--font-code), monospace; }
+.entry p { margin: .5rem 0; }
+.picks .entry:first-child {
+  background: var(--surface);
+  border-top: 3px solid var(--accent);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+.picks .entry:first-child h3 { font-size: clamp(2rem, 4vw, 3rem); }
+.study { max-width: 68rem; }
+.habitat { padding-block: 1rem 2rem; }
+.habitat header {
+  background: var(--surface);
+  border-inline-start: 3px solid var(--accent);
+  padding: clamp(1rem, 4vw, 2.4rem);
+}
+.habitat h1 { margin-top: .6rem; }
+.habitat .links { margin-bottom: 0; }
+.study .interactive { display: none; }
+@media (scripting: enabled) {
+  .study .interactive { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (min-width: 46rem) {
+  .pair, .picks, .entry { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 3rem; }
+  .entry { align-items: center; }
+  .picks .entry:first-child { grid-column: 1 / -1; }
+  .picks .entry:not(:first-child) { display: block; }
+}
+@media (min-width: 64.01rem) and (forced-colors: none) {
+  .habitat {
+    display: grid;
+    align-items: center;
+    min-height: 35rem;
+    padding: 5rem 0 4rem;
+    background: center / 45rem 100% no-repeat url("/art/habitat-light.png");
+  }
+  .habitat header {
+    width: 33rem;
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 10%);
+  }
+  :root[data-theme="dark"] .habitat { background-image: url("/art/habitat-dark.png"); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .habitat { background-image: url("/art/habitat-dark.png"); }
+  }
+}
+
+/* Live Home realm; content is a semantic layer independent of the renderer. */
+.realm-home {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--line);
+  background: var(--background);
+}
+.realm-intro { position: relative; z-index: 1; max-width: var(--page-width); margin-inline: auto; padding: 2.5rem var(--page-gutter) 1.5rem; pointer-events: none; }
+.realm-copy { max-width: 29rem; pointer-events: auto; }
+.realm-copy h1 { line-height: 1.06; }
+.realm-environment { position: relative; height: clamp(20rem, 85vw, 38rem); overflow: hidden; background: var(--surface-subtle); }
+.realm-poster, .realm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.realm-poster { background: center / contain no-repeat url("/art/home-light.png"); }
+:root[data-theme="dark"] .realm-poster { background-image: url("/art/home-dark.png"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .realm-poster { background-image: url("/art/home-dark.png"); } }
+.realm-canvas { visibility: hidden; }
+.realm-environment[data-rendering="live"] .realm-canvas { visibility: visible; }
+.realm-environment[data-rendering="live"] .realm-poster { visibility: hidden; }
+.realm-controls { position: absolute; z-index: 2; inset-inline: 12px; bottom: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.realm-controls button { background: var(--surface); color: var(--foreground); border: 1px solid var(--line); min-height: 44px; min-width: 44px; padding: .4rem .75rem; font-size: .85rem; font-weight: 600; box-shadow: var(--shadow-subtle); }
+.realm-controls button:hover { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 58rem) {
+  .realm-home { min-height: min(74vh, 780px); display: flex; align-items: center; }
+  .realm-intro { width: 100%; padding-block: 6rem; }
+  .realm-copy { max-width: min(40%, 29rem); }
+  .realm-environment { position: absolute; inset: 0; height: 100%; z-index: 0; }
+  .realm-environment::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--background) 0%, var(--background) 23%, color-mix(in srgb, var(--background) 90%, transparent) 34%, transparent 55%); }
+  .realm-poster { background-position: right center; background-size: auto 100%; }
+  .realm-controls { justify-content: flex-end; inset-inline: auto max(var(--page-gutter), calc((100% - var(--page-width))/2)); bottom: 1.5rem; }
+}
+@media (forced-colors: active) { .realm-environment { display: none; } }
+
+/* Anime Digital Realm — a living, original illustrated world. The scene is an
+   intrinsic dark-toned composition in both site themes for predictable contrast. */
+.anime-realm {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #102646;
+  color: #f6f8ff;
+  min-height: max(610px, calc(100svh - 73px));
+  display: grid;
+  border-bottom: 1px solid #314d70;
+}
+.anime-realm-fallback,.anime-realm-canvas,.anime-realm-vignette {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.anime-realm-fallback {
+  background:
+    radial-gradient(circle at 74% 29%,#ffe6ce 0 6%,#ad9ccd 6.2%,transparent 19%),
+    linear-gradient(164deg,#101f40 8%,#345782 54%,#98839d 73%,#213e62 74%,#0e2039 100%);
+}
+.anime-realm-canvas { visibility:hidden; }
+.anime-realm[data-rendering="live"] .anime-realm-canvas { visibility:visible; }
+.anime-realm-vignette {
+  background:
+    linear-gradient(0deg,#08162af2 0%,#09192db2 14%,transparent 43%),
+    linear-gradient(90deg,#09172bd9 0%,#0b1c3590 26%,transparent 59%),
+    linear-gradient(180deg,#09172b84 0%,transparent 34%);
+}
+.anime-realm-content {
+  z-index:1;
+  position:relative;
+  width: min(100%, 1480px);
+  margin-inline:auto;
+  padding: clamp(3.4rem,9vh,6.8rem) clamp(1.4rem,6vw,5.7rem) 5.3rem;
+  display:flex; flex-direction:column; justify-content:space-between;
+  gap: 5rem;
+  pointer-events:none;
+}
+.anime-identity { width:max-content; max-width:100%; }
+.anime-kicker {
+  font:500 .76rem/1.5 var(--font-code),monospace;
+  color:#deebff; letter-spacing:.12em; text-transform:uppercase;
+  margin:0 0 1.4rem;
+}
+.anime-identity h1 {
+  margin:0; font:700 clamp(3.45rem,10.3vw,9.2rem)/.89 var(--font-heading),sans-serif;
+  color:#fff; letter-spacing:-.077em; text-shadow: 0 3px 28px #08172b65;
+  overflow-wrap: anywhere;
+}
+.anime-identity h1 span { color:#a6e8fc; }
+.anime-lead {
+  margin:1.5rem 0 0;
+  font:400 clamp(1.35rem,2.8vw,2.6rem)/1.18 var(--font-heading),sans-serif;
+  color:#eef5ff; letter-spacing:-.035em;
+}
+.anime-realm-bottom { display:flex; justify-content:space-between; align-items:flex-end; gap:2rem; }
+.anime-realm-description { max-width: 25rem; pointer-events:auto; }
+.anime-realm-description p { color:#e2eaf6; font-size:1rem; line-height:1.7; margin:0 0 1.5rem; }
+.anime-primary-action {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:2rem;
+  min-height:3.5rem; padding:0 1.25rem; font-weight:600; color:#102742;
+  background:#c6efff; border:1px solid #dff7ff; border-radius:2px;
+  text-decoration:none; pointer-events:auto;
+}
+.anime-primary-action:hover { background:#fff; color:#102742; }
+.anime-destinations { display:flex; align-items:flex-start; flex-direction:column; gap: .3rem; pointer-events:auto; }
+.anime-destinations a {
+  min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:2rem;
+  width:100%; border-bottom:1px solid #9dbbd999; color:#f6f8ff; font-weight:550; font-size:.95rem; padding:0 .1rem;
+}
+.anime-destinations a:hover { color:#b2efff; }
+.anime-motion-control {
+  position:absolute; bottom:1rem; right:clamp(1.4rem,6vw,5.7rem); z-index:2;
+  color:#d3e4f9; background:#102744; border:1px solid #6282a4; border-radius:2px;
+  padding:0 .9rem; font:500 .75rem/1.5 var(--font-code),monospace; min-height:44px;
+}
+.anime-motion-control:hover { background:#244464; }
+.anime-realm a:focus-visible,.anime-realm button:focus-visible { outline:3px solid #a8ebff; outline-offset:4px; }
+@media (max-width: 44rem) {
+  .anime-realm { min-height:max(660px,calc(100svh - 115px)); }
+  .anime-realm-vignette {
+    background:linear-gradient(0deg,#08162af7 0%,#0c1e36c9 22%,transparent 53%,transparent 62%,#0a1c3488 86%,#08162acb 100%);
+  }
+  .anime-realm-content { padding:2.6rem 1.35rem 5.4rem; gap: 15rem; }
+  .anime-kicker { font-size:.68rem; margin-bottom:1.1rem; letter-spacing:.095em; }
+  .anime-identity h1 { font-size:clamp(2.7rem,12.4vw,5rem); letter-spacing:-.071em; }
+  .anime-lead { font-size:1.3rem; margin-top:1rem; }
+  .anime-realm-bottom { flex-direction:column; align-items:stretch; gap:1rem; }
+  .anime-realm-description p { font-size:.94rem; line-height:1.55; margin-bottom:.85rem; max-width:30ch; }
+  .anime-primary-action { min-height:48px; }
+  .anime-destinations { flex-direction:row; gap:1.25rem; }
+  .anime-destinations a { font-size:.79rem; gap:.65rem; flex:1; }
+  .anime-motion-control { right:1.35rem; bottom:.8rem; }
+}
+@media (forced-colors: active) {
+  .anime-realm { color:CanvasText; background:Canvas; min-height:0; }
+  .anime-realm-canvas,.anime-realm-fallback,.anime-realm-vignette { display:none; }
+  .anime-realm-content { gap:2rem; padding-block:2rem; }
+  .anime-identity h1,.anime-identity h1 span,.anime-lead,.anime-kicker,.anime-realm-description p,.anime-destinations a { color:CanvasText; }
+  .anime-primary-action { color:LinkText; background:Canvas; border:1px solid LinkText; }
+}
+@media (max-width: 44rem) {
+  .anime-realm-vignette {
+    background:linear-gradient(0deg,#08162af9 0%,#091b34e6 21%,#0b20396b 33%,transparent 53%,transparent 62%,#0a1c3495 86%,#08162acb 100%);
+  }
+}
+/* First-paint and failure states use a still from the same original renderer. */
+.anime-realm-fallback {
+  background-image:url("/art/anime-light.webp");
+  background-position:center; background-size:cover;
+}
+:root[data-theme="dark"] .anime-realm-fallback { background-image:url("/art/anime-dark.webp"); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .anime-realm-fallback { background-image:url("/art/anime-dark.webp"); }
+}
+.anime-lead,.anime-kicker,.anime-realm-description p { text-shadow:0 1px 8px #07182c, 0 1px 2px #07182c; }
+@media (max-width:44rem) {
+  .anime-realm-fallback { background-image:url("/art/anime-portrait-light.webp"); }
+  :root[data-theme="dark"] .anime-realm-fallback { background-image:url("/art/anime-portrait-dark.webp"); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) .anime-realm-fallback { background-image:url("/art/anime-portrait-dark.webp"); }
+  }
+  .anime-realm-vignette {
+    background:linear-gradient(0deg,#08162af9 0%,#091b34ee 22%,#0b20398a 33%,transparent 52%,transparent 59%,#0a1c3466 69%,#0a1c34b8 80%,#08162ad9 100%);
   }
 }
