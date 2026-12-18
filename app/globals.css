@@ -599,3 +599,35 @@ table {
     :root:not([data-theme="light"]) .habitat { background-image: url("/art/habitat-dark.png"); }
   }
 }
+
+/* Live Home realm; content is a semantic layer independent of the renderer. */
+.realm-home {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--line);
+  background: var(--background);
+}
+.realm-intro { position: relative; z-index: 1; max-width: var(--page-width); margin-inline: auto; padding: 2.5rem var(--page-gutter) 1.5rem; pointer-events: none; }
+.realm-copy { max-width: 29rem; pointer-events: auto; }
+.realm-copy h1 { line-height: 1.06; }
+.realm-environment { position: relative; height: clamp(20rem, 85vw, 38rem); overflow: hidden; background: var(--surface-subtle); }
+.realm-poster, .realm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.realm-poster { background: center / contain no-repeat url("/art/home-light.png"); }
+:root[data-theme="dark"] .realm-poster { background-image: url("/art/home-dark.png"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .realm-poster { background-image: url("/art/home-dark.png"); } }
+.realm-canvas { visibility: hidden; }
+.realm-environment[data-rendering="live"] .realm-canvas { visibility: visible; }
+.realm-environment[data-rendering="live"] .realm-poster { visibility: hidden; }
+.realm-controls { position: absolute; z-index: 2; inset-inline: 12px; bottom: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.realm-controls button { background: var(--surface); color: var(--foreground); border: 1px solid var(--line); min-height: 44px; min-width: 44px; padding: .4rem .75rem; font-size: .85rem; font-weight: 600; box-shadow: var(--shadow-subtle); }
+.realm-controls button:hover { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 58rem) {
+  .realm-home { min-height: min(74vh, 780px); display: flex; align-items: center; }
+  .realm-intro { width: 100%; padding-block: 6rem; }
+  .realm-copy { max-width: min(40%, 29rem); }
+  .realm-environment { position: absolute; inset: 0; height: 100%; z-index: 0; }
+  .realm-environment::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--background) 0%, var(--background) 23%, color-mix(in srgb, var(--background) 90%, transparent) 34%, transparent 55%); }
+  .realm-poster { background-position: right center; background-size: auto 100%; }
+  .realm-controls { justify-content: flex-end; inset-inline: auto max(var(--page-gutter), calc((100% - var(--page-width))/2)); bottom: 1.5rem; }
+}
+@media (forced-colors: active) { .realm-environment { display: none; } }

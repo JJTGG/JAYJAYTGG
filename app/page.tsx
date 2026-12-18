@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { featuredProjectRecords, contributions, collaborations } from "../lib/portfolio";
 import Catalogue, { Categories } from "../components/Catalogue";
+import HomeRealm from "../components/HomeRealm";
 
 const pageTitle = "JAYJAYTGG — Independent Builder";
 const pageDescription =
@@ -31,9 +32,9 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <section className="border-b border-[var(--line)]">
-        <div className="mx-auto grid w-full max-w-[var(--page-width)] gap-5 px-[var(--page-gutter)] py-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-10 md:py-12">
-          <div className="min-w-0">
+      <section className="realm-home" aria-label="Home realm">
+        <div className="realm-intro">
+          <div className="realm-copy">
             <p className="mb-5 font-mono text-sm text-[var(--muted)]">Independent software development</p>
             <h1 className="text-[clamp(2.15rem,5.25vw,4.05rem)] font-bold tracking-tight">
               I build software.
@@ -47,8 +48,8 @@ export default function Home() {
               <Link href="/open-source" className="inline-flex min-h-12 items-center font-medium text-[var(--accent)] hover:underline">Open source</Link>
             </div>
           </div>
-          <div className="home-landmark" aria-hidden="true" />
         </div>
+        <HomeRealm />
       </section>
       <div className="folio">
         <section className="chapter">
