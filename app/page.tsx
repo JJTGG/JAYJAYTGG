@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { featuredProjectRecords, contributions, collaborations } from "../lib/portfolio";
 import Catalogue, { Categories } from "../components/Catalogue";
-import HomeRealm from "../components/HomeRealm";
+import AnimeRealm from "../components/AnimeRealm";
 
 const pageTitle = "JAYJAYTGG — Independent Builder";
 const pageDescription =
@@ -32,29 +32,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <section className="realm-home" aria-label="Home realm">
-        <div className="realm-intro">
-          <div className="realm-copy">
-            <p className="mb-5 font-mono text-sm text-[var(--muted)]">Independent software development</p>
-            <h1 className="text-[clamp(2.15rem,5.25vw,4.05rem)] font-bold tracking-tight">
-              I build software.
-              <span className="block text-[var(--accent)]">I explore ideas.</span>
-            </h1>
-            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
-              I’m JAYJAYTGG. My work spans products, technical systems, developer tools and experiments.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href="/work" className="inline-flex min-h-12 items-center rounded bg-[var(--accent)] px-5 font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]">Explore my work</Link>
-              <Link href="/open-source" className="inline-flex min-h-12 items-center font-medium text-[var(--accent)] hover:underline">Open source</Link>
-            </div>
-          </div>
-        </div>
-        <HomeRealm />
-      </section>
+      <AnimeRealm />
       <div className="folio">
-        <section className="chapter">
+        <section className="chapter" id="selected-work" aria-labelledby="selected-work-heading">
           <div className="flex flex-wrap justify-between items-center gap-3 mb-7">
-            <h2>Selected work</h2>
+            <h2 id="selected-work-heading">Selected work</h2>
             <Link href="/work">All work →</Link>
           </div>
           <Catalogue records={[...featuredProjectRecords].sort((a,b) =>

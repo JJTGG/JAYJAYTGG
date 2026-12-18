@@ -631,3 +631,130 @@ table {
   .realm-controls { justify-content: flex-end; inset-inline: auto max(var(--page-gutter), calc((100% - var(--page-width))/2)); bottom: 1.5rem; }
 }
 @media (forced-colors: active) { .realm-environment { display: none; } }
+
+/* Anime Digital Realm — a living, original illustrated world. The scene is an
+   intrinsic dark-toned composition in both site themes for predictable contrast. */
+.anime-realm {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #102646;
+  color: #f6f8ff;
+  min-height: max(610px, calc(100svh - 73px));
+  display: grid;
+  border-bottom: 1px solid #314d70;
+}
+.anime-realm-fallback,.anime-realm-canvas,.anime-realm-vignette {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.anime-realm-fallback {
+  background:
+    radial-gradient(circle at 74% 29%,#ffe6ce 0 6%,#ad9ccd 6.2%,transparent 19%),
+    linear-gradient(164deg,#101f40 8%,#345782 54%,#98839d 73%,#213e62 74%,#0e2039 100%);
+}
+.anime-realm-canvas { visibility:hidden; }
+.anime-realm[data-rendering="live"] .anime-realm-canvas { visibility:visible; }
+.anime-realm-vignette {
+  background:
+    linear-gradient(0deg,#08162af2 0%,#09192db2 14%,transparent 43%),
+    linear-gradient(90deg,#09172bd9 0%,#0b1c3590 26%,transparent 59%),
+    linear-gradient(180deg,#09172b84 0%,transparent 34%);
+}
+.anime-realm-content {
+  z-index:1;
+  position:relative;
+  width: min(100%, 1480px);
+  margin-inline:auto;
+  padding: clamp(3.4rem,9vh,6.8rem) clamp(1.4rem,6vw,5.7rem) 5.3rem;
+  display:flex; flex-direction:column; justify-content:space-between;
+  gap: 5rem;
+  pointer-events:none;
+}
+.anime-identity { width:max-content; max-width:100%; }
+.anime-kicker {
+  font:500 .76rem/1.5 var(--font-code),monospace;
+  color:#deebff; letter-spacing:.12em; text-transform:uppercase;
+  margin:0 0 1.4rem;
+}
+.anime-identity h1 {
+  margin:0; font:700 clamp(3.45rem,10.3vw,9.2rem)/.89 var(--font-heading),sans-serif;
+  color:#fff; letter-spacing:-.077em; text-shadow: 0 3px 28px #08172b65;
+  overflow-wrap: anywhere;
+}
+.anime-identity h1 span { color:#a6e8fc; }
+.anime-lead {
+  margin:1.5rem 0 0;
+  font:400 clamp(1.35rem,2.8vw,2.6rem)/1.18 var(--font-heading),sans-serif;
+  color:#eef5ff; letter-spacing:-.035em;
+}
+.anime-realm-bottom { display:flex; justify-content:space-between; align-items:flex-end; gap:2rem; }
+.anime-realm-description { max-width: 25rem; pointer-events:auto; }
+.anime-realm-description p { color:#e2eaf6; font-size:1rem; line-height:1.7; margin:0 0 1.5rem; }
+.anime-primary-action {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:2rem;
+  min-height:3.5rem; padding:0 1.25rem; font-weight:600; color:#102742;
+  background:#c6efff; border:1px solid #dff7ff; border-radius:2px;
+  text-decoration:none; pointer-events:auto;
+}
+.anime-primary-action:hover { background:#fff; color:#102742; }
+.anime-destinations { display:flex; align-items:flex-start; flex-direction:column; gap: .3rem; pointer-events:auto; }
+.anime-destinations a {
+  min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:2rem;
+  width:100%; border-bottom:1px solid #9dbbd999; color:#f6f8ff; font-weight:550; font-size:.95rem; padding:0 .1rem;
+}
+.anime-destinations a:hover { color:#b2efff; }
+.anime-motion-control {
+  position:absolute; bottom:1rem; right:clamp(1.4rem,6vw,5.7rem); z-index:2;
+  color:#d3e4f9; background:#102744; border:1px solid #6282a4; border-radius:2px;
+  padding:0 .9rem; font:500 .75rem/1.5 var(--font-code),monospace; min-height:44px;
+}
+.anime-motion-control:hover { background:#244464; }
+.anime-realm a:focus-visible,.anime-realm button:focus-visible { outline:3px solid #a8ebff; outline-offset:4px; }
+@media (max-width: 44rem) {
+  .anime-realm { min-height:max(660px,calc(100svh - 115px)); }
+  .anime-realm-vignette {
+    background:linear-gradient(0deg,#08162af7 0%,#0c1e36c9 22%,transparent 53%,transparent 62%,#0a1c3488 86%,#08162acb 100%);
+  }
+  .anime-realm-content { padding:2.6rem 1.35rem 5.4rem; gap: 15rem; }
+  .anime-kicker { font-size:.68rem; margin-bottom:1.1rem; letter-spacing:.095em; }
+  .anime-identity h1 { font-size:clamp(2.7rem,12.4vw,5rem); letter-spacing:-.071em; }
+  .anime-lead { font-size:1.3rem; margin-top:1rem; }
+  .anime-realm-bottom { flex-direction:column; align-items:stretch; gap:1rem; }
+  .anime-realm-description p { font-size:.94rem; line-height:1.55; margin-bottom:.85rem; max-width:30ch; }
+  .anime-primary-action { min-height:48px; }
+  .anime-destinations { flex-direction:row; gap:1.25rem; }
+  .anime-destinations a { font-size:.79rem; gap:.65rem; flex:1; }
+  .anime-motion-control { right:1.35rem; bottom:.8rem; }
+}
+@media (forced-colors: active) {
+  .anime-realm { color:CanvasText; background:Canvas; min-height:0; }
+  .anime-realm-canvas,.anime-realm-fallback,.anime-realm-vignette { display:none; }
+  .anime-realm-content { gap:2rem; padding-block:2rem; }
+  .anime-identity h1,.anime-identity h1 span,.anime-lead,.anime-kicker,.anime-realm-description p,.anime-destinations a { color:CanvasText; }
+  .anime-primary-action { color:LinkText; background:Canvas; border:1px solid LinkText; }
+}
+@media (max-width: 44rem) {
+  .anime-realm-vignette {
+    background:linear-gradient(0deg,#08162af9 0%,#091b34e6 21%,#0b20396b 33%,transparent 53%,transparent 62%,#0a1c3495 86%,#08162acb 100%);
+  }
+}
+/* First-paint and failure states use a still from the same original renderer. */
+.anime-realm-fallback {
+  background-image:url("/art/anime-light.webp");
+  background-position:center; background-size:cover;
+}
+:root[data-theme="dark"] .anime-realm-fallback { background-image:url("/art/anime-dark.webp"); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .anime-realm-fallback { background-image:url("/art/anime-dark.webp"); }
+}
+.anime-lead,.anime-kicker,.anime-realm-description p { text-shadow:0 1px 8px #07182c, 0 1px 2px #07182c; }
+@media (max-width:44rem) {
+  .anime-realm-fallback { background-image:url("/art/anime-portrait-light.webp"); }
+  :root[data-theme="dark"] .anime-realm-fallback { background-image:url("/art/anime-portrait-dark.webp"); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) .anime-realm-fallback { background-image:url("/art/anime-portrait-dark.webp"); }
+  }
+  .anime-realm-vignette {
+    background:linear-gradient(0deg,#08162af9 0%,#091b34ee 22%,#0b20398a 33%,transparent 52%,transparent 59%,#0a1c3466 69%,#0a1c34b8 80%,#08162ad9 100%);
+  }
+}
