@@ -521,3 +521,81 @@ table {
 @media (forced-colors: active) {
   .home-landmark { display: none; }
 }
+
+.folio {
+  max-width: var(--page-width);
+  padding-inline: var(--page-gutter);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.folio h1 { font-size: clamp(2.35rem, 5vw, 4rem); }
+.folio .chapter { padding-block: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.folio .chapter:first-child { border-top: none; }
+.chapter h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.chapter p, .habitat p {
+  max-width: 63ch;
+  margin-block: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.08rem;
+}
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.6rem; margin-block: 1rem; }
+.links a, .chapter a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: .28em;
+}
+.links a:hover, .chapter a:hover { text-decoration: underline; }
+.entry { border-top: 1px solid var(--line); padding-block: 1.6rem; }
+.entry h3 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-top: .4rem; }
+.entry h3 a { color: var(--foreground); gap: .7rem; }
+.entry h3 span, .notation { color: var(--accent); }
+.notation { font: .85rem/1.6 var(--font-code), monospace; }
+.entry p { margin: .5rem 0; }
+.picks .entry:first-child {
+  background: var(--surface);
+  border-top: 3px solid var(--accent);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+.picks .entry:first-child h3 { font-size: clamp(2rem, 4vw, 3rem); }
+.study { max-width: 68rem; }
+.habitat { padding-block: 1rem 2rem; }
+.habitat header {
+  background: var(--surface);
+  border-inline-start: 3px solid var(--accent);
+  padding: clamp(1rem, 4vw, 2.4rem);
+}
+.habitat h1 { margin-top: .6rem; }
+.habitat .links { margin-bottom: 0; }
+.study .interactive { display: none; }
+@media (scripting: enabled) {
+  .study .interactive { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (min-width: 46rem) {
+  .pair, .picks, .entry { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 3rem; }
+  .entry { align-items: center; }
+  .picks .entry:first-child { grid-column: 1 / -1; }
+  .picks .entry:not(:first-child) { display: block; }
+}
+@media (min-width: 64.01rem) and (forced-colors: none) {
+  .habitat {
+    display: grid;
+    align-items: center;
+    min-height: 35rem;
+    padding: 5rem 0 4rem;
+    background: center / 45rem 100% no-repeat url("/art/habitat-light.png");
+  }
+  .habitat header {
+    width: 33rem;
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 10%);
+  }
+  :root[data-theme="dark"] .habitat { background-image: url("/art/habitat-dark.png"); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .habitat { background-image: url("/art/habitat-dark.png"); }
+  }
+}

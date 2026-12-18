@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProjectShowcase from "../../../components/ProjectShowcase";
-import ScrollReveal from "../../components/ScrollReveal";
-import { projects, type PortfolioSection } from "../../../lib/projects";
+import { projects } from "../../../lib/projects";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -15,16 +14,6 @@ export function generateStaticParams() {
   return projects.map((project) => ({
     slug: project.slug
   }));
-}
-
-const collectionLabels: Record<PortfolioSection, string> = {
-  featured: "Selected work",
-  systems: "Systems & Tools",
-  experiments: "Explorations"
-};
-
-function getCollectionHref(section: PortfolioSection) {
-  return "/work";
 }
 
 export async function generateMetadata({
@@ -67,304 +56,66 @@ export async function generateMetadata({
   };
 }
 
-function RecordRow({
-  label,
-  children
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="grid grid-cols-[minmax(88px,0.7fr)_minmax(0,1.3fr)] gap-4 border-t border-[var(--line)] py-3">
-      <dt className="text-xs text-[var(--muted)]">{label}</dt>
-      <dd className="min-w-0 text-right text-xs font-medium leading-5">
-        {children}
-      </dd>
-    </div>
-  );
-}
+const notes = new Map([
+  ["trading-tools", ["From risk to position size", "I put position sizing, risk/reward and profit calculations together so I can change one assumption and review the effect on a setup.", "Market data depends on external providers. Missing volume can appear as zero, so check the source before interpreting it."]],
+  ["ai-arena", ["One prompt, separate histories", "I keep each model’s conversation independent. When a provider fails, the other responses can still be compared.", "The public version stores provider keys in localStorage and conversation history in sessionStorage. Use your own device."]],
+  ["agore", ["Choosing an audience", "I built the experience around signed-in profiles. People can make connections, join a public conversation or move to private communication.", "The beta is for adults. People declare their own age when joining."]],
+  ["meayu", ["Starting with the recipient", "I started with a protected place to manage people. Passwordless sign-in separates that workspace from the public introduction.", "Photo uploads, composition, approval and sharing are still in development."]],
+  ["craftmish", ["From reading to practice", "I connected technical references with learning paths and a CSS exercise so readers can try a concept as they learn it.", "The current version has no learner accounts or saved progress."]],
+  ["testing-ground", ["Keeping experiments separate", "I use an experiment registry to connect each question with a test workflow. For Inalpha, synthetic tests run against disposable TimescaleDB infrastructure.", "Access is restricted. This description covers the workflow only."]],
+  ["auren", ["Browsing a fictional collection", "The design exercise follows a shopper from catalogue browsing to an individual product and an enquiry link.", "The products are illustrative. The demo cannot process orders or payments."]],
+  ["fake-os", ["A desktop inside a tab", "I used familiar utilities like Notes and Calculator to explore how windows share space in a browser.", "Files and Settings are simulations. The source is available for inspection."]]
+]);
 
-export default async function ProjectDetailPage({
-  params
-}: ProjectPageProps) {
+export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-
-  if (!project) {
-    notFound();
-  }
-
-  const projectIndex = projects.findIndex(
-    (item) => item.slug === project.slug
-  );
-
-  const previousProject =
-    projectIndex > 0 ? projects[projectIndex - 1] : undefined;
-
-  const nextProject =
-    projectIndex >= 0 && projectIndex < projects.length - 1
-      ? projects[projectIndex + 1]
-      : undefined;
-
-  const collectionLabel = collectionLabels[project.portfolioSection];
-  const collectionHref = getCollectionHref(project.portfolioSection);
-  const projectNumber = String(projectIndex + 1).padStart(2, "0");
-  const totalProjects = String(projects.length).padStart(2, "0");
+  const index = projects.findIndex(item => item.slug === slug);
+  const project = projects[index];
+  if (!project) notFound();
+  const next = projects[(index + 1) % projects.length];
+  const note = notes.get(slug);
+  const back = "/work#" + slug;
 
   return (
-    <main>
-      {/* Project identity and record */}
-      <section className="border-b border-[var(--line)]">
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-12 sm:py-16 lg:py-20">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href={collectionHref}
-              className="inline-flex min-h-10 items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-            >
-              <span aria-hidden="true">←</span>
-              Back to {collectionLabel.toLowerCase()}
-            </Link>
-
-            <span className="font-mono text-xs text-[var(--muted)]">
-              PROJECT / {projectNumber} OF {totalProjects}
-            </span>
+    <main className="folio study">
+      <nav className="links" aria-label="Project navigation">
+        <Link href={back}>← Work</Link>
+        <a href="#overview">Overview</a>
+        {project.live && <a className="interactive" href="#preview">Preview</a>}
+        {note && <a href="#record">Development notes</a>}
+      </nav>
+      <div className="habitat">
+        <header>
+          <span className="notation">{project.status}</span>
+          <h1>{project.name}</h1>
+          <p>{project.shortDescription}</p>
+          {project.credit && <strong>{project.credit}</strong>}
+          <div className="links">
+            {project.live && <a href={project.live}>Visit website ↗</a>}
+            {project.source && <a href={project.source}>Source on GitHub ↗</a>}
+            {!project.live && !project.source && <a href="#overview">Read about the experiment ↓</a>}
           </div>
-
-          <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:gap-16">
-            <ScrollReveal>
-              <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                  <span>{collectionLabel}</span>
-                  <span aria-hidden="true">/</span>
-                  <span className="text-[var(--muted)]">{project.type}</span>
-                </p>
-
-                <h1 className="mt-6 max-w-4xl text-[clamp(3.2rem,8vw,7rem)] font-semibold leading-[0.93] tracking-[-0.075em]">
-                  {project.name}
-                  <span className="text-[var(--accent)]">.</span>
-                </h1>
-
-                <p className="mt-7 max-w-3xl text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
-                  {project.description}
-                </p>
-
-                {project.credit && (
-                  <p className="mt-5 text-sm text-[var(--muted)]">
-                    {project.credit}
-                  </p>
-                )}
-
-                <div className="mt-9 flex flex-wrap items-center gap-3">
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]"
-                    >
-                      Open live project
-                      <span className="motion-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  )}
-
-                  {project.source && (
-                    <a
-                      href={project.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-[var(--line)] px-4 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    >
-                      Inspect source code
-                      <span className="motion-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  )}
-                </div>
-
-                {!project.live && (
-                  <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)]">
-                    {"I’m sharing the project record without a direct launch link."}
-                  </p>
-                )}
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delayMs={100}>
-              <aside className="group relative isolate overflow-hidden border-y border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7 lg:p-8">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-0 opacity-40"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)",
-                    backgroundSize: "32px 32px"
-                  }}
-                />
-
-                <div className="relative z-10 flex items-start justify-between gap-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                    Project record
-                  </p>
-
-                  <span className="font-mono text-xs text-[var(--muted)]">
-                    {projectNumber} / {totalProjects}
-                  </span>
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="relative z-10 py-9 text-[clamp(8rem,18vw,13rem)] font-semibold leading-[0.78] tracking-[-0.13em] text-[var(--accent)] transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
-                >
-                  {project.name.slice(0, 1)}.
-                </div>
-
-                <dl className="relative z-10">
-                  <RecordRow label="Collection">{collectionLabel}</RecordRow>
-
-                  <RecordRow label="Classification">{project.type}</RecordRow>
-
-                  <RecordRow label="Current status">
-                    {project.status}
-                  </RecordRow>
-
-                  <RecordRow label="Live website">
-                    {project.live ? "URL available" : "Not listed"}
-                  </RecordRow>
-
-                  <RecordRow label="Source code">
-                    {project.source ? "Repository available" : "Not listed"}
-                  </RecordRow>
-                </dl>
-
-                <p className="relative z-10 mt-5 text-xs leading-6 text-[var(--muted)]">
-                  Project status and available links describe this portfolio
-                  entry. A listed website does not imply that every feature
-                  is finished.
-                </p>
-              </aside>
-            </ScrollReveal>
-          </div>
-        </div>
+        </header>
+      </div>
+      <section className="chapter" id="overview">
+        <h2>{project.type}</h2>
+        <p>{project.description}</p>
       </section>
-
       {project.live && (
-      <section aria-labelledby="showcase-heading">
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-16 sm:py-20 lg:py-24">
-          <ScrollReveal>
-            <div className="mb-9 flex flex-col gap-5 border-b border-[var(--line)] pb-7 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  Explore / {projectNumber}
-                </p>
-
-                <h2
-                  id="showcase-heading"
-                  className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl"
-                >
-                  The work, up close.
-                </h2>
-              </div>
-
-              <p className="max-w-md text-sm leading-7 text-[var(--muted)]">
-                Inspect the available implementation directly. Where a
-                project has a purpose-built demonstration, you can switch
-                between the demo and its live website.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ProjectShowcase key={project.slug} project={project} />
-        </div>
-      </section>
-
+        <section id="preview" className="interactive" aria-label="Interactive preview">
+          <ProjectShowcase project={{ slug, name: project.name, live: project.live, source: project.source }} />
+        </section>
       )}
-      {/* Navigate the wider body of work */}
-      <section className="border-t border-[var(--line)]">
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-10 sm:py-12">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-              Continue exploring
-            </p>
-
-            <Link
-              href={collectionHref}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)] hover:underline"
-            >
-              All {collectionLabel.toLowerCase()}
-              <span className="motion-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </Link>
-          </div>
-
-          <div className="grid border-y border-[var(--line)] sm:grid-cols-2 sm:divide-x sm:divide-[var(--line)]">
-            {previousProject ? (
-              <Link
-                href={`/work/${previousProject.slug}`}
-                className="group flex min-h-[128px] flex-col justify-between gap-5 border-b border-[var(--line)] p-5 transition-colors hover:bg-[var(--surface)] sm:border-b-0 sm:pr-7"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs text-[var(--muted)]">
-                    Previous project
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="motion-arrow text-sm text-[var(--muted)] group-hover:text-[var(--accent)]"
-                  >
-                    ←
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-xs text-[var(--muted)]">
-                    {previousProject.type}
-                  </p>
-
-                  <h3 className="mt-1 text-xl font-semibold tracking-[-0.04em] transition-colors group-hover:text-[var(--accent)]">
-                    {previousProject.name}
-                  </h3>
-                </div>
-              </Link>
-            ) : (
-              <div className="hidden sm:block" aria-hidden="true" />
-            )}
-
-            {nextProject ? (
-              <Link
-                href={`/work/${nextProject.slug}`}
-                className="group flex min-h-[128px] flex-col justify-between gap-5 p-5 transition-colors hover:bg-[var(--surface)] sm:pl-7"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs text-[var(--muted)]">
-                    Next project
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="motion-arrow text-sm text-[var(--muted)] group-hover:text-[var(--accent)]"
-                  >
-                    →
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-xs text-[var(--muted)]">
-                    {nextProject.type}
-                  </p>
-
-                  <h3 className="mt-1 text-xl font-semibold tracking-[-0.04em] transition-colors group-hover:text-[var(--accent)]">
-                    {nextProject.name}
-                  </h3>
-                </div>
-              </Link>
-            ) : (
-              <div className="hidden sm:block" aria-hidden="true" />
-            )}
-          </div>
-        </div>
-      </section>
+      {note && (
+        <section className="chapter pair" id="record">
+          <div><h2>{note[0]}</h2><p>{note[1]}</p></div>
+          <div><h2>Current limits</h2><p>{note[2]}</p></div>
+        </section>
+      )}
+      <nav className="links justify-between pb-10" aria-label="Continue browsing">
+        <Link href={back}>← Back to work</Link>
+        <Link href={"/work/" + next.slug}>Next · {next.name} →</Link>
+      </nav>
     </main>
   );
 }
