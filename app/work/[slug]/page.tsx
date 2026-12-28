@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { StatusLabel } from "../../../components/ui/Editorial";
 import ProjectShowcase from "../../../components/ProjectShowcase";
 import { projects } from "../../../lib/projects";
 
@@ -84,9 +85,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {project.live && <a className="interactive" href="#preview">Preview</a>}
         {note && <a href="#record">Development notes</a>}
       </nav>
-      <div className="habitat">
+      <div className="record-intro">
         <header>
-          <span className="notation">{project.status}</span>
+          <StatusLabel>{project.status}</StatusLabel>
           <h1>{project.name}</h1>
           <p>{project.shortDescription}</p>
           {project.credit && <strong>{project.credit}</strong>}

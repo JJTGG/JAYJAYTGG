@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PageIntro, SectionHeading } from "../../components/ui/Editorial";
 import Catalogue, { Categories, groups } from "../../components/Catalogue";
 
 const pageTitle = "Work";
@@ -28,14 +28,12 @@ export const metadata: Metadata = {
 export default function Work() {
   return (
     <main className="folio">
-      <header className="chapter">
-        <h1>Work</h1>
-        <p>Explore what I build, from tools I use to plan trades to experiments with desktop interfaces in the browser.</p>
+      <PageIntro title="Work" description="Explore what I build, from tools I use to plan trades to experiments with desktop interfaces in the browser.">
         <Categories />
-      </header>
+      </PageIntro>
       {groups.map(group => (
         <section key={group.id} id={group.id} className="chapter">
-          <h2 className="mb-6">{group.title}</h2>
+          <SectionHeading title={group.title} />
           <Catalogue records={group.records} />
         </section>
       ))}

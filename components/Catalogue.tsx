@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatusLabel } from "./ui/Editorial";
 import { publicProjectRecords } from "../lib/portfolio";
 import type { PublicProject } from "../lib/portfolio/public";
 
@@ -28,7 +29,7 @@ export default function Catalogue({ records, featured = false }: {
       {records.map(project => (
         <article className="entry" key={project.slug} id={project.slug}>
           <div>
-            <span className="notation">{project.statusLabel}</span>
+            <StatusLabel>{project.statusLabel}</StatusLabel>
             <h3><Link href={"/work/" + project.slug}>{project.name} <span aria-hidden>→</span></Link></h3>
           </div>
           <div>

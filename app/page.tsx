@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { featuredProjectRecords, contributions, collaborations } from "../lib/portfolio";
 import Catalogue, { Categories } from "../components/Catalogue";
-import AnimeRealm from "../components/AnimeRealm";
+import { ActionLink, PageIntro, SectionHeading } from "../components/ui/Editorial";
 
 const pageTitle = "JAYJAYTGG — Independent Builder";
 const pageDescription =
@@ -32,13 +32,23 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <AnimeRealm />
+      <section className="home-intro" aria-label="Introduction">
+        <div className="folio">
+          <PageIntro title="JAYJAYTGG" eyebrow="Independent software development"
+            description="My work spans products, technical systems, developer tools and experiments.">
+            <p className="home-lead">I build software. I explore ideas.</p>
+            <div className="ui-actions">
+              <ActionLink href="/work">Explore my work</ActionLink>
+              <ActionLink href="/open-source" variant="secondary">Open source</ActionLink>
+            </div>
+          </PageIntro>
+        </div>
+      </section>
       <div className="folio">
         <section className="chapter" id="selected-work" aria-labelledby="selected-work-heading">
-          <div className="flex flex-wrap justify-between items-center gap-3 mb-7">
-            <h2 id="selected-work-heading">Selected work</h2>
+          <SectionHeading id="selected-work-heading" title="Selected work">
             <Link href="/work">All work →</Link>
-          </div>
+          </SectionHeading>
           <Catalogue records={[...featuredProjectRecords].sort((a,b) =>
             Number(b.slug === "trading-tools") - Number(a.slug === "trading-tools")
           )} featured />
@@ -63,7 +73,6 @@ export default function Home() {
             <Link href="/about">About me</Link>
             <Link href="/activity">Activity</Link>
             <Link href="/tgg-hub">TGG HUB</Link>
-            <Link href="/world">My world is still taking shape</Link>
             {process.env.VERCEL_ENV === "preview" && process.env.AI_VISITOR_ASSISTANT_ENABLED === "true" &&
               <Link href="/assistant">Portfolio assistant</Link>}
             <Link href="/contact">Get in touch →</Link>
