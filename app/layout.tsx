@@ -97,7 +97,7 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <Header />
+        <Header assistantEnabled={process.env.VERCEL_ENV === "preview" && process.env.AI_VISITOR_ASSISTANT_ENABLED === "true"} />
 
         <div id="page-content" tabIndex={-1}>
           {children}

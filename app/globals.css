@@ -603,3 +603,152 @@ table {
   .ui-action { color: LinkText; background: Canvas; border: 1px solid LinkText; }
   .ui-action:hover { text-decoration: underline; }
 }
+
+/* Site shell: a shared, responsive navigation surface. */
+.site-shell {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.shell-inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+.shell-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  padding-block: .7rem;
+}
+.shell-brand {
+  display: inline-flex;
+  min-height: var(--control-height);
+  align-items: center;
+  font: 700 1.15rem/1 var(--font-heading);
+  letter-spacing: -.045em;
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: .6rem;
+}
+.shell-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+.shell-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  gap: .5rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: .875rem;
+  padding: .4rem .65rem;
+}
+.shell-control:hover, .shell-control[aria-current] {
+  background: var(--surface-subtle);
+  color: var(--accent-strong);
+}
+.shell-search-icon {
+  width: .75rem;
+  height: .75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+  margin-inline-end: .15rem;
+}
+.shell-search-icon::after {
+  content: "";
+  position: absolute;
+  width: .35rem;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  left: 85%;
+  top: 85%;
+}
+.shell-theme select { width: 6rem; }
+.shell-theme-placeholder { width: 6rem; height: var(--control-height); }
+.shell-desktop { display: none; }
+.shell-desktop ul, .shell-mobile ul { list-style: none; margin: 0; padding: 0; }
+.shell-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+.shell-nav-link:hover, .shell-nav-link[aria-current] {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.shell-nav-link[aria-current] { font-weight: 600; }
+.shell-mobile { border-top: 1px solid var(--line); }
+.shell-menu-toggle {
+  min-height: var(--control-height);
+  padding-block: .55rem;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shell-mobile ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+  padding-block: .3rem .65rem;
+}
+.shell-mobile nav + nav { border-top: 1px solid var(--line); }
+@media (min-width: 64rem) {
+  .shell-mobile { display: none; }
+  .shell-desktop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .shell-desktop ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(.85rem, 1.6vw, 1.6rem);
+  }
+}
+.shell-footer-label { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.shell-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  gap: .4rem;
+  font-size: .875rem;
+}
+.shell-footer-link:hover { text-decoration: underline; color: var(--accent-strong); }
+.site-search-form { max-width: 42rem; margin-bottom: 2rem; }
+.site-search-form label { display: block; font-weight: 600; margin-bottom: .5rem; }
+.site-search-form > div { display: flex; flex-wrap: wrap; gap: .75rem; }
+.site-search-form input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: .65rem .8rem;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+}
+.site-search-results { list-style: none; margin-top: 1.5rem; padding: 0; }
+.site-search-results li { border-top: 1px solid var(--line); padding-block: 1rem; }
+.site-search-results li p { margin-block: 0; }
+@media (forced-colors: active) {
+  .shell-control, .site-search-form input { border-color: ButtonText; }
+  .shell-nav-link[aria-current] { text-decoration-color: LinkText; }
+}

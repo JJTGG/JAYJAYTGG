@@ -3,20 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import {
+  primaryNavigation, secondaryNavigation, navigationState,
+  type NavigationDestination
+} from "../lib/portfolio/navigation";
 
-const navigation = [
-  ["/", "Home"], ["/work", "Work"], ["/open-source", "Open Source"],
-  ["/collaborations", "Collaborations"], ["/about", "About"], ["/contact", "Contact"]
-] as const;
 const changeEvent = "jayjaytgg:theme-change";
+const themes = ["system", "light", "dark"] as const;
+type Theme = typeof themes[number];
 
-export default function Header() {
+export default function Header({ assistantEnabled = false }: { assistantEnabled?: boolean }) {
   const path = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
-  const [theme, setTheme] = useState<string>();
+  const [theme, setTheme] = useState<Theme>();
 
   useEffect(() => {
-    function sync() { setTheme(document.documentElement.dataset.theme || "system"); }
+    function sync() {
+      const value = document.documentElement.dataset.theme;
+      setTheme(themes.find(option => option === value) ?? "system");
+    }
     sync();
     window.addEventListener(changeEvent, sync);
     return () => window.removeEventListener(changeEvent, sync);
@@ -26,53 +31,70 @@ export default function Header() {
     if (menu.current) menu.current.open = false;
   }, [path]);
 
-  const links = navigation.map(([href, label]) => {
-    const exact = path === href;
-    const parent = href !== "/" && path.startsWith(href + "/");
-    return (
-      <Link key={href} href={href} aria-current={exact ? "page" : undefined}
-        aria-label={parent ? label + ", current section" : undefined}
-        className={"inline-flex min-h-11 items-center hover:underline " +
-          (exact || parent ? "font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-8" : "")}
-        onClick={event => {
-          if (exact && menu.current?.open && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-            menu.current.open = false;
-            menu.current.querySelector("summary")?.focus();
-          }
-        }}>
-        {label}
-      </Link>
-    );
-  });
+  function closeMenu() {
+    if (!menu.current?.open) return;
+    menu.current.querySelector("summary")?.focus();
+    menu.current.open = false;
+  }
+
+  function links(destinations: readonly NavigationDestination[], mobile = false) {
+    return destinations.map(({ href, label }) => (
+      <li key={href}>
+        <Link href={href} aria-current={navigationState(path, href)}
+          className="shell-nav-link"
+          onClick={mobile ? event => {
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) closeMenu();
+          } : undefined}>
+          {label}
+        </Link>
+      </li>
+    ));
+  }
 
   return (
-    <header className="border-b border-[var(--line)]">
-      <div className="mx-auto flex min-h-18 max-w-[var(--page-width)] flex-wrap items-center justify-between gap-3 px-[var(--page-gutter)] py-3">
-        <Link href="/" aria-label="JAYJAYTGG home" className="border-l-4 border-[var(--accent)] pl-2 font-bold tracking-tight">JAYJAYTGG</Link>
-        <nav aria-label="Primary" className="hidden gap-5 text-sm lg:flex">{links}</nav>
-        {theme && (
-          <select aria-label="Theme" value={theme}
-            className="min-h-11 rounded border border-[var(--muted)] bg-[var(--surface)] px-2 text-sm"
-            onChange={event => {
-              const choice = event.target.value;
-              document.documentElement.dataset.theme = choice;
-              try { localStorage.setItem("jayjaytgg-theme", choice); } catch { /* Session only. */ }
-              window.dispatchEvent(new Event(changeEvent));
-            }}>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        )}
-        <details ref={menu} className="w-full lg:hidden" onKeyDown={event => {
+    <header className="site-shell">
+      <div className="shell-inner">
+        <div className="shell-top">
+          <Link href="/" aria-label="JAYJAYTGG home" className="shell-brand">JAYJAYTGG</Link>
+          <div className="shell-utilities">
+            <Link href="/search" aria-current={path === "/search" ? "page" : undefined} className="shell-control">
+              <span className="shell-search-icon" aria-hidden="true" /> Search
+            </Link>
+            {assistantEnabled && (
+              <Link href="/assistant" aria-current={path === "/assistant" ? "page" : undefined} className="shell-control shell-assistant">Assistant</Link>
+            )}
+            {theme ? (
+              <label className="shell-theme">
+                <span className="sr-only">Theme</span>
+                <select value={theme} className="shell-control"
+                  onChange={event => {
+                    const choice = themes.find(option => option === event.target.value) ?? "system";
+                    document.documentElement.dataset.theme = choice;
+                    setTheme(choice);
+                    try { localStorage.setItem("jayjaytgg-theme", choice); } catch { /* Session only. */ }
+                    window.dispatchEvent(new Event(changeEvent));
+                  }}>
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+            ) : <span className="shell-theme-placeholder" aria-hidden="true" />}
+          </div>
+        </div>
+        <div className="shell-desktop">
+          <nav aria-label="Primary"><ul>{links(primaryNavigation)}</ul></nav>
+          <nav aria-label="Secondary"><ul>{links(secondaryNavigation)}</ul></nav>
+        </div>
+        <details ref={menu} className="shell-mobile" onKeyDown={event => {
           if (event.key === "Escape" && event.currentTarget.open) {
             event.preventDefault();
-            event.currentTarget.open = false;
-            event.currentTarget.querySelector("summary")?.focus();
+            closeMenu();
           }
         }}>
-          <summary className="min-h-11 cursor-pointer py-2 font-medium">Navigation</summary>
-          <nav aria-label="Mobile primary" className="grid grid-cols-2 gap-x-3">{links}</nav>
+          <summary className="shell-menu-toggle">Menu</summary>
+          <nav aria-label="Mobile primary"><ul>{links(primaryNavigation, true)}</ul></nav>
+          <nav aria-label="Mobile secondary"><ul>{links(secondaryNavigation, true)}</ul></nav>
         </details>
       </div>
     </header>
