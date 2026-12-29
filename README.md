@@ -1,14 +1,25 @@
 # JAYJAYTGG
 
-Personal website for JAYJAYTGG — bringing together the projects, experiments, systems, and ideas I'm building.
+Personal website for JAYJAYTGG — an independent builder's portfolio of products, systems, experiments and collaborations.
 
-## Built with
+## Explore
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Vercel
+- [Live portfolio](https://jayjaytgg.vercel.app)
+- [Projects](https://jayjaytgg.vercel.app/work)
+- [Experiments](https://jayjaytgg.vercel.app/experiments)
+- [Collaborations](https://jayjaytgg.vercel.app/collaborations)
+- [About](https://jayjaytgg.vercel.app/about)
 
-## Live
+## Development
 
-https://jayjaytgg.vercel.app/# JAYJAYTGG
+Next.js, React, TypeScript and Tailwind CSS.
+
+```bash
+npm ci
+npm run dev
+npm run build
+```
+
+The live site and repository development may differ. The site is deployed through Vercel.
+
+See [Security Policy](SECURITY.md) and [license](LICENSE).
