@@ -155,12 +155,6 @@ export default function CollaborationsPage() {
                 Explore my projects ↗
               </Link>
 
-              <Link
-                href="/experiments"
-                className="font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-              >
-                Explore my experiments ↗
-              </Link>
             </div>
           </div>
         </div>

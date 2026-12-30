@@ -1,200 +1,101 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import CommandPalette from "./CommandPalette";
+import { useEffect, useRef, useState } from "react";
+import {
+  primaryNavigation, secondaryNavigation, navigationState,
+  type NavigationDestination
+} from "../lib/portfolio/navigation";
 
-type Theme = "light" | "dark" | "system";
+const changeEvent = "jayjaytgg:theme-change";
+const themes = ["system", "light", "dark"] as const;
+type Theme = typeof themes[number];
 
-const THEME_STORAGE_KEY = "jayjaytgg-theme";
-const THEME_CHANGE_EVENT = "jayjaytgg:theme-change";
-
-const navigation = [
-  { label: "Projects", href: "/work" },
-  { label: "Collaborations", href: "/collaborations" },
-  { label: "Experiments", href: "/experiments" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" }
-];
-
-function isActiveRoute(pathname: string, href: string) {
-  if (pathname === href) return true;
-
-  return href !== "/" && pathname.startsWith(`${href}/`);
-}
-
-function readCurrentTheme(): Theme {
-  const current = document.documentElement.dataset.theme;
-
-  if (current === "light" || current === "dark") {
-    return current;
-  }
-
-  return "system";
-}
-
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("system");
-  const pathname = usePathname();
+export default function Header({ assistantEnabled = false }: { assistantEnabled?: boolean }) {
+  const path = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const [theme, setTheme] = useState<Theme>();
 
   useEffect(() => {
-    function syncTheme() {
-      setTheme(readCurrentTheme());
+    function sync() {
+      const value = document.documentElement.dataset.theme;
+      setTheme(themes.find(option => option === value) ?? "system");
     }
-
-    syncTheme();
-    window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
-
-    return () => {
-      window.removeEventListener(THEME_CHANGE_EVENT, syncTheme);
-    };
+    sync();
+    window.addEventListener(changeEvent, sync);
+    return () => window.removeEventListener(changeEvent, sync);
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    if (menu.current) menu.current.open = false;
+  }, [path]);
 
-  function cycleTheme() {
-    const nextTheme: Theme =
-      theme === "system"
-        ? "light"
-        : theme === "light"
-          ? "dark"
-          : "system";
+  function closeMenu() {
+    if (!menu.current?.open) return;
+    menu.current.querySelector("summary")?.focus();
+    menu.current.open = false;
+  }
 
-    document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
-
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-    } catch {
-      // Keep the selected theme for the current page session.
-    }
-
-    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+  function links(destinations: readonly NavigationDestination[], mobile = false) {
+    return destinations.map(({ href, label }) => (
+      <li key={href}>
+        <Link href={href} aria-current={navigationState(path, href)}
+          className="shell-nav-link"
+          onClick={mobile ? event => {
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) closeMenu();
+          } : undefined}>
+          {label}
+        </Link>
+      </li>
+    ));
   }
 
   return (
-    <header className="border-b border-[var(--line)] bg-[var(--background)]">
-      <div className="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-gutter)]">
-        <div className="flex min-h-[76px] items-center justify-between gap-3 sm:gap-4">
-          <a
-            href="/"
-            className="group flex shrink-0 flex-col leading-tight"
-            aria-label="JAYJAYTGG home"
-          >
-            <span className="text-base font-bold tracking-[-0.04em]">
-              JAYJAYTGG
-            </span>
-
-            <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] sm:block">
-              Independent builder
-            </span>
-          </a>
-
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-1 md:flex"
-          >
-            {navigation.map((item) => {
-              const active = isActiveRoute(pathname, item.href);
-
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                    active
-                      ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
-                      : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <CommandPalette />
-
-            <button
-              type="button"
-              onClick={cycleTheme}
-              title={`Current theme: ${theme}. Activate to change theme.`}
-              aria-label={`Theme: ${theme}. Activate to change theme.`}
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-3"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                {theme === "light" ? (
-                  <>
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-                  </>
-                ) : theme === "dark" ? (
-                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-                ) : (
-                  <>
-                    <rect x="3" y="4" width="18" height="13" rx="2" />
-                    <path d="M8 21h8m-4-4v4" />
-                  </>
-                )}
-              </svg>
-
-              <span className="hidden capitalize sm:inline">{theme}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOpen((current) => !current)}
-              className="inline-flex min-h-10 items-center justify-center rounded-md border border-[var(--line)] px-2.5 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] md:hidden sm:px-3"
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              aria-label={open ? "Close navigation" : "Open navigation"}
-            >
-              {open ? "Close" : "Menu"}
-            </button>
+    <header className="site-shell">
+      <div className="shell-inner">
+        <div className="shell-top">
+          <Link href="/" aria-label="JAYJAYTGG home" className="shell-brand">JAYJAYTGG</Link>
+          <div className="shell-utilities">
+            <Link href="/search" aria-current={path === "/search" ? "page" : undefined} className="shell-control">
+              <span className="shell-search-icon" aria-hidden="true" /> Search
+            </Link>
+            {assistantEnabled && (
+              <Link href="/assistant" aria-current={path === "/assistant" ? "page" : undefined} className="shell-control shell-assistant">Assistant</Link>
+            )}
+            {theme ? (
+              <label className="shell-theme">
+                <span className="sr-only">Theme</span>
+                <select value={theme} className="shell-control"
+                  onChange={event => {
+                    const choice = themes.find(option => option === event.target.value) ?? "system";
+                    document.documentElement.dataset.theme = choice;
+                    setTheme(choice);
+                    try { localStorage.setItem("jayjaytgg-theme", choice); } catch { /* Session only. */ }
+                    window.dispatchEvent(new Event(changeEvent));
+                  }}>
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+            ) : <span className="shell-theme-placeholder" aria-hidden="true" />}
           </div>
         </div>
-
-        {open && (
-          <nav
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="border-t border-[var(--line)] py-3 md:hidden"
-          >
-            {navigation.map((item) => {
-              const active = isActiveRoute(pathname, item.href);
-
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={`block rounded-md px-3 py-3 text-sm transition-colors ${
-                    active
-                      ? "bg-[var(--surface)] font-medium text-[var(--foreground)]"
-                      : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
-        )}
+        <div className="shell-desktop">
+          <nav aria-label="Primary"><ul>{links(primaryNavigation)}</ul></nav>
+          <nav aria-label="Secondary"><ul>{links(secondaryNavigation)}</ul></nav>
+        </div>
+        <details ref={menu} className="shell-mobile" onKeyDown={event => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.preventDefault();
+            closeMenu();
+          }
+        }}>
+          <summary className="shell-menu-toggle">Menu</summary>
+          <nav aria-label="Mobile primary"><ul>{links(primaryNavigation, true)}</ul></nav>
+          <nav aria-label="Mobile secondary"><ul>{links(secondaryNavigation, true)}</ul></nav>
+        </details>
       </div>
     </header>
   );

@@ -1,0 +1,72 @@
+name: AI Knowledge Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - JJTGG-patch-1
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "docs/ai/IMPLEMENTATION-PLAN.md"
+      - "docs/ai/AI-INTEGRATION-MASTER-SPECIFICATION.md"
+      - "docs/ai/KNOWLEDGE-MANIFEST-DESIGN.md"
+      - ".github/workflows/ai-knowledge-validation.yml"
+  pull_request:
+    branches:
+      - JJTGG-patch-1
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "docs/ai/IMPLEMENTATION-PLAN.md"
+      - "docs/ai/AI-INTEGRATION-MASTER-SPECIFICATION.md"
+      - "docs/ai/KNOWLEDGE-MANIFEST-DESIGN.md"
+      - ".github/workflows/ai-knowledge-validation.yml"
+
+concurrency:
+  group: ai-knowledge-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test knowledge policy
+        run: npm run test:ai-knowledge
+
+      - name: Test publication safeguards
+        run: node --test tests/portfolio/*.test.cjs
+
+      - name: Build application
+        run: npm run build

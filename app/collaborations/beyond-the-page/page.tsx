@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProjectPreview from "../../../components/ProjectPreview";
 import ScrollReveal from "../../components/ScrollReveal";
 
 const projectName = "Beyond the Page";
@@ -195,7 +194,7 @@ export default function BeyondThePageCaseStudy() {
                     </RecordRow>
 
                     <RecordRow label="Availability">
-                      Published website with an interactive preview
+                      Published website
                     </RecordRow>
                   </dl>
                 </div>
@@ -326,49 +325,12 @@ export default function BeyondThePageCaseStudy() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="preview-heading"
-        className="border-b border-[var(--line)]"
-      >
-        <div className="mx-auto w-full max-w-[1240px] px-[var(--page-gutter)] py-16 sm:py-20 lg:py-24">
-          <ScrollReveal>
-            <div className="mb-8 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.7fr)] md:items-end md:gap-12">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                  03 / Live preview
-                </p>
-
-                <h2
-                  id="preview-heading"
-                  className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-4xl md:text-5xl"
-                >
-                  Explore the implementation.
-                </h2>
-              </div>
-
-              <p className="text-sm leading-7 text-[var(--muted)] sm:text-base sm:leading-8">
-                Inspect the available preview, change its viewport, or open
-                the published website directly.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delayMs={100}>
-            <ProjectPreview
-              projectName={projectName}
-              liveUrl={projectUrl}
-              sourceUrl={sourceUrl}
-            />
-          </ScrollReveal>
-        </div>
-      </section>
-
       <section aria-labelledby="closing-heading">
         <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-[var(--page-gutter)] py-16 sm:py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12 lg:py-24">
           <ScrollReveal>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                04 / Attribution
+                03 / Attribution
               </p>
 
               <h2
@@ -390,7 +352,7 @@ export default function BeyondThePageCaseStudy() {
             <div className="flex flex-wrap gap-3 md:justify-end">
               <Link
                 href="/collaborations"
-                className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-strong)]"
+                className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]"
               >
                 All collaborations
                 <span aria-hidden="true">↗</span>

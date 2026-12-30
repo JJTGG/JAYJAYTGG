@@ -150,7 +150,7 @@ function MeayuExperience() {
           <button
             type="button"
             onClick={() => setPrepared(true)}
-            className="min-h-11 w-full rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
+            className="min-h-11 w-full rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[color:var(--on-accent)] transition-colors hover:bg-[var(--accent-strong)]"
           >
             Prepare experience preview
           </button>
@@ -212,196 +212,6 @@ function MeayuExperience() {
   );
 }
 
-const sampleGames = [
-  "Mobile Legends (sample)",
-  "PUBG Mobile (sample)",
-  "Free Fire (sample)"
-];
-
-const sampleBundles = [
-  "Small credit bundle",
-  "Standard credit bundle",
-  "Large credit bundle"
-];
-
-const orderStages = [
-  "Product",
-  "Order review",
-  "Payment",
-  "Fulfillment",
-  "Result"
-];
-
-function ClutchTopUpExperience() {
-  const [game, setGame] = useState(sampleGames[0]);
-  const [bundle, setBundle] = useState(sampleBundles[0]);
-  const [review, setReview] = useState(false);
-
-  return (
-    <section
-      aria-labelledby="clutchtopup-experience-title"
-      className="overflow-hidden rounded-xl border border-[var(--line)]"
-    >
-      <div className="border-b border-[var(--line)] p-5 sm:p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-          Interactive concept / ClutchTopUp
-        </p>
-
-        <h2
-          id="clutchtopup-experience-title"
-          className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
-        >
-          From selection to order review.
-        </h2>
-
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--muted)]">
-          Explore an example of the product-selection flow. The games and
-          bundles below are illustrative and are not a statement of current
-          catalogue availability.
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-2">
-        <div className="space-y-5 p-5 sm:p-7">
-          <div>
-            <label
-              htmlFor="clutch-game"
-              className="block text-sm font-medium"
-            >
-              Example game
-            </label>
-
-            <select
-              id="clutch-game"
-              value={game}
-              onChange={(event) => {
-                setGame(event.target.value);
-                setReview(false);
-              }}
-              className="mt-2 min-h-11 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]"
-            >
-              {sampleGames.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="clutch-bundle"
-              className="block text-sm font-medium"
-            >
-              Example bundle
-            </label>
-
-            <select
-              id="clutch-bundle"
-              value={bundle}
-              onChange={(event) => {
-                setBundle(event.target.value);
-                setReview(false);
-              }}
-              className="mt-2 min-h-11 w-full rounded-md border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]"
-            >
-              {sampleBundles.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setReview(true)}
-            className="min-h-11 w-full rounded-md bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
-          >
-            Preview selection
-          </button>
-
-          <p className="text-xs leading-5 text-[var(--muted)]">
-            Preview only. This demo does not create orders, collect payment
-            details, contact a provider, or deliver any game credits.
-          </p>
-        </div>
-
-        <div className="border-t border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7 md:border-l md:border-t-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            Example order flow
-          </p>
-
-          <div className="mt-5 space-y-0">
-            {orderStages.map((stage, index) => {
-              const active = review ? index <= 1 : index === 0;
-
-              return (
-                <div key={stage} className="flex gap-3">
-                  <div className="flex flex-col items-center">
-                    <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs font-semibold ${
-                        active
-                          ? "border-[var(--accent)] text-[var(--accent)]"
-                          : "border-[var(--line)] text-[var(--muted)]"
-                      }`}
-                    >
-                      {index + 1}
-                    </span>
-
-                    {index < orderStages.length - 1 && (
-                      <span className="my-1 min-h-6 w-px bg-[var(--line)]" />
-                    )}
-                  </div>
-
-                  <div className="pb-5">
-                    <p
-                      className={`text-sm font-medium ${
-                        active
-                          ? "text-[var(--foreground)]"
-                          : "text-[var(--muted)]"
-                      }`}
-                    >
-                      {stage}
-                    </p>
-
-                    <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
-                      {index === 0
-                        ? "Choose a sample game and bundle."
-                        : index === 1
-                          ? "Review the selected example."
-                          : "Not connected in this demonstration."}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {review && (
-            <div
-              role="status"
-              className="rounded-lg border border-[var(--line)] bg-[var(--background)] p-4"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-                Sample selection
-              </p>
-
-              <p className="mt-3 text-sm font-medium">{game}</p>
-
-              <p className="mt-1 text-sm text-[var(--muted)]">{bundle}</p>
-
-              <p className="mt-4 text-xs leading-5 text-[var(--muted)]">
-                Preview complete. No real order was created.
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function ProjectExperiences({
   slug
 }: ProjectExperiencesProps) {
@@ -409,9 +219,6 @@ export default function ProjectExperiences({
     return <MeayuExperience />;
   }
 
-  if (slug === "clutchtopup") {
-    return <ClutchTopUpExperience />;
-  }
 
   return null;
 }

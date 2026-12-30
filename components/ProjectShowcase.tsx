@@ -13,7 +13,7 @@ type ProjectShowcaseProps = {
 type ShowcaseMode = "website" | "demo";
 
 function hasCustomExperience(slug: string) {
-  return slug === "meayu" || slug === "clutchtopup";
+  return slug === "meayu";
 }
 
 function hasDecisionDemo(slug: string) {
@@ -30,7 +30,7 @@ function getShowcaseDescription(
   }
 
   if (hasLiveWebsite) {
-    return "The live website is loaded below when embedding is permitted by the destination.";
+    return "Choose whether to load the external website in this page.";
   }
 
   return "No live website is configured for this entry. Any available demonstration or source link is shown below.";

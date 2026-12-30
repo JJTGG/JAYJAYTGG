@@ -129,7 +129,7 @@ export default function TGGHubPage() {
                   href={hubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-strong)]"
+                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]"
                 >
                   Visit TGG HUB
                   <span className="motion-arrow" aria-hidden="true">
@@ -380,7 +380,7 @@ export default function TGGHubPage() {
               <div className="flex flex-wrap gap-3 md:justify-end">
                 <Link
                   href="/work"
-                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-strong)]"
+                  className="motion-lift inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--on-accent)] hover:bg-[var(--accent-strong)]"
                 >
                   Projects & systems
                   <span className="motion-arrow" aria-hidden="true">
@@ -388,15 +388,6 @@ export default function TGGHubPage() {
                   </span>
                 </Link>
 
-                <Link
-                  href="/experiments"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 border border-[var(--line)] px-4 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  Experiments
-                  <span className="motion-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
               </div>
             </div>
           </ScrollReveal>
